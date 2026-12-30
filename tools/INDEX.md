@@ -1,0 +1,43 @@
+# tools Index
+
+**Purpose**: This repository's own scripts, run through the top-level Makefile (the loader's are vendored under `vendor/loader/tools/`). Lists direct children only.
+**Last Updated**: 2026-12-20
+**Authors**: Matt Modene ([@mattmodene](https://github.com/mattmodene))
+
+---
+
+## Files in This Directory
+
+- **[nobytes-digests.txt](./nobytes-digests.txt)** - The reviewed allow-list of the gate: one `<path>  <SHA-256 of the hex>  # source` line per labelled digest (with provenance wording) or synthetic array (under `tests/` or a named path) it may pass; a stale line fails
+- **[check-manager-contract.py](./check-manager-contract.py)** - `make check-manager-contract` (and `--selftest`, `make selftest-manager-contract`): holds the harness's copy of civ4ml-manager's client-contract fixtures (`tests/harness/manager-contract/*.json`) equal, file set and bytes, to the manager's own (CMM-011 Appendix A.7, CEF-007); a missing checkout fails
+- **[check-overlay-alignment.py](./check-overlay-alignment.py)** - The analysis half of the deterministic overlay-alignment test (FIX-001): reads a screenshot and a marker list, reports each marker's expected and found position, error, tolerance and verdict, and exits 0, 1 or 2; standard library only, deterministic (`make test-overlay`)
+- **[stage.sh](./stage.sh)** - Stages the built module DLLs, their sidecars and the merged default configuration, with `stage.ini` and a SHA-256 manifest, as a for-play stage (`--for-play`, `make stage-play`) or a test stage (`--test`, `make stage-test`); refreshes a stage of its own producer and kind in place and installs nothing. Only the manifest grammar is here: the path rule, copy, manifest and atomic move are the loader's vendored `lib-stage.sh` and `lib-stage-atomic.sh` Every stage goal first runs `fresh-build.sh`.
+- **[stage-manifest.txt](./stage-manifest.txt)** - The files `stage.sh --for-play` stages and where they go
+- **[stage-manifest-test.txt](./stage-manifest-test.txt)** - The files `stage.sh --test` stages (the minimap's test DLL from `build/test/`, its test sidecar, the default configuration) and where they go
+- **[ini-check.cpp](./ini-check.cpp)** - The loader's HOST-004 parser (`support/ini.cpp`, compiled in place from `LOADER_SRC`) as a command: `make stage-play` and `make stage-test` run the merged civ4ml.ini through it
+- **[fresh-build.sh](./fresh-build.sh)** - Builds the DLLs of a build a second time from nothing, with no variable but `PATH`, and refuses when the bytes differ from the built ones (a source with an old file time, a compiler from the environment); run by every stage goal.
+- **[selftest-stage.sh](./selftest-stage.sh)** - The negative controls of the staging script over a fake tree, and the check that the manifest and the build agree
+- **[lib-selftest-refresh.sh](./lib-selftest-refresh.sh)** - The in-place refresh cases every stage target must pass (an older stage of the same producer and kind is replaced; any other occupant is refused untouched), sourced by the three stage selftests
+- **[selftest-stage-test.sh](./selftest-stage-test.sh)** - The negative controls of `make stage-test` and `make check-test-stage`: a real test stage, manifest faults, tampered copies, the test sidecar against the release sidecar, the refresh cases
+- **[check-test-stage.py](./check-test-stage.py)** - `make check-test-stage`: a stage is `kind=test`, holds exactly the test manifest's files, every DLL holds the oracle marker, the sidecars agree, and the loader's checker accepts it under the test mask and refuses it under the others
+- **[selftest-stage-automation-refresh.sh](./selftest-stage-automation-refresh.sh)** - The in-place refresh of `make stage-automation` with the real DLL
+- **[selftest-stage-play.sh](./selftest-stage-play.sh)** - The negative controls of `make stage-play`: a real for-play stage and each fault planted (manifest faults, late failures that must leave nothing, an occupied target, tampered copies the loader's stage checker must refuse)
+- **[check-no-oracle.py](./check-no-oracle.py)** - The gate that fails a built DLL holding the test-build-only oracle's marker or log strings (`make check-no-oracle`; proved by `make selftest-oracle-gate`), and with `--require` the check that a test DLL holds the oracle marker (`make check-test-stage`)
+- **[stagelib.py](./stagelib.py)** - What the release and the automation gates share: the automation marker, the test build's oracle marker and strings, the strict `key=value` parser, the SemVer grammar, the `ENGINE_FIXES_VERSION` reader and the archive-aware marker scan
+- **[release.py](./release.py)** - `make release`: builds the fixes bundle and the developer archive from one version source with their published SHA-256 files, then reads them back and fails unless neither holds the other's stage, a kind=test stage or an oracle string
+- **[check-no-automation.py](./check-no-automation.py)** - The gate that fails a default-release DLL or staged tree holding the automation module's marker (`make check-no-automation`; proved by `make selftest-automation-gate`), and with `--require` the check that the module's own DLL holds it
+- **[check-no-automation-scan.sh](./check-no-automation-scan.sh)** - What `make check-no-automation` scans and how: the release DLLs under `build/` (not `build/automation`, `build/selftest` or the throwaway Wine prefix `build/wine`) and the staged trees, paths kept whole when they hold a space; runs the gate over them
+- **[check-automation-no-exit.py](./check-automation-no-exit.py)** - Fails any source under `modules/automation/` that names a way to end the process (`exit`, `_exit`, `abort`, `ExitProcess`, `TerminateProcess`, ... as code or inside a string, comments aside): quitting is `SetDone` only (`make check-automation-no-exit`, part of `make gates`)
+- **[check-automation-package.py](./check-automation-package.py)** - The developer-stage check (`make check-automation-package`): `stage.ini` `kind=developer`, exactly the module's five files, one DLL with the marker, the default configuration `enabled=true` with no other key, the sidecar against the descriptor and declaring no option, the manifest
+- **[automation-describe.cpp](./automation-describe.cpp)** - A host command that prints the module's real descriptor and switch names as `key=value` lines, the input of the sidecar comparison
+- **[selftest-stage-automation.sh](./selftest-stage-automation.sh)** - The staging location rule's controls: an `--out` under `build/` outside `build/automation/` is refused, six ways (the in-place refresh is `selftest-stage-automation-refresh.sh`)
+- **[import-allowlist-automation.txt](./import-allowlist-automation.txt)** - The automation DLL's own import allow-list: empty, so `GetProcAddress` and `LoadLibraryW` cannot reach an exit call by a built name
+- **[stage-automation.sh](./stage-automation.sh)** - Writes the developer stage (`make stage-automation`): the built DLL, the sidecar, the default configuration (`enabled=true`), `stage.ini` and `MANIFEST.sha256`, refreshing the stage in place; installs nothing
+- **[size-budget-automation.txt](./size-budget-automation.txt)** - The largest size the automation DLL may have (its own file: `size-budget.txt` is checked against the default build's DLL list)
+- **[check-automation-separate.sh](./check-automation-separate.sh)** - `layout` (no automation makefile, object or DLL in the default build, read from make's real lists) and `marker` (the module must define and touch its marker) checks
+- **[selftest-automation-separate.sh](./selftest-automation-separate.sh)** - Negative controls of the above and of the marker header check, in a scratch directory
+- **[selftest-automation-scan.sh](./selftest-automation-scan.sh)** - Regression test of the scan script in a scratch directory: a clean and a marked DLL and a staged tree under paths with a space, and a marked DLL under `build/wine` that must be ignored (part of `make selftest-automation-gate`)
+- **[py24-files.txt](./py24-files.txt)** - The scripts the game runs (its Python is 2.4), one path a line: the input of `make check-py24`. The Python 3 harness tools are not listed
+- **[size-budget.txt](./size-budget.txt)** - The largest size each module DLL may have
+- **[memory-budget.txt](./memory-budget.txt)** - The most memory each built module DLL may hold (writable static data plus its sidecar's declared arena); read by the loader's vendored `check-memory` through `make check-memory`
+- **[check-game-api.py](./check-game-api.py)** - `make check-game-api`: holds `tests/harness/game-api.txt` to a Caveman2Cosmos checkout's committed source (method, argument count, returned class); the executable's own names are counted apart, as no source shows them

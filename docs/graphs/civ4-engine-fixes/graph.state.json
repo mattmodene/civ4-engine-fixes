@@ -1,0 +1,3486 @@
+{
+  "graph": "fcbda3c5-ca18-49ce-96af-b028b9827858",
+  "pins": [
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "00191794-e646-50f0-b658-c5e1716c089a",
+      "sha256": "d786db3f973bf61c935d705010a2dac395a0b88b81b40493dfac546b55be5f73",
+      "unit": "docs/architecture/adrs/cef/CEF-006-test-artefacts-are-test-kind-stages.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "02d87e29-61bc-5565-bfde-a9a8e7dc22a1",
+      "sha256": "0b8b476544c200924f8a69c92ebb78a241130f437b2c5df0dc220292ac25e6e7",
+      "unit": "docs/architecture/adrs/cef/CEF-003-adapter-layout-and-identity.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "04111961-2d7c-5f48-b75a-3f9d7e353026",
+      "sha256": "955219613337cb44b0e8b5cb4c213f7921892422c75251d7afa5d484357287ad",
+      "unit": "docs/architecture/adrs/aut/AUT-006-deterministic-two-run-replay.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "0590cbb7-ef91-5df9-9d64-1d777c5451da",
+      "sha256": "0b8b476544c200924f8a69c92ebb78a241130f437b2c5df0dc220292ac25e6e7",
+      "unit": "docs/architecture/adrs/cef/CEF-003-adapter-layout-and-identity.md"
+    },
+    {
+      "pinnedAt": "2026-12-20T09:25:07Z",
+      "record": "073a152c-f0e2-58ca-88d8-f680722cf2c2",
+      "sha256": "36052c7a058d78c292bc8819af82536fb2ae3afde69ea3cba938c736ed2e4879",
+      "unit": "docs/minimap-engine-findings.md"
+    },
+    {
+      "pinnedAt": "2026-12-18T21:04:31Z",
+      "record": "073a152c-f0e2-58ca-88d8-f680722cf2c2",
+      "sha256": "bc5620e0815b7a35b13830b3105c90477bb3a7c49f5f57c05d2d9a0f525d2d0a",
+      "unit": "modules/minimap/core/fill_trace.cpp"
+    },
+    {
+      "pinnedAt": "2026-12-20T09:38:52Z",
+      "record": "073a152c-f0e2-58ca-88d8-f680722cf2c2",
+      "sha256": "66f69831a98c15fe15f09b78e47270d12b50c1882a9131b5af02346446a18dbb",
+      "unit": "modules/minimap/core/fill_trace.h"
+    },
+    {
+      "pinnedAt": "2026-12-02T22:34:04Z",
+      "record": "073a152c-f0e2-58ca-88d8-f680722cf2c2",
+      "sha256": "acd015a35250e45e2081663b7af79db5b916d4862c733e7a2574bcfa3a9a24ee",
+      "unit": "tests/minimap/test_fill_trace.cpp"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "0984a952-9983-5616-9ba8-011c4adaa85d",
+      "sha256": "abf0d4c8a2412bdc05799ea15ab792b3c0d1d95764f8936b1dd5f717b47d8d21",
+      "unit": "docs/architecture/adrs/aut/AUT-004-run-lifecycle.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T10:25:28Z",
+      "record": "1135d276-d7aa-5758-8e47-ca1b8d937392",
+      "sha256": "cdb842bb7161813b32b97687581f1ce7891f2b1c7f7d4d0b6ce4ab133f04cb76",
+      "unit": "docs/architecture/adrs/fix/FIX-001-minimap-replacement-whole-grid-view.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T10:25:00Z",
+      "record": "117e62cd-51f9-5bc9-9c01-1a468bb3624f",
+      "sha256": "acb2b43c91856fcf5d4b5f438daa750bb1921fdb12814d8fa2d828ba544671fd",
+      "unit": "adapters/bts/latitude/AUTHORISATION.md"
+    },
+    {
+      "pinnedAt": "2026-12-14T01:21:00Z",
+      "record": "117e62cd-51f9-5bc9-9c01-1a468bb3624f",
+      "sha256": "3848d398595834e585b77b91b6f507b0c54c5e95bcfb827ea6bc30fad0456422",
+      "unit": "adapters/bts/latitude/bts-latitude.ini"
+    },
+    {
+      "pinnedAt": "2026-12-15T16:15:45Z",
+      "record": "117e62cd-51f9-5bc9-9c01-1a468bb3624f",
+      "sha256": "e1680a2168f57f2cad7fd530f44345624a9b4ede462f611dad9df37806e43db9",
+      "unit": "adapters/bts/latitude/bts-latitude.module.ini"
+    },
+    {
+      "pinnedAt": "2026-12-22T15:55:05Z",
+      "record": "117e62cd-51f9-5bc9-9c01-1a468bb3624f",
+      "sha256": "4beea290763bf2df65d89df314f08e34bb3ed07e5b144d15e3b7515b6de5fbf1",
+      "unit": "adapters/bts/latitude/builds.cpp"
+    },
+    {
+      "pinnedAt": "2026-12-22T15:55:05Z",
+      "record": "117e62cd-51f9-5bc9-9c01-1a468bb3624f",
+      "sha256": "11af510827a8daebac6f6a88ecda6adc14c99d452a1d5dd5894116fe1924209e",
+      "unit": "adapters/bts/latitude/builds_table.inc"
+    },
+    {
+      "pinnedAt": "2026-12-25T07:44:46Z",
+      "record": "117e62cd-51f9-5bc9-9c01-1a468bb3624f",
+      "sha256": "e3bf688f9331395a717bfa38cd30eb1ea6c456016f320477b430f4f10628ebc4",
+      "unit": "adapters/bts/latitude/module.cpp"
+    },
+    {
+      "pinnedAt": "2026-12-18T11:30:16Z",
+      "record": "117e62cd-51f9-5bc9-9c01-1a468bb3624f",
+      "sha256": "cb94d2c30611b441d4902912fe0afd92f436d7051e0ae653f8e7b47bbafb0d41",
+      "unit": "adapters/bts/latitude/module.mk"
+    },
+    {
+      "pinnedAt": "2026-12-03T15:53:39Z",
+      "record": "117e62cd-51f9-5bc9-9c01-1a468bb3624f",
+      "sha256": "9c69093372c2bdb9cd2c6008ffdbad73358c39b3ef740483b681976c9f2f199c",
+      "unit": "adapters/bts/latitude/replacement.h"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "117e62cd-51f9-5bc9-9c01-1a468bb3624f",
+      "sha256": "0b8b476544c200924f8a69c92ebb78a241130f437b2c5df0dc220292ac25e6e7",
+      "unit": "docs/architecture/adrs/cef/CEF-003-adapter-layout-and-identity.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T09:48:28Z",
+      "record": "117e62cd-51f9-5bc9-9c01-1a468bb3624f",
+      "sha256": "72b7a960b76aba1e7854481e9c0eb384c86271861fcda5ab541fff4d1fadb216",
+      "unit": "docs/architecture/adrs/fix/FIX-002-latitude-delivery.md"
+    },
+    {
+      "pinnedAt": "2026-12-16T14:26:52Z",
+      "record": "117e62cd-51f9-5bc9-9c01-1a468bb3624f",
+      "sha256": "51571a31def72a1d21f6f48312b4dae00d9336497d6e43eca278f6bb5e1d0ddc",
+      "unit": "docs/latitude-stock-bts.md"
+    },
+    {
+      "pinnedAt": "2026-12-22T15:55:05Z",
+      "record": "117e62cd-51f9-5bc9-9c01-1a468bb3624f",
+      "sha256": "bcd59170776ab61d802bff25c31846f055ad2b09c31c1681e01018a655950d16",
+      "unit": "lib/identity/identity.h"
+    },
+    {
+      "pinnedAt": "2026-12-15T16:15:45Z",
+      "record": "117e62cd-51f9-5bc9-9c01-1a468bb3624f",
+      "sha256": "feafc67f9082900defabff4189e0b4df249539b13fd91d14aba5b643a6dbd640",
+      "unit": "tests/loader-hosted/map_slots.h"
+    },
+    {
+      "pinnedAt": "2026-12-25T07:44:46Z",
+      "record": "117e62cd-51f9-5bc9-9c01-1a468bb3624f",
+      "sha256": "ef46fb2f878474a61fa1e85fee62696e2e4c232222b742b87afdff9fc24b0510",
+      "unit": "tests/loader-hosted/test_bts_latitude.cpp"
+    },
+    {
+      "pinnedAt": "2026-12-18T21:04:31Z",
+      "record": "117e62cd-51f9-5bc9-9c01-1a468bb3624f",
+      "sha256": "77fb4cb59959938303cb524e8e1bddb515662e0106d37224605fb48c0c607190",
+      "unit": "vendor/loader/lib/fixkit/mod_gate.h"
+    },
+    {
+      "pinnedAt": "2026-12-28T17:16:58Z",
+      "record": "119f391f-5f65-5985-807b-68297bb8e049",
+      "sha256": "4eb496b014f1f656ef7b0cd1384b3084699ce6aa1d6268964689cfc6d626d506",
+      "unit": "Makefile"
+    },
+    {
+      "pinnedAt": "2026-12-25T07:44:46Z",
+      "record": "119f391f-5f65-5985-807b-68297bb8e049",
+      "sha256": "f1111756c2e1af17177fbd79d801e309ed645e5aab871508483986be12fa0fd9",
+      "unit": "mk/automation.mk"
+    },
+    {
+      "pinnedAt": "2026-12-26T22:48:11Z",
+      "record": "119f391f-5f65-5985-807b-68297bb8e049",
+      "sha256": "6b7e60586444e2f6adbdb0ecfaf8bf584c420f6d803e1a9a8a14323be0be687f",
+      "unit": "mk/gates.mk"
+    },
+    {
+      "pinnedAt": "2026-12-29T02:30:10Z",
+      "record": "119f391f-5f65-5985-807b-68297bb8e049",
+      "sha256": "b05d33cfe8e68e689af33a61993206a7181dc1cdadf9977e70acb7d15f600db5",
+      "unit": "mk/loader-hosted.mk"
+    },
+    {
+      "pinnedAt": "2026-12-20T08:15:37Z",
+      "record": "119f391f-5f65-5985-807b-68297bb8e049",
+      "sha256": "1515c6d5143d1f61ac25654591738ddd8bd619a43752a0bcadcc75a68a8b3aae",
+      "unit": "mk/memory.mk"
+    },
+    {
+      "pinnedAt": "2026-12-22T15:55:05Z",
+      "record": "119f391f-5f65-5985-807b-68297bb8e049",
+      "sha256": "97a0b8ea744e939c12496cac07aae45998f9680e0ab9c13fa35ea475b99a4693",
+      "unit": "mk/modules.mk"
+    },
+    {
+      "pinnedAt": "2026-12-20T08:15:37Z",
+      "record": "119f391f-5f65-5985-807b-68297bb8e049",
+      "sha256": "82f09910d4e02e48f0389eee40eca7500dc5dd008144b13390db15dfea8fc533",
+      "unit": "mk/nobytes.mk"
+    },
+    {
+      "pinnedAt": "2026-12-26T22:48:11Z",
+      "record": "119f391f-5f65-5985-807b-68297bb8e049",
+      "sha256": "f561aa5d1f44a13d8b48e2f0ad7f721dbaa30f6db209d924f323f8bbf993e5b2",
+      "unit": "mk/oracle.mk"
+    },
+    {
+      "pinnedAt": "2026-12-26T22:48:11Z",
+      "record": "119f391f-5f65-5985-807b-68297bb8e049",
+      "sha256": "03342cff4f99e3f0904de6003e634d69437ebee48bdd584c59c0dc01945ac213",
+      "unit": "mk/signatures.mk"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "119f391f-5f65-5985-807b-68297bb8e049",
+      "sha256": "0793d5bfde30edf4d77365e30d11e364dad32fc63b422933956bb12d5455bea9",
+      "unit": "mk/stage.mk"
+    },
+    {
+      "pinnedAt": "2026-12-14T01:20:42Z",
+      "record": "119f391f-5f65-5985-807b-68297bb8e049",
+      "sha256": "0419006a67d5d0ceb1135895876b0c786e7fbc4edf54fc0360e3b04e19d8c312",
+      "unit": "modules/automation/marker.h"
+    },
+    {
+      "pinnedAt": "2026-12-22T11:07:44Z",
+      "record": "119f391f-5f65-5985-807b-68297bb8e049",
+      "sha256": "42c0790dcabab9387ded834aa4f0dcb584cae11c0d4ab19fc019b9c7b1b036b6",
+      "unit": "tests/tools/test_check_nobytes.py"
+    },
+    {
+      "pinnedAt": "2026-12-26T18:18:43Z",
+      "record": "119f391f-5f65-5985-807b-68297bb8e049",
+      "sha256": "445ebd8655639e8cc1dec8ea6e1228cca27095c14b0edc46ee8ad53e0c9657f6",
+      "unit": "tests/tools/test_fresh_build.py"
+    },
+    {
+      "pinnedAt": "2026-12-17T17:43:46Z",
+      "record": "119f391f-5f65-5985-807b-68297bb8e049",
+      "sha256": "29491ecee1f052af5f98ea76a87bc4c5b8ce510287f376f3cb53a254349424fd",
+      "unit": "tools/check-no-automation-scan.sh"
+    },
+    {
+      "pinnedAt": "2026-12-08T14:38:12Z",
+      "record": "119f391f-5f65-5985-807b-68297bb8e049",
+      "sha256": "d77d7d53012928d517edf5a1c710b0d7dad28459c12eda9bc8f74b9ca60b8b82",
+      "unit": "tools/check-no-automation.py"
+    },
+    {
+      "pinnedAt": "2026-12-14T01:20:42Z",
+      "record": "119f391f-5f65-5985-807b-68297bb8e049",
+      "sha256": "5e933c207e5657b00a2c4c3c3167f529082435251b24b98e83690c321a331f0e",
+      "unit": "tools/check-no-oracle.py"
+    },
+    {
+      "pinnedAt": "2026-12-20T08:15:37Z",
+      "record": "119f391f-5f65-5985-807b-68297bb8e049",
+      "sha256": "40e98a5fe2929016ad7fd97819ced5c9a3564f37c5cb7708623a27bf0185fd9e",
+      "unit": "tools/check-test-stage.py"
+    },
+    {
+      "pinnedAt": "2026-12-26T18:18:43Z",
+      "record": "119f391f-5f65-5985-807b-68297bb8e049",
+      "sha256": "1df8c787e52ccf396ad3c4d51bfa2d95614e8c827876b4156d9c187deed94e8a",
+      "unit": "tools/fresh-build.sh"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "119f391f-5f65-5985-807b-68297bb8e049",
+      "sha256": "b27c07a1e36b325b908fc1f3d13eb2f397642d8518dd522ac599e6013b4928da",
+      "unit": "tools/ini-check.cpp"
+    },
+    {
+      "pinnedAt": "2026-12-14T01:20:42Z",
+      "record": "119f391f-5f65-5985-807b-68297bb8e049",
+      "sha256": "94a3d2f3dd27f657b065d582367dd8252f18bfcda94837d7fac041d63bd6718e",
+      "unit": "tools/lib-selftest-refresh.sh"
+    },
+    {
+      "pinnedAt": "2026-12-29T02:30:10Z",
+      "record": "119f391f-5f65-5985-807b-68297bb8e049",
+      "sha256": "68b1cc428235f8e73c0bfba2df595f822fb0df320f72949014413dbf9393d162",
+      "unit": "tools/memory-budget.txt"
+    },
+    {
+      "pinnedAt": "2026-12-30T10:33:20Z",
+      "record": "119f391f-5f65-5985-807b-68297bb8e049",
+      "sha256": "bcebe036abe7f8fac17c78aa18fb2519cea03890c26a2353e943e285c8817be3",
+      "unit": "tools/nobytes-digests.txt"
+    },
+    {
+      "pinnedAt": "2026-12-17T17:43:46Z",
+      "record": "119f391f-5f65-5985-807b-68297bb8e049",
+      "sha256": "1619e9380a8cabb77b36639cf135aec55489fe44a8f1b7329951df063ebbf622",
+      "unit": "tools/selftest-automation-scan.sh"
+    },
+    {
+      "pinnedAt": "2026-12-29T02:30:10Z",
+      "record": "119f391f-5f65-5985-807b-68297bb8e049",
+      "sha256": "c3fc9f40250af5596f7a0b7687a754c7dbb4852bcc899db4111bda5b94ff2379",
+      "unit": "tools/selftest-stage-play.sh"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "119f391f-5f65-5985-807b-68297bb8e049",
+      "sha256": "adeffdb7c6e4db6afeccff6213f2143ff955083896c7dfe122af0075cf82dfad",
+      "unit": "tools/selftest-stage-test.sh"
+    },
+    {
+      "pinnedAt": "2026-12-22T11:07:44Z",
+      "record": "119f391f-5f65-5985-807b-68297bb8e049",
+      "sha256": "6550c023cfe7eb5e3f2d52d5971e10a064490580461718db7334437ad88389e7",
+      "unit": "tools/selftest-stage.sh"
+    },
+    {
+      "pinnedAt": "2026-12-29T02:30:10Z",
+      "record": "119f391f-5f65-5985-807b-68297bb8e049",
+      "sha256": "d92d028a9abe48f85b2497ac55c8a09f0b951c1c94cadf4c1d80c602b941b13a",
+      "unit": "tools/size-budget.txt"
+    },
+    {
+      "pinnedAt": "2026-12-20T09:38:52Z",
+      "record": "119f391f-5f65-5985-807b-68297bb8e049",
+      "sha256": "decc1d0237a91c09c9e4176c6b0983b0d7d771c76a34c61fd77feaeb52c54285",
+      "unit": "tools/stage-manifest-test.txt"
+    },
+    {
+      "pinnedAt": "2026-12-29T02:30:10Z",
+      "record": "119f391f-5f65-5985-807b-68297bb8e049",
+      "sha256": "8695741f1ea939a65a8348d52b8b7de0d34b800fcc10223e4f3a667643c410af",
+      "unit": "tools/stage-manifest.txt"
+    },
+    {
+      "pinnedAt": "2026-12-22T11:07:44Z",
+      "record": "119f391f-5f65-5985-807b-68297bb8e049",
+      "sha256": "62ec0996cc181dde7b34b7d361de85cba10a6a25061487eb7230ad9e502cecac",
+      "unit": "tools/stage.sh"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "119f391f-5f65-5985-807b-68297bb8e049",
+      "sha256": "9995ffdd44dd1f12b39c4d41f7a0b1c5f0082bc9df343e9ab71f31091edbfbeb",
+      "unit": "tools/stagelib.py"
+    },
+    {
+      "pinnedAt": "2026-12-20T08:15:37Z",
+      "record": "119f391f-5f65-5985-807b-68297bb8e049",
+      "sha256": "0cd15025506005e193857932e0953abae409474247eaf41e59c4ca7d62c58915",
+      "unit": "vendor/loader/tests/tools/test_check_signatures.py"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "119f391f-5f65-5985-807b-68297bb8e049",
+      "sha256": "00dbabe8827d9c929380d03c6225f7eb8c467cd13732fcbb213783e70880b3cb",
+      "unit": "vendor/loader/tools/check-memory.py"
+    },
+    {
+      "pinnedAt": "2026-12-18T21:04:31Z",
+      "record": "119f391f-5f65-5985-807b-68297bb8e049",
+      "sha256": "d491c299c156eef473a4a040110792c89fa444ea711a7fdd943bcbec94f255f6",
+      "unit": "vendor/loader/tools/check-signatures.py"
+    },
+    {
+      "pinnedAt": "2026-12-30T09:48:28Z",
+      "record": "129a319b-3c4c-5894-9c76-64f836aa2c37",
+      "sha256": "72b7a960b76aba1e7854481e9c0eb384c86271861fcda5ab541fff4d1fadb216",
+      "unit": "docs/architecture/adrs/fix/FIX-002-latitude-delivery.md"
+    },
+    {
+      "pinnedAt": "2026-12-22T11:07:44Z",
+      "record": "129a319b-3c4c-5894-9c76-64f836aa2c37",
+      "sha256": "a9e956da240d806d04a843a49a215efb8da23a72a8f4d9ce84a002620cc2e5bb",
+      "unit": "docs/latitude-coverage-c2c.md"
+    },
+    {
+      "pinnedAt": "2026-12-09T19:01:13Z",
+      "record": "129a319b-3c4c-5894-9c76-64f836aa2c37",
+      "sha256": "a63e3f4ca20f1f0d4ee8287f6a615b97367f59651ca56409baaaecc651bfaa23",
+      "unit": "docs/latitude-spikes-l1-l2.md"
+    },
+    {
+      "pinnedAt": "2026-12-16T14:26:52Z",
+      "record": "129a319b-3c4c-5894-9c76-64f836aa2c37",
+      "sha256": "51571a31def72a1d21f6f48312b4dae00d9336497d6e43eca278f6bb5e1d0ddc",
+      "unit": "docs/latitude-stock-bts.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "1336bc5c-bbff-58ad-9c7e-85131ffa1d8c",
+      "sha256": "a5e7a83601bd0edce7ca259787c44d89dff828d514f925f0e633da0cf50d5bc2",
+      "unit": "docs/architecture/adrs/cef/CEF-007-harness-applies-manager-profiles-and-installs-nothing.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "13af2ed1-a4be-5282-9058-23cdcc39e386",
+      "sha256": "45381303994042a24c48946a08e1ff929fcb55c84024e47e113772b5b805c938",
+      "unit": "docs/architecture/adrs/cef/CEF-004-module-sidecar-agreement-check-and-default-configuration-merge.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "13f5daf5-4d20-5beb-92bc-239a857b5e72",
+      "sha256": "955219613337cb44b0e8b5cb4c213f7921892422c75251d7afa5d484357287ad",
+      "unit": "docs/architecture/adrs/aut/AUT-006-deterministic-two-run-replay.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "14e509a6-40d7-59e6-bde2-0766c016f01a",
+      "sha256": "d74d54a757d1aad4cb0295f2130fe110a35618c73febf7e058b0e37c8277a61c",
+      "unit": "docs/architecture/adrs/fix/FIX-003-pak-memory-mapping-lever-deferred.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T09:48:28Z",
+      "record": "17c7aef6-210e-524e-a045-928f8efe6fcc",
+      "sha256": "72b7a960b76aba1e7854481e9c0eb384c86271861fcda5ab541fff4d1fadb216",
+      "unit": "docs/architecture/adrs/fix/FIX-002-latitude-delivery.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "17e2d6b2-6fd9-54df-9c8c-a6c45f72a1e0",
+      "sha256": "b52777ab5e0e42e80f23bf59849bbb1fdba02b8634285517568f8ef69c59fbad",
+      "unit": "docs/architecture/adrs/cef/CEF-005-agent-automation-module-separate-developer-package.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "188ad64f-82d7-5e0f-8365-3db183d89526",
+      "sha256": "45381303994042a24c48946a08e1ff929fcb55c84024e47e113772b5b805c938",
+      "unit": "docs/architecture/adrs/cef/CEF-004-module-sidecar-agreement-check-and-default-configuration-merge.md"
+    },
+    {
+      "pinnedAt": "2026-12-18T11:30:16Z",
+      "record": "1af380e6-b3ce-5aa1-8963-99a5f527719c",
+      "sha256": "6234e8cbafd2fb31ba09f3afd26134199ed5faa718b5552d9c06ad6a82f0ad78",
+      "unit": "mk/automation-sigtable.mk"
+    },
+    {
+      "pinnedAt": "2026-12-29T02:30:10Z",
+      "record": "1af380e6-b3ce-5aa1-8963-99a5f527719c",
+      "sha256": "3c154943a6530a0ae7380bb3ded90ff2c4ee949074033a63e887d565f450da3e",
+      "unit": "mk/sigtable.mk"
+    },
+    {
+      "pinnedAt": "2026-12-18T21:04:31Z",
+      "record": "1af380e6-b3ce-5aa1-8963-99a5f527719c",
+      "sha256": "4db586cebb071da83282c04a4c7daf7f4a70315c053dc78ee8c3cebb2007e291",
+      "unit": "tests/automation/test_direct_fill.cpp"
+    },
+    {
+      "pinnedAt": "2026-12-27T02:12:27Z",
+      "record": "1af380e6-b3ce-5aa1-8963-99a5f527719c",
+      "sha256": "d96e83d5e52970239ac96245ae6864a1b1c6f602d28d125dd0d62ae5817880e9",
+      "unit": "tests/loader-hosted/test_automation_fill.cpp"
+    },
+    {
+      "pinnedAt": "2026-12-29T02:30:10Z",
+      "record": "1af380e6-b3ce-5aa1-8963-99a5f527719c",
+      "sha256": "44642de44d6edfe5446a7baafc60bd54d3f976ee02d1000006e77597a7e4377f",
+      "unit": "tests/tools/test_module_sigtables.py"
+    },
+    {
+      "pinnedAt": "2026-12-18T11:30:16Z",
+      "record": "1af380e6-b3ce-5aa1-8963-99a5f527719c",
+      "sha256": "89b18cf19662f1fea14d71922dfb1bbab9400e65adf3815daf2656941b42454f",
+      "unit": "vendor/loader/mk/sigtable.mk"
+    },
+    {
+      "pinnedAt": "2026-12-18T21:04:31Z",
+      "record": "1af380e6-b3ce-5aa1-8963-99a5f527719c",
+      "sha256": "02c433d7a748879b3f6149c0113927d3cf9a6ad676b3a5951a3050be4e725bed",
+      "unit": "vendor/loader/tools/gen-sigtable.py"
+    },
+    {
+      "pinnedAt": "2026-12-30T10:25:28Z",
+      "record": "1f053403-23dd-51b3-8899-e917601eb2da",
+      "sha256": "cdb842bb7161813b32b97687581f1ce7891f2b1c7f7d4d0b6ce4ab133f04cb76",
+      "unit": "docs/architecture/adrs/fix/FIX-001-minimap-replacement-whole-grid-view.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "201c662a-d8fd-519b-8cfe-aa3f5ec8512a",
+      "sha256": "0b8b476544c200924f8a69c92ebb78a241130f437b2c5df0dc220292ac25e6e7",
+      "unit": "docs/architecture/adrs/cef/CEF-003-adapter-layout-and-identity.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "2164fd4d-2712-5dc3-8773-ba8f9f87df89",
+      "sha256": "45381303994042a24c48946a08e1ff929fcb55c84024e47e113772b5b805c938",
+      "unit": "docs/architecture/adrs/cef/CEF-004-module-sidecar-agreement-check-and-default-configuration-merge.md"
+    },
+    {
+      "pinnedAt": "2026-12-26T22:48:11Z",
+      "record": "21d70d17-a065-52dc-9dbf-1dfe4346826c",
+      "sha256": "f561aa5d1f44a13d8b48e2f0ad7f721dbaa30f6db209d924f323f8bbf993e5b2",
+      "unit": "mk/oracle.mk"
+    },
+    {
+      "pinnedAt": "2026-12-18T21:04:31Z",
+      "record": "21d70d17-a065-52dc-9dbf-1dfe4346826c",
+      "sha256": "97a132c9f323fc8664b36fe926d93454840aba8f9e093f2627d315fd86dc2a39",
+      "unit": "modules/minimap/core/oracle.cpp"
+    },
+    {
+      "pinnedAt": "2026-12-09T19:01:13Z",
+      "record": "21d70d17-a065-52dc-9dbf-1dfe4346826c",
+      "sha256": "1b47c49cfa5dcc2a0247d5552647499b609bf7ea2e167ade7f8ca9cb1e0d071a",
+      "unit": "modules/minimap/core/oracle.h"
+    },
+    {
+      "pinnedAt": "2026-12-02T21:14:57Z",
+      "record": "21d70d17-a065-52dc-9dbf-1dfe4346826c",
+      "sha256": "7ca78955ab43e4bfc194b75c22eded4c4c8d74493c5dfd47f6380f0f66c0c295",
+      "unit": "modules/minimap/core/oracle_engine.cpp"
+    },
+    {
+      "pinnedAt": "2026-12-02T06:58:41Z",
+      "record": "21d70d17-a065-52dc-9dbf-1dfe4346826c",
+      "sha256": "0155e360f0173d8bfc13c67a019d627401b7252246540248b5670da3de789356",
+      "unit": "modules/minimap/core/oracle_engine.h"
+    },
+    {
+      "pinnedAt": "2026-12-18T11:30:16Z",
+      "record": "21d70d17-a065-52dc-9dbf-1dfe4346826c",
+      "sha256": "32ead70108ef4455c0d6ca6f1bb1bfcd7be1549856bc9f203cb621c621dcbb96",
+      "unit": "modules/minimap/module.mk"
+    },
+    {
+      "pinnedAt": "2026-12-02T06:58:41Z",
+      "record": "21d70d17-a065-52dc-9dbf-1dfe4346826c",
+      "sha256": "8cd1cef62dc07c35591a58b474e2c2fad5cee2e735bdbfdf1828c8665fc52183",
+      "unit": "tests/gates_oracle_fixture.cpp"
+    },
+    {
+      "pinnedAt": "2026-12-02T21:14:57Z",
+      "record": "21d70d17-a065-52dc-9dbf-1dfe4346826c",
+      "sha256": "8985cd2e9815deaa27ea65ce5ec7328c39c63ea0b5e5b3b639467db0ea9c20fa",
+      "unit": "tests/minimap/test_oracle.cpp"
+    },
+    {
+      "pinnedAt": "2026-12-14T01:20:42Z",
+      "record": "21d70d17-a065-52dc-9dbf-1dfe4346826c",
+      "sha256": "5e933c207e5657b00a2c4c3c3167f529082435251b24b98e83690c321a331f0e",
+      "unit": "tools/check-no-oracle.py"
+    },
+    {
+      "pinnedAt": "2026-12-30T09:48:28Z",
+      "record": "23d04994-5954-5663-b6c5-ab72e684d501",
+      "sha256": "8dbd3d4f06e35ca9682ceda10ca7d83adae9cfc66ceb7623b3de503f71a7af56",
+      "unit": "docs/architecture/adrs/fix/FIX-004-pak-mapping-key-honoured-at-the-catalog-call.md"
+    },
+    {
+      "pinnedAt": "2026-12-08T14:42:26Z",
+      "record": "247bbb28-6292-53dc-a86b-482bf9a00e11",
+      "sha256": "e9dd8507f4bf0c6f42458e41aea833ad0bd3f6127272335eee9bf4d58541ed67",
+      "unit": "ENGINE_FIXES_VERSION"
+    },
+    {
+      "pinnedAt": "2026-12-30T10:25:49Z",
+      "record": "247bbb28-6292-53dc-a86b-482bf9a00e11",
+      "sha256": "73f365fee142eb4faae4aed3de8291731fd90a881a9fb404a65df7cd3134d9c9",
+      "unit": "README-DEV.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T10:25:28Z",
+      "record": "247bbb28-6292-53dc-a86b-482bf9a00e11",
+      "sha256": "d036824af847e3017cf55702702846f26605cbdc93b9a147a6be16eb67e1ebce",
+      "unit": "SECURITY.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "247bbb28-6292-53dc-a86b-482bf9a00e11",
+      "sha256": "b52777ab5e0e42e80f23bf59849bbb1fdba02b8634285517568f8ef69c59fbad",
+      "unit": "docs/architecture/adrs/cef/CEF-005-agent-automation-module-separate-developer-package.md"
+    },
+    {
+      "pinnedAt": "2026-12-26T18:18:43Z",
+      "record": "247bbb28-6292-53dc-a86b-482bf9a00e11",
+      "sha256": "13e335d1f0644c1e0fd5b46da6f6076a46a1a8717926e60f7dd47d9116033ff3",
+      "unit": "mk/automation-package.mk"
+    },
+    {
+      "pinnedAt": "2026-12-26T18:18:43Z",
+      "record": "247bbb28-6292-53dc-a86b-482bf9a00e11",
+      "sha256": "3fcb852f56fe2590e633dd3c17199c53e07a9f7fcbf7ce10a9566e38366360c0",
+      "unit": "mk/release.mk"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "247bbb28-6292-53dc-a86b-482bf9a00e11",
+      "sha256": "a034cc3a6c95ccbee8a7d7214aec03b56acc0a9b23edf50dac7f5c2c83a86c25",
+      "unit": "tests/tools/test_release.py"
+    },
+    {
+      "pinnedAt": "2026-12-09T20:03:46Z",
+      "record": "247bbb28-6292-53dc-a86b-482bf9a00e11",
+      "sha256": "b92bc222eaed5049fcc0a9e2276a3c05f5a33030f984ee3128bb741befd60a0f",
+      "unit": "tools/check-automation-no-exit.py"
+    },
+    {
+      "pinnedAt": "2026-12-20T08:15:37Z",
+      "record": "247bbb28-6292-53dc-a86b-482bf9a00e11",
+      "sha256": "ef5ead0ab7ee429e6f8b2aee6c3a2e1a960457da57205eebeccafee4e74bf70f",
+      "unit": "tools/check-automation-package.py"
+    },
+    {
+      "pinnedAt": "2026-12-14T01:20:49Z",
+      "record": "247bbb28-6292-53dc-a86b-482bf9a00e11",
+      "sha256": "876299bb70c0e660cb182fd85d598aa8dfa2c026737370013b27697ed1ee3a0c",
+      "unit": "tools/check-automation-separate.sh"
+    },
+    {
+      "pinnedAt": "2026-12-14T01:20:49Z",
+      "record": "247bbb28-6292-53dc-a86b-482bf9a00e11",
+      "sha256": "7a4c494c9dafe5f4c36f3c18710fb857838889c05dfc62c811c521a028c2315a",
+      "unit": "tools/release.py"
+    },
+    {
+      "pinnedAt": "2026-12-14T01:20:49Z",
+      "record": "247bbb28-6292-53dc-a86b-482bf9a00e11",
+      "sha256": "d9fc5ae7a04c81bd37000be781a81a881587ca84f3220e413b95a6c49d6811c0",
+      "unit": "tools/selftest-automation-separate.sh"
+    },
+    {
+      "pinnedAt": "2026-12-14T01:20:49Z",
+      "record": "247bbb28-6292-53dc-a86b-482bf9a00e11",
+      "sha256": "608cf9c926698644c7c8723df4011c8f6b5ee1d23ca985a7e6caee20e6f54a07",
+      "unit": "tools/selftest-stage-automation-refresh.sh"
+    },
+    {
+      "pinnedAt": "2026-12-25T07:44:46Z",
+      "record": "247bbb28-6292-53dc-a86b-482bf9a00e11",
+      "sha256": "6e2e337ed4c96bf5345ea1730a65be361b1e280c5ffc68d9305a2f50797b8aa9",
+      "unit": "tools/selftest-stage-automation.sh"
+    },
+    {
+      "pinnedAt": "2026-12-18T21:04:31Z",
+      "record": "247bbb28-6292-53dc-a86b-482bf9a00e11",
+      "sha256": "e7f24816ebe2f9b4dbb240113e9fcd7d806e4ad694b8c8639811bd4d86b2cc16",
+      "unit": "tools/stage-automation.sh"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "2652fb37-1f31-53cf-b1e8-d482afd87206",
+      "sha256": "955219613337cb44b0e8b5cb4c213f7921892422c75251d7afa5d484357287ad",
+      "unit": "docs/architecture/adrs/aut/AUT-006-deterministic-two-run-replay.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "26f4458d-0fe9-5332-8b30-2e37e69e293b",
+      "sha256": "955219613337cb44b0e8b5cb4c213f7921892422c75251d7afa5d484357287ad",
+      "unit": "docs/architecture/adrs/aut/AUT-006-deterministic-two-run-replay.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "2940d506-007d-59d8-af80-f6bd7a22f73c",
+      "sha256": "955219613337cb44b0e8b5cb4c213f7921892422c75251d7afa5d484357287ad",
+      "unit": "docs/architecture/adrs/aut/AUT-006-deterministic-two-run-replay.md"
+    },
+    {
+      "pinnedAt": "2026-12-18T11:30:16Z",
+      "record": "2fbf5a0e-bcd2-5651-9129-ad5135411a2d",
+      "sha256": "f8049d83441075cc29b1a7c578470762bb89f65f9ffbee6d6ced10b21c0291ac",
+      "unit": "mk/vendor.mk"
+    },
+    {
+      "pinnedAt": "2026-12-20T08:15:37Z",
+      "record": "2fbf5a0e-bcd2-5651-9129-ad5135411a2d",
+      "sha256": "1459e3b6be3b7196fc8bdda94d7f695d94ec504a77c416b1a2902fcb660d06aa",
+      "unit": "tests/tools/test_vendor_wiring.py"
+    },
+    {
+      "pinnedAt": "2026-12-30T10:33:20Z",
+      "record": "2fbf5a0e-bcd2-5651-9129-ad5135411a2d",
+      "sha256": "33dacddf63fa64231e016c9a1324c4b00d2e0bd0820553525de94d825c64aeed",
+      "unit": "vendor/loader/pins.txt"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "2fbf5a0e-bcd2-5651-9129-ad5135411a2d",
+      "sha256": "836f8004cb7ea70672cb73c64ce9e738e4b09a7cef34d668ac93790da3185d23",
+      "unit": "vendor/loader/tools/build-kit.txt"
+    },
+    {
+      "pinnedAt": "2026-12-20T08:15:37Z",
+      "record": "2fbf5a0e-bcd2-5651-9129-ad5135411a2d",
+      "sha256": "e27a80db9af7faa71a8943f4f01d91c0b38dcd18455350431230188e2bbeefb0",
+      "unit": "vendor/loader/tools/check-vendor.py"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "2fc3552a-ad13-54e7-b8e4-7fdb72bfa717",
+      "sha256": "a43a9304e60fbd54bc81f9f8ce10bc4f8f6f1451ff80171018dfcaf24314299f",
+      "unit": "docs/architecture/adrs/cef/CEF-002-module-state-classification-and-multiplayer-policy.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T09:48:28Z",
+      "record": "313b6db2-cc8e-5a91-beb1-efc8daebe3c8",
+      "sha256": "72b7a960b76aba1e7854481e9c0eb384c86271861fcda5ab541fff4d1fadb216",
+      "unit": "docs/architecture/adrs/fix/FIX-002-latitude-delivery.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T09:48:28Z",
+      "record": "32c140a4-4eed-5fd0-8647-83b824f28aa1",
+      "sha256": "72b7a960b76aba1e7854481e9c0eb384c86271861fcda5ab541fff4d1fadb216",
+      "unit": "docs/architecture/adrs/fix/FIX-002-latitude-delivery.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T10:25:28Z",
+      "record": "341fe73d-a058-559a-926d-b4b46db6e549",
+      "sha256": "cdb842bb7161813b32b97687581f1ce7891f2b1c7f7d4d0b6ce4ab133f04cb76",
+      "unit": "docs/architecture/adrs/fix/FIX-001-minimap-replacement-whole-grid-view.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "352cc866-1664-530e-a361-4c0384f626f9",
+      "sha256": "b52777ab5e0e42e80f23bf59849bbb1fdba02b8634285517568f8ef69c59fbad",
+      "unit": "docs/architecture/adrs/cef/CEF-005-agent-automation-module-separate-developer-package.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "353366b4-415d-5f15-bd17-a5c64112bec1",
+      "sha256": "d786db3f973bf61c935d705010a2dac395a0b88b81b40493dfac546b55be5f73",
+      "unit": "docs/architecture/adrs/cef/CEF-006-test-artefacts-are-test-kind-stages.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "35de4e47-2092-5a62-8e7c-f31ac3c719c5",
+      "sha256": "dac56618bdd61ebde85eccc43ea6f2d9ce840806371a2702f94df8fbd16ee85d",
+      "unit": "docs/architecture/adrs/cef/CEF-001-one-dll-per-fix-against-vendored-sdk.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "36394a68-2f6f-5514-8529-e49a25e2c02c",
+      "sha256": "ee3bdcc36cd5543d2df846fbf9556ad33016b971d8ce51e61d670685a321e61e",
+      "unit": "docs/architecture/adrs/aut/AUT-001-menu-console-pump-driven-from-the-loader-tick.md"
+    },
+    {
+      "pinnedAt": "2026-12-18T21:04:31Z",
+      "record": "367876e1-14a8-530b-aa36-067d1179eb34",
+      "sha256": "cdb7cf2252a42dc61adcc2f1f180b8fbac08da1df7b5ed58d32660d48e5cf786",
+      "unit": "modules/minimap/core/build_gates.cpp"
+    },
+    {
+      "pinnedAt": "2026-12-09T19:01:13Z",
+      "record": "367876e1-14a8-530b-aa36-067d1179eb34",
+      "sha256": "6f8a7a422007d24bbc2b8fa2db5ce9ae948f498195695ca6f4feee9e1384844d",
+      "unit": "modules/minimap/core/build_gates.h"
+    },
+    {
+      "pinnedAt": "2026-12-29T02:30:10Z",
+      "record": "367876e1-14a8-530b-aa36-067d1179eb34",
+      "sha256": "ad7e904662baec6ab664f0a5f001924475c974cbace4776654e3731f76b44ad0",
+      "unit": "modules/minimap/core/shell.cpp"
+    },
+    {
+      "pinnedAt": "2026-12-29T02:30:10Z",
+      "record": "367876e1-14a8-530b-aa36-067d1179eb34",
+      "sha256": "6024fbcdd1d33120c1fd7402fe15541b044771e071e60749c57ac18cb6fa9dbc",
+      "unit": "modules/minimap/core/shell.h"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "367876e1-14a8-530b-aa36-067d1179eb34",
+      "sha256": "dfdcc62c099a42f113fba1fa9a3bc40e0e141005ce67424f8d72ee7ed03ee178",
+      "unit": "modules/minimap/minimap.ini"
+    },
+    {
+      "pinnedAt": "2026-12-18T11:30:16Z",
+      "record": "367876e1-14a8-530b-aa36-067d1179eb34",
+      "sha256": "2aaa7e539921d9b5b28ae9251725294eeb5741624cc11a2bfb45fdfcca3449ac",
+      "unit": "tests/minimap/test_build_gates.cpp"
+    },
+    {
+      "pinnedAt": "2026-12-29T02:30:10Z",
+      "record": "367876e1-14a8-530b-aa36-067d1179eb34",
+      "sha256": "d0a75da6aabb5a0eeb8313c2956c66ba1824f81fead40ed5c80d2a91ffccc532",
+      "unit": "vendor/loader/tests/fixkit/fakehost.h"
+    },
+    {
+      "pinnedAt": "2026-12-30T10:25:28Z",
+      "record": "37d319a5-6b64-5a14-93ab-daf241752b7b",
+      "sha256": "bfb4208e42f53aba982185b98a61fd450b169a098fcea8c1e038dd25d0e796fb",
+      "unit": "adapters/c2c/latitude/AUTHORISATION.md"
+    },
+    {
+      "pinnedAt": "2026-12-22T15:55:05Z",
+      "record": "37d319a5-6b64-5a14-93ab-daf241752b7b",
+      "sha256": "6c250e8d43d136b57f78a23408eac08266115f46d457253b883feb7b4005ede9",
+      "unit": "adapters/c2c/latitude/builds.cpp"
+    },
+    {
+      "pinnedAt": "2026-12-22T15:55:05Z",
+      "record": "37d319a5-6b64-5a14-93ab-daf241752b7b",
+      "sha256": "49733b23f3acb681627e21bca9685025acbda4683ae9b003d240333ee1991c22",
+      "unit": "adapters/c2c/latitude/builds.h"
+    },
+    {
+      "pinnedAt": "2026-12-14T01:21:04Z",
+      "record": "37d319a5-6b64-5a14-93ab-daf241752b7b",
+      "sha256": "fe672815c4173306aa6cf7020935de058c9b7e4e51dcc29138643b781391de8a",
+      "unit": "adapters/c2c/latitude/c2c-latitude.ini"
+    },
+    {
+      "pinnedAt": "2026-12-22T15:55:05Z",
+      "record": "37d319a5-6b64-5a14-93ab-daf241752b7b",
+      "sha256": "93f82c5576d3619bd3b251b60545da10f409d81522f1a837615f2e8e453c7263",
+      "unit": "adapters/c2c/latitude/c2c-latitude.module.ini"
+    },
+    {
+      "pinnedAt": "2026-12-25T07:44:46Z",
+      "record": "37d319a5-6b64-5a14-93ab-daf241752b7b",
+      "sha256": "176f48e275318d1fbfb221c148d7c800fc5ab68feaedaf8e8173d287bdedcc35",
+      "unit": "adapters/c2c/latitude/module.cpp"
+    },
+    {
+      "pinnedAt": "2026-12-22T11:07:44Z",
+      "record": "37d319a5-6b64-5a14-93ab-daf241752b7b",
+      "sha256": "f927a9814d47b0125332ad14d0213c67ad534cd4714733985d482295b5bd4ee7",
+      "unit": "adapters/c2c/latitude/module.mk"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "37d319a5-6b64-5a14-93ab-daf241752b7b",
+      "sha256": "0b8b476544c200924f8a69c92ebb78a241130f437b2c5df0dc220292ac25e6e7",
+      "unit": "docs/architecture/adrs/cef/CEF-003-adapter-layout-and-identity.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "37d319a5-6b64-5a14-93ab-daf241752b7b",
+      "sha256": "45381303994042a24c48946a08e1ff929fcb55c84024e47e113772b5b805c938",
+      "unit": "docs/architecture/adrs/cef/CEF-004-module-sidecar-agreement-check-and-default-configuration-merge.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T09:48:28Z",
+      "record": "37d319a5-6b64-5a14-93ab-daf241752b7b",
+      "sha256": "72b7a960b76aba1e7854481e9c0eb384c86271861fcda5ab541fff4d1fadb216",
+      "unit": "docs/architecture/adrs/fix/FIX-002-latitude-delivery.md"
+    },
+    {
+      "pinnedAt": "2026-12-22T11:07:44Z",
+      "record": "37d319a5-6b64-5a14-93ab-daf241752b7b",
+      "sha256": "a9e956da240d806d04a843a49a215efb8da23a72a8f4d9ce84a002620cc2e5bb",
+      "unit": "docs/latitude-coverage-c2c.md"
+    },
+    {
+      "pinnedAt": "2026-12-22T15:55:05Z",
+      "record": "37d319a5-6b64-5a14-93ab-daf241752b7b",
+      "sha256": "42ef7d02b6ce903293636649c62f8dbb66e728cd0dc396bf6a880c3fb1a2b4a1",
+      "unit": "tests/loader-hosted/c2c_test_builds.inc"
+    },
+    {
+      "pinnedAt": "2026-12-15T16:15:45Z",
+      "record": "37d319a5-6b64-5a14-93ab-daf241752b7b",
+      "sha256": "feafc67f9082900defabff4189e0b4df249539b13fd91d14aba5b643a6dbd640",
+      "unit": "tests/loader-hosted/map_slots.h"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "37d319a5-6b64-5a14-93ab-daf241752b7b",
+      "sha256": "aea5eaf0ac05c85809e377a66847c116da079392086dbc1a0b3a27d737d96782",
+      "unit": "tests/loader-hosted/test_c2c_latitude.cpp"
+    },
+    {
+      "pinnedAt": "2026-12-18T21:04:31Z",
+      "record": "37d319a5-6b64-5a14-93ab-daf241752b7b",
+      "sha256": "77fb4cb59959938303cb524e8e1bddb515662e0106d37224605fb48c0c607190",
+      "unit": "vendor/loader/lib/fixkit/mod_gate.h"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "383bb24d-1ef3-5b64-ae4b-d739910ea143",
+      "sha256": "0b8b476544c200924f8a69c92ebb78a241130f437b2c5df0dc220292ac25e6e7",
+      "unit": "docs/architecture/adrs/cef/CEF-003-adapter-layout-and-identity.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T10:25:28Z",
+      "record": "3b56b9ed-492b-5688-8be6-bcf14b6f33ce",
+      "sha256": "cdb842bb7161813b32b97687581f1ce7891f2b1c7f7d4d0b6ce4ab133f04cb76",
+      "unit": "docs/architecture/adrs/fix/FIX-001-minimap-replacement-whole-grid-view.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "3b854ee8-fc8b-568d-8c4d-aedfaa06926f",
+      "sha256": "0b8b476544c200924f8a69c92ebb78a241130f437b2c5df0dc220292ac25e6e7",
+      "unit": "docs/architecture/adrs/cef/CEF-003-adapter-layout-and-identity.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "3c129b5b-1d2b-55a8-a8ef-c39f85281c1a",
+      "sha256": "b52777ab5e0e42e80f23bf59849bbb1fdba02b8634285517568f8ef69c59fbad",
+      "unit": "docs/architecture/adrs/cef/CEF-005-agent-automation-module-separate-developer-package.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "3cfcead3-aaf4-5045-b3cd-0ce3ac9a3d7c",
+      "sha256": "a43a9304e60fbd54bc81f9f8ce10bc4f8f6f1451ff80171018dfcaf24314299f",
+      "unit": "docs/architecture/adrs/cef/CEF-002-module-state-classification-and-multiplayer-policy.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "3d1d1a22-a0f3-56f5-9bcd-228706f6046e",
+      "sha256": "d74d54a757d1aad4cb0295f2130fe110a35618c73febf7e058b0e37c8277a61c",
+      "unit": "docs/architecture/adrs/fix/FIX-003-pak-memory-mapping-lever-deferred.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "3f522d33-a932-54a5-8931-3b0d5921818a",
+      "sha256": "a5e7a83601bd0edce7ca259787c44d89dff828d514f925f0e633da0cf50d5bc2",
+      "unit": "docs/architecture/adrs/cef/CEF-007-harness-applies-manager-profiles-and-installs-nothing.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T09:48:28Z",
+      "record": "4303690a-0f6d-585f-b2b6-12a7164ecc60",
+      "sha256": "8dbd3d4f06e35ca9682ceda10ca7d83adae9cfc66ceb7623b3de503f71a7af56",
+      "unit": "docs/architecture/adrs/fix/FIX-004-pak-mapping-key-honoured-at-the-catalog-call.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T09:48:28Z",
+      "record": "437413c0-f03c-585a-8237-61c07e2892e1",
+      "sha256": "72b7a960b76aba1e7854481e9c0eb384c86271861fcda5ab541fff4d1fadb216",
+      "unit": "docs/architecture/adrs/fix/FIX-002-latitude-delivery.md"
+    },
+    {
+      "pinnedAt": "2026-12-09T19:01:13Z",
+      "record": "437413c0-f03c-585a-8237-61c07e2892e1",
+      "sha256": "a63e3f4ca20f1f0d4ee8287f6a615b97367f59651ca56409baaaecc651bfaa23",
+      "unit": "docs/latitude-spikes-l1-l2.md"
+    },
+    {
+      "pinnedAt": "2026-12-15T16:15:45Z",
+      "record": "437413c0-f03c-585a-8237-61c07e2892e1",
+      "sha256": "7f7d9578265bae1e9f20b7afc0354a1b401a872c321ecc92691e61f95dcf6557",
+      "unit": "lib/latitude/INDEX.md"
+    },
+    {
+      "pinnedAt": "2026-12-18T21:04:31Z",
+      "record": "437413c0-f03c-585a-8237-61c07e2892e1",
+      "sha256": "a2a04435bea541f95c52ba94d09a67ef407c5aea798fc257b71d216fd47b5425",
+      "unit": "lib/latitude/core.cpp"
+    },
+    {
+      "pinnedAt": "2026-12-18T21:04:31Z",
+      "record": "437413c0-f03c-585a-8237-61c07e2892e1",
+      "sha256": "ddc5f2a65b7c5730b6c09dca588c13085a7e41ebd4006614f51119d84eef8276",
+      "unit": "lib/latitude/host.cpp"
+    },
+    {
+      "pinnedAt": "2026-12-22T15:55:05Z",
+      "record": "437413c0-f03c-585a-8237-61c07e2892e1",
+      "sha256": "44c93f6d9df148ec698aa26e779d67aab0e6ff0b831f5931e64afc52ab285d5c",
+      "unit": "lib/latitude/latitude.h"
+    },
+    {
+      "pinnedAt": "2026-12-15T16:15:45Z",
+      "record": "437413c0-f03c-585a-8237-61c07e2892e1",
+      "sha256": "92d4573a87a205e653870b70802d33b155b343245f9b8a3eeed527e7b8fc4d01",
+      "unit": "tests/latitude/fake_bridge.h"
+    },
+    {
+      "pinnedAt": "2026-12-20T09:38:52Z",
+      "record": "437413c0-f03c-585a-8237-61c07e2892e1",
+      "sha256": "dcc016018beabbdacf6a2392b5d0864c3235926e8c9dac8004d45b7b36f9679a",
+      "unit": "tests/latitude/test_core.cpp"
+    },
+    {
+      "pinnedAt": "2026-12-15T16:15:45Z",
+      "record": "437413c0-f03c-585a-8237-61c07e2892e1",
+      "sha256": "d555fcd3082a96d5485fd2683c701d29d01a378b7be5ec755d9fb048d477a3b0",
+      "unit": "tests/latitude/test_install.cpp"
+    },
+    {
+      "pinnedAt": "2026-12-22T15:55:05Z",
+      "record": "437e9d38-7f84-5d0b-8ba4-0761f9332579",
+      "sha256": "6c250e8d43d136b57f78a23408eac08266115f46d457253b883feb7b4005ede9",
+      "unit": "adapters/c2c/latitude/builds.cpp"
+    },
+    {
+      "pinnedAt": "2026-12-22T15:55:05Z",
+      "record": "437e9d38-7f84-5d0b-8ba4-0761f9332579",
+      "sha256": "49733b23f3acb681627e21bca9685025acbda4683ae9b003d240333ee1991c22",
+      "unit": "adapters/c2c/latitude/builds.h"
+    },
+    {
+      "pinnedAt": "2026-12-22T15:55:05Z",
+      "record": "437e9d38-7f84-5d0b-8ba4-0761f9332579",
+      "sha256": "93f82c5576d3619bd3b251b60545da10f409d81522f1a837615f2e8e453c7263",
+      "unit": "adapters/c2c/latitude/c2c-latitude.module.ini"
+    },
+    {
+      "pinnedAt": "2026-12-22T11:07:44Z",
+      "record": "437e9d38-7f84-5d0b-8ba4-0761f9332579",
+      "sha256": "35d4c43817229fac9576b459571153fcbdeeafd82fd153340f5a4bf993834e78",
+      "unit": "adapters/c2c/latitude/c2c-latitude.pdb-requests.txt"
+    },
+    {
+      "pinnedAt": "2026-12-25T07:44:46Z",
+      "record": "437e9d38-7f84-5d0b-8ba4-0761f9332579",
+      "sha256": "176f48e275318d1fbfb221c148d7c800fc5ab68feaedaf8e8173d287bdedcc35",
+      "unit": "adapters/c2c/latitude/module.cpp"
+    },
+    {
+      "pinnedAt": "2026-12-22T11:07:44Z",
+      "record": "437e9d38-7f84-5d0b-8ba4-0761f9332579",
+      "sha256": "f927a9814d47b0125332ad14d0213c67ad534cd4714733985d482295b5bd4ee7",
+      "unit": "adapters/c2c/latitude/module.mk"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "437e9d38-7f84-5d0b-8ba4-0761f9332579",
+      "sha256": "0b8b476544c200924f8a69c92ebb78a241130f437b2c5df0dc220292ac25e6e7",
+      "unit": "docs/architecture/adrs/cef/CEF-003-adapter-layout-and-identity.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T09:48:28Z",
+      "record": "437e9d38-7f84-5d0b-8ba4-0761f9332579",
+      "sha256": "72b7a960b76aba1e7854481e9c0eb384c86271861fcda5ab541fff4d1fadb216",
+      "unit": "docs/architecture/adrs/fix/FIX-002-latitude-delivery.md"
+    },
+    {
+      "pinnedAt": "2026-12-22T15:55:05Z",
+      "record": "437e9d38-7f84-5d0b-8ba4-0761f9332579",
+      "sha256": "bcd59170776ab61d802bff25c31846f055ad2b09c31c1681e01018a655950d16",
+      "unit": "lib/identity/identity.h"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "437e9d38-7f84-5d0b-8ba4-0761f9332579",
+      "sha256": "82ac5b5c9deaab0fdfb3a4e7fd5d9a754efee667b64411aa4dd2788760e55242",
+      "unit": "lib/pdbgate/pdbgate.h"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "437e9d38-7f84-5d0b-8ba4-0761f9332579",
+      "sha256": "aea5eaf0ac05c85809e377a66847c116da079392086dbc1a0b3a27d737d96782",
+      "unit": "tests/loader-hosted/test_c2c_latitude.cpp"
+    },
+    {
+      "pinnedAt": "2026-12-22T11:07:44Z",
+      "record": "437e9d38-7f84-5d0b-8ba4-0761f9332579",
+      "sha256": "62ec0996cc181dde7b34b7d361de85cba10a6a25061487eb7230ad9e502cecac",
+      "unit": "tools/stage.sh"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "44466194-c4ef-5096-ad7a-a795d8f5a016",
+      "sha256": "45381303994042a24c48946a08e1ff929fcb55c84024e47e113772b5b805c938",
+      "unit": "docs/architecture/adrs/cef/CEF-004-module-sidecar-agreement-check-and-default-configuration-merge.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T09:48:28Z",
+      "record": "4aa3cedf-4566-5dc6-8282-fee5a077264b",
+      "sha256": "8dbd3d4f06e35ca9682ceda10ca7d83adae9cfc66ceb7623b3de503f71a7af56",
+      "unit": "docs/architecture/adrs/fix/FIX-004-pak-mapping-key-honoured-at-the-catalog-call.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T10:25:28Z",
+      "record": "4be4de13-cbf0-5d39-aaf4-3b1db8796d12",
+      "sha256": "cdb842bb7161813b32b97687581f1ce7891f2b1c7f7d4d0b6ce4ab133f04cb76",
+      "unit": "docs/architecture/adrs/fix/FIX-001-minimap-replacement-whole-grid-view.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "4c899f13-57ea-5320-83ad-c8777ef84b4b",
+      "sha256": "b52777ab5e0e42e80f23bf59849bbb1fdba02b8634285517568f8ef69c59fbad",
+      "unit": "docs/architecture/adrs/cef/CEF-005-agent-automation-module-separate-developer-package.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "4d5529f1-ce44-5400-9287-373a9d8f3001",
+      "sha256": "d786db3f973bf61c935d705010a2dac395a0b88b81b40493dfac546b55be5f73",
+      "unit": "docs/architecture/adrs/cef/CEF-006-test-artefacts-are-test-kind-stages.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "4ecd9173-0145-57e0-be24-8c1d649266f2",
+      "sha256": "a43a9304e60fbd54bc81f9f8ce10bc4f8f6f1451ff80171018dfcaf24314299f",
+      "unit": "docs/architecture/adrs/cef/CEF-002-module-state-classification-and-multiplayer-policy.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "52113c06-2231-527b-acca-d08606a2906d",
+      "sha256": "a43a9304e60fbd54bc81f9f8ce10bc4f8f6f1451ff80171018dfcaf24314299f",
+      "unit": "docs/architecture/adrs/cef/CEF-002-module-state-classification-and-multiplayer-policy.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "52113c06-2231-527b-acca-d08606a2906d",
+      "sha256": "b52777ab5e0e42e80f23bf59849bbb1fdba02b8634285517568f8ef69c59fbad",
+      "unit": "docs/architecture/adrs/cef/CEF-005-agent-automation-module-separate-developer-package.md"
+    },
+    {
+      "pinnedAt": "2026-12-20T09:25:07Z",
+      "record": "52113c06-2231-527b-acca-d08606a2906d",
+      "sha256": "36052c7a058d78c292bc8819af82536fb2ae3afde69ea3cba938c736ed2e4879",
+      "unit": "docs/minimap-engine-findings.md"
+    },
+    {
+      "pinnedAt": "2026-12-18T11:30:16Z",
+      "record": "52113c06-2231-527b-acca-d08606a2906d",
+      "sha256": "a4539585c13f74756f7f7c205d51527a8b1226cefed09b9ca6f798241bbed800",
+      "unit": "mk/automation-build.mk"
+    },
+    {
+      "pinnedAt": "2026-12-26T18:18:43Z",
+      "record": "52113c06-2231-527b-acca-d08606a2906d",
+      "sha256": "13e335d1f0644c1e0fd5b46da6f6076a46a1a8717926e60f7dd47d9116033ff3",
+      "unit": "mk/automation-package.mk"
+    },
+    {
+      "pinnedAt": "2026-12-18T11:30:16Z",
+      "record": "52113c06-2231-527b-acca-d08606a2906d",
+      "sha256": "6234e8cbafd2fb31ba09f3afd26134199ed5faa718b5552d9c06ad6a82f0ad78",
+      "unit": "mk/automation-sigtable.mk"
+    },
+    {
+      "pinnedAt": "2026-12-25T07:44:46Z",
+      "record": "52113c06-2231-527b-acca-d08606a2906d",
+      "sha256": "f1111756c2e1af17177fbd79d801e309ed645e5aab871508483986be12fa0fd9",
+      "unit": "mk/automation.mk"
+    },
+    {
+      "pinnedAt": "2026-12-29T02:30:10Z",
+      "record": "52113c06-2231-527b-acca-d08606a2906d",
+      "sha256": "b05d33cfe8e68e689af33a61993206a7181dc1cdadf9977e70acb7d15f600db5",
+      "unit": "mk/loader-hosted.mk"
+    },
+    {
+      "pinnedAt": "2026-12-14T05:02:44Z",
+      "record": "52113c06-2231-527b-acca-d08606a2906d",
+      "sha256": "0a945b0d2fbef4a9857dcd5312b4a8ec30d771b26cce2332315d81e76ef87d6e",
+      "unit": "modules/automation/automation.ini"
+    },
+    {
+      "pinnedAt": "2026-12-15T16:15:45Z",
+      "record": "52113c06-2231-527b-acca-d08606a2906d",
+      "sha256": "dec59b0e794b9f05e89ecff9940a45923b28b140709a687b3fc3dc62e01ea643",
+      "unit": "modules/automation/automation.module.ini"
+    },
+    {
+      "pinnedAt": "2026-12-18T21:04:31Z",
+      "record": "52113c06-2231-527b-acca-d08606a2906d",
+      "sha256": "8b2ce38f0207ed6c270856de4f3b0f683455cd92bce902d57d50d713c5cca85f",
+      "unit": "modules/automation/core/command.cpp"
+    },
+    {
+      "pinnedAt": "2026-12-15T16:15:45Z",
+      "record": "52113c06-2231-527b-acca-d08606a2906d",
+      "sha256": "1abcb36901458c0774493fa1757d34d9eb66657aa9260c1ec69468c965080526",
+      "unit": "modules/automation/core/command.h"
+    },
+    {
+      "pinnedAt": "2026-12-18T21:04:31Z",
+      "record": "52113c06-2231-527b-acca-d08606a2906d",
+      "sha256": "add13f3cfecd2d01b4b4717f605dfbf9ec16e1607c5188e6da8688edf7a21b33",
+      "unit": "modules/automation/core/direct_fill.cpp"
+    },
+    {
+      "pinnedAt": "2026-12-20T09:38:52Z",
+      "record": "52113c06-2231-527b-acca-d08606a2906d",
+      "sha256": "1ea396898516016112007b4d5e79a34fc90fcf4ea9478aaf4e9c6dd9eed845ba",
+      "unit": "modules/automation/core/direct_fill.h"
+    },
+    {
+      "pinnedAt": "2026-12-18T21:04:31Z",
+      "record": "52113c06-2231-527b-acca-d08606a2906d",
+      "sha256": "1c546c7263acb52dfcbd5a65c1e3ba30e44a57ad484cc6ef40eccbec00fe15d2",
+      "unit": "modules/automation/core/iface.cpp"
+    },
+    {
+      "pinnedAt": "2026-12-18T11:30:16Z",
+      "record": "52113c06-2231-527b-acca-d08606a2906d",
+      "sha256": "f7c81f33c33279e57e914f7db0f108aae915e866acf9e6e30f3600e398b679a5",
+      "unit": "modules/automation/core/iface.h"
+    },
+    {
+      "pinnedAt": "2026-12-18T21:04:31Z",
+      "record": "52113c06-2231-527b-acca-d08606a2906d",
+      "sha256": "c4be2be542b7369fa334b91cc9c02c2e251787e40fc9498c20176f1617b703b4",
+      "unit": "modules/automation/core/map_report.cpp"
+    },
+    {
+      "pinnedAt": "2026-12-15T16:15:45Z",
+      "record": "52113c06-2231-527b-acca-d08606a2906d",
+      "sha256": "17020eda3571be04c4be22f203ce44afba05608caaf59f33f392fa616d88e1d4",
+      "unit": "modules/automation/core/map_report.h"
+    },
+    {
+      "pinnedAt": "2026-12-18T21:04:31Z",
+      "record": "52113c06-2231-527b-acca-d08606a2906d",
+      "sha256": "14ea490f37bf6d9eacd81c442bbeff03d4c2af174cc5331400232451f8283af9",
+      "unit": "modules/automation/core/pump.cpp"
+    },
+    {
+      "pinnedAt": "2026-12-09T20:03:46Z",
+      "record": "52113c06-2231-527b-acca-d08606a2906d",
+      "sha256": "8b384f58a355ee9c6a727447bee43cf92a9d18970377cca9e45439eeaaff08d1",
+      "unit": "modules/automation/core/pump.h"
+    },
+    {
+      "pinnedAt": "2026-12-09T20:03:46Z",
+      "record": "52113c06-2231-527b-acca-d08606a2906d",
+      "sha256": "113690d89923293150b15579dfb2fdc65b789874249bfe9b2bf3c92d4eba9078",
+      "unit": "modules/automation/core/session_kind.h"
+    },
+    {
+      "pinnedAt": "2026-12-14T01:20:53Z",
+      "record": "52113c06-2231-527b-acca-d08606a2906d",
+      "sha256": "0419006a67d5d0ceb1135895876b0c786e7fbc4edf54fc0360e3b04e19d8c312",
+      "unit": "modules/automation/marker.h"
+    },
+    {
+      "pinnedAt": "2026-12-20T19:53:17Z",
+      "record": "52113c06-2231-527b-acca-d08606a2906d",
+      "sha256": "646cace99a52788952cce3d6b51f3333bb372d21069750b8721c568bc123bb00",
+      "unit": "modules/automation/module.cpp"
+    },
+    {
+      "pinnedAt": "2026-12-15T16:15:45Z",
+      "record": "52113c06-2231-527b-acca-d08606a2906d",
+      "sha256": "41c466b0a44f99c2f392e1e0371f291fbcd947bd23ac6a399e228e7fe91b9071",
+      "unit": "modules/automation/module.mk"
+    },
+    {
+      "pinnedAt": "2026-12-14T14:40:13Z",
+      "record": "52113c06-2231-527b-acca-d08606a2906d",
+      "sha256": "8f3f84870c105bef3f8c20853864db1ba337ed19645ab40f968ec39888fdfbfe",
+      "unit": "signatures/exe-gog-4a0c27e6/automation-fill-light.sighash"
+    },
+    {
+      "pinnedAt": "2026-12-14T14:40:13Z",
+      "record": "52113c06-2231-527b-acca-d08606a2906d",
+      "sha256": "0cb962c5c7cf598b7cefe91f4f48731f5d90810604b1a2561fc632b93c38c552",
+      "unit": "signatures/exe-gog-4a0c27e6/automation-fill-rebuild.sighash"
+    },
+    {
+      "pinnedAt": "2026-12-18T11:30:16Z",
+      "record": "52113c06-2231-527b-acca-d08606a2906d",
+      "sha256": "5986717ffca246bec8c034e8cf3efca4e9b2dffc0292761cb627bf679cd668e6",
+      "unit": "tests/automation/fake_fill.h"
+    },
+    {
+      "pinnedAt": "2026-12-14T23:51:09Z",
+      "record": "52113c06-2231-527b-acca-d08606a2906d",
+      "sha256": "40703be23e1af9542372f8ee2b3e8dde1b63b0f9db65adae5c77ca8f62a06a88",
+      "unit": "tests/automation/fake_iface.h"
+    },
+    {
+      "pinnedAt": "2026-12-14T23:51:09Z",
+      "record": "52113c06-2231-527b-acca-d08606a2906d",
+      "sha256": "88cec2e8b41b319b075d709902b0f4e33e5d7a5fe4a3e9c7cb89de5d27187f93",
+      "unit": "tests/automation/test_command.cpp"
+    },
+    {
+      "pinnedAt": "2026-12-18T21:04:31Z",
+      "record": "52113c06-2231-527b-acca-d08606a2906d",
+      "sha256": "4db586cebb071da83282c04a4c7daf7f4a70315c053dc78ee8c3cebb2007e291",
+      "unit": "tests/automation/test_direct_fill.cpp"
+    },
+    {
+      "pinnedAt": "2026-12-14T23:51:09Z",
+      "record": "52113c06-2231-527b-acca-d08606a2906d",
+      "sha256": "aa04998e0186d9992bf8e4f4ead4ba54f1bf734927f885e81402972fa83eca9b",
+      "unit": "tests/automation/test_iface.cpp"
+    },
+    {
+      "pinnedAt": "2026-12-15T16:15:45Z",
+      "record": "52113c06-2231-527b-acca-d08606a2906d",
+      "sha256": "ce19056f372ccf9bcdf9a3586e49aaf4d1c7e94da893af5e4e02a1593eb7f3e4",
+      "unit": "tests/automation/test_map_report.cpp"
+    },
+    {
+      "pinnedAt": "2026-12-18T21:04:31Z",
+      "record": "52113c06-2231-527b-acca-d08606a2906d",
+      "sha256": "5d2bcc13c7a083a05928f8c295007918be9a1985e7d5fb0f0448f29ab068fc27",
+      "unit": "tests/automation/test_module.cpp"
+    },
+    {
+      "pinnedAt": "2026-12-08T18:45:17Z",
+      "record": "52113c06-2231-527b-acca-d08606a2906d",
+      "sha256": "9929c01ba60e2833e6b4e99062cea17b395d964dbfc79820c75e49efaffd0d6b",
+      "unit": "tests/automation/test_pump.cpp"
+    },
+    {
+      "pinnedAt": "2026-12-14T23:51:09Z",
+      "record": "52113c06-2231-527b-acca-d08606a2906d",
+      "sha256": "c115eb4d3905b9cc21d11ef1496a2d714312dc9388ea683f0e4f209cb8ae1a0c",
+      "unit": "tests/loader-hosted/test_automation.cpp"
+    },
+    {
+      "pinnedAt": "2026-12-27T02:12:27Z",
+      "record": "52113c06-2231-527b-acca-d08606a2906d",
+      "sha256": "d96e83d5e52970239ac96245ae6864a1b1c6f602d28d125dd0d62ae5817880e9",
+      "unit": "tests/loader-hosted/test_automation_fill.cpp"
+    },
+    {
+      "pinnedAt": "2026-12-09T20:03:46Z",
+      "record": "52113c06-2231-527b-acca-d08606a2906d",
+      "sha256": "66c014b5270fedfaedc373f48b17b2da2a56bd1512cc1889bac065306f086e28",
+      "unit": "tools/import-allowlist-automation.txt"
+    },
+    {
+      "pinnedAt": "2026-12-20T09:38:52Z",
+      "record": "52113c06-2231-527b-acca-d08606a2906d",
+      "sha256": "74a787818390468c2f56a3e4412e89f33b01db1fc1711315c9fb203db8303a78",
+      "unit": "tools/size-budget-automation.txt"
+    },
+    {
+      "pinnedAt": "2026-12-18T21:04:31Z",
+      "record": "52113c06-2231-527b-acca-d08606a2906d",
+      "sha256": "7d3223f52065216a366b1e91113d145684e4186b9736112749a875762d94b2bf",
+      "unit": "vendor/loader/lib/fixkit/pe_text.h"
+    },
+    {
+      "pinnedAt": "2026-12-20T17:58:35Z",
+      "record": "52113c06-2231-527b-acca-d08606a2906d",
+      "sha256": "b2acec0b7d96004ce69f782ec07c482b4fcb244abed6f2649236eb0e89044acf",
+      "unit": "vendor/loader/lib/fixkit/window_scan.h"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "525e4054-040f-5538-b505-450ebb249db0",
+      "sha256": "45381303994042a24c48946a08e1ff929fcb55c84024e47e113772b5b805c938",
+      "unit": "docs/architecture/adrs/cef/CEF-004-module-sidecar-agreement-check-and-default-configuration-merge.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "57edbfe6-1168-57d7-b680-286b24e0b6ff",
+      "sha256": "d74d54a757d1aad4cb0295f2130fe110a35618c73febf7e058b0e37c8277a61c",
+      "unit": "docs/architecture/adrs/fix/FIX-003-pak-memory-mapping-lever-deferred.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "5a497143-5c90-582a-9c56-d2f9c004f0a6",
+      "sha256": "45381303994042a24c48946a08e1ff929fcb55c84024e47e113772b5b805c938",
+      "unit": "docs/architecture/adrs/cef/CEF-004-module-sidecar-agreement-check-and-default-configuration-merge.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T09:48:28Z",
+      "record": "5c1be354-c5fd-596b-ba4c-8f015bc897ac",
+      "sha256": "8dbd3d4f06e35ca9682ceda10ca7d83adae9cfc66ceb7623b3de503f71a7af56",
+      "unit": "docs/architecture/adrs/fix/FIX-004-pak-mapping-key-honoured-at-the-catalog-call.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "5c1be354-c5fd-596b-ba4c-8f015bc897ac",
+      "sha256": "ae447e2510e5905aa2932d8041087aa03a1242801665ffc3e818dfafb1023b9e",
+      "unit": "docs/pak-mapping-fix-design.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "5ca11d55-a618-5dc4-982c-ba3a063f5842",
+      "sha256": "dac56618bdd61ebde85eccc43ea6f2d9ce840806371a2702f94df8fbd16ee85d",
+      "unit": "docs/architecture/adrs/cef/CEF-001-one-dll-per-fix-against-vendored-sdk.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "60282cb5-eaa2-5a76-bcc1-5ec179a89adb",
+      "sha256": "45381303994042a24c48946a08e1ff929fcb55c84024e47e113772b5b805c938",
+      "unit": "docs/architecture/adrs/cef/CEF-004-module-sidecar-agreement-check-and-default-configuration-merge.md"
+    },
+    {
+      "pinnedAt": "2026-12-02T06:58:41Z",
+      "record": "6641e658-428b-5aaa-9f72-1aba8f76bcba",
+      "sha256": "4f291802c7a69482e32771b41e5b493c4f7d5c76a10760bbd7c6bad6181161f9",
+      "unit": "modules/minimap/core/size_policy.cpp"
+    },
+    {
+      "pinnedAt": "2026-12-02T06:58:41Z",
+      "record": "6641e658-428b-5aaa-9f72-1aba8f76bcba",
+      "sha256": "709f70fe38897683b23b9701fa8b5dae928aeea7b3876b091f3ef35d458e6dd7",
+      "unit": "modules/minimap/core/size_policy.h"
+    },
+    {
+      "pinnedAt": "2026-12-02T21:14:57Z",
+      "record": "6641e658-428b-5aaa-9f72-1aba8f76bcba",
+      "sha256": "ce5361148061dc0238b676e8fd1d6f3018233ca06fbefbffa45810032da2dac6",
+      "unit": "tests/minimap/size_policy_vectors.txt"
+    },
+    {
+      "pinnedAt": "2026-12-02T06:58:41Z",
+      "record": "6641e658-428b-5aaa-9f72-1aba8f76bcba",
+      "sha256": "153c88212777eaf023bd8aed755fe8501ce7d09c5a4a30dc3fe7e303bbe68a0b",
+      "unit": "tests/minimap/test_size_policy.cpp"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "6740f496-f400-559e-97d1-2b80a2956cb4",
+      "sha256": "a43a9304e60fbd54bc81f9f8ce10bc4f8f6f1451ff80171018dfcaf24314299f",
+      "unit": "docs/architecture/adrs/cef/CEF-002-module-state-classification-and-multiplayer-policy.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "6801d96e-fe21-5820-a726-6c926a3d512e",
+      "sha256": "45381303994042a24c48946a08e1ff929fcb55c84024e47e113772b5b805c938",
+      "unit": "docs/architecture/adrs/cef/CEF-004-module-sidecar-agreement-check-and-default-configuration-merge.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "68fe5a85-78bb-5666-845f-e05075d7bbb1",
+      "sha256": "45381303994042a24c48946a08e1ff929fcb55c84024e47e113772b5b805c938",
+      "unit": "docs/architecture/adrs/cef/CEF-004-module-sidecar-agreement-check-and-default-configuration-merge.md"
+    },
+    {
+      "pinnedAt": "2026-12-02T06:58:41Z",
+      "record": "6c3164f8-e82f-5395-86c7-739637ed7c43",
+      "sha256": "53b9952c9673c0b2127e4b9ec91ae5f9b2c6c44bdd7590e743ca5ea8d97f15f1",
+      "unit": "mk/overlay-test.mk"
+    },
+    {
+      "pinnedAt": "2026-12-02T06:58:41Z",
+      "record": "6c3164f8-e82f-5395-86c7-739637ed7c43",
+      "sha256": "b3daa4cde4020c54230db688a21c46f0639f7ae9b360800891a9cf0848508005",
+      "unit": "tests/tools/test_check_overlay_alignment.py"
+    },
+    {
+      "pinnedAt": "2026-12-09T19:01:13Z",
+      "record": "6c3164f8-e82f-5395-86c7-739637ed7c43",
+      "sha256": "24a21770e5bc12d34c176fd09ff2b6bee231995cf1bf8131b2299027ce8821a6",
+      "unit": "tools/check-overlay-alignment.py"
+    },
+    {
+      "pinnedAt": "2026-12-30T09:48:28Z",
+      "record": "713ef774-bded-5d97-919b-6fabdaff40dd",
+      "sha256": "72b7a960b76aba1e7854481e9c0eb384c86271861fcda5ab541fff4d1fadb216",
+      "unit": "docs/architecture/adrs/fix/FIX-002-latitude-delivery.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "71d634a8-9647-5c0a-8a5a-467e818b60c4",
+      "sha256": "0b8b476544c200924f8a69c92ebb78a241130f437b2c5df0dc220292ac25e6e7",
+      "unit": "docs/architecture/adrs/cef/CEF-003-adapter-layout-and-identity.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T09:48:28Z",
+      "record": "72343661-2b8f-5796-ba04-c64983de83dc",
+      "sha256": "72b7a960b76aba1e7854481e9c0eb384c86271861fcda5ab541fff4d1fadb216",
+      "unit": "docs/architecture/adrs/fix/FIX-002-latitude-delivery.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T09:48:28Z",
+      "record": "735ae968-235e-5e8b-a8f4-c75b164de894",
+      "sha256": "8dbd3d4f06e35ca9682ceda10ca7d83adae9cfc66ceb7623b3de503f71a7af56",
+      "unit": "docs/architecture/adrs/fix/FIX-004-pak-mapping-key-honoured-at-the-catalog-call.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T09:48:28Z",
+      "record": "748c6e2d-f726-52f4-95a0-c378b26e94c3",
+      "sha256": "72b7a960b76aba1e7854481e9c0eb384c86271861fcda5ab541fff4d1fadb216",
+      "unit": "docs/architecture/adrs/fix/FIX-002-latitude-delivery.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "76479a53-30f2-5991-9e7f-7ee7e0b95165",
+      "sha256": "d786db3f973bf61c935d705010a2dac395a0b88b81b40493dfac546b55be5f73",
+      "unit": "docs/architecture/adrs/cef/CEF-006-test-artefacts-are-test-kind-stages.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "79afae3b-e0d4-5985-92a2-e358f6efd666",
+      "sha256": "dac56618bdd61ebde85eccc43ea6f2d9ce840806371a2702f94df8fbd16ee85d",
+      "unit": "docs/architecture/adrs/cef/CEF-001-one-dll-per-fix-against-vendored-sdk.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T09:48:28Z",
+      "record": "7a399a9a-af69-57aa-b8ef-c08acc9b062c",
+      "sha256": "8dbd3d4f06e35ca9682ceda10ca7d83adae9cfc66ceb7623b3de503f71a7af56",
+      "unit": "docs/architecture/adrs/fix/FIX-004-pak-mapping-key-honoured-at-the-catalog-call.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "7b1c37c6-59fd-58c3-b53a-ed4decc114b4",
+      "sha256": "a43a9304e60fbd54bc81f9f8ce10bc4f8f6f1451ff80171018dfcaf24314299f",
+      "unit": "docs/architecture/adrs/cef/CEF-002-module-state-classification-and-multiplayer-policy.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "7c806ce1-45b5-5d18-b554-e494cdbafd60",
+      "sha256": "a5e7a83601bd0edce7ca259787c44d89dff828d514f925f0e633da0cf50d5bc2",
+      "unit": "docs/architecture/adrs/cef/CEF-007-harness-applies-manager-profiles-and-installs-nothing.md"
+    },
+    {
+      "pinnedAt": "2026-12-02T06:58:41Z",
+      "record": "7c931139-8945-5418-b19d-8afccab4aa34",
+      "sha256": "7b009589949ad109b51eb6493f5adbb671580e48bbc8b53e9ebc64eea057ea4f",
+      "unit": "modules/minimap/core/mod_exports.cpp"
+    },
+    {
+      "pinnedAt": "2026-12-09T20:03:46Z",
+      "record": "7c931139-8945-5418-b19d-8afccab4aa34",
+      "sha256": "aeb2dd449d12846b55896f9b0263cbcf08f141684fa221eedf11a5a70c1405e2",
+      "unit": "modules/minimap/core/mod_exports.h"
+    },
+    {
+      "pinnedAt": "2026-12-02T06:58:41Z",
+      "record": "7c931139-8945-5418-b19d-8afccab4aa34",
+      "sha256": "8edf26a5dd7e5d819fc5ef4c8cd58073555f0af212707566abf55a1a6c418d7e",
+      "unit": "modules/minimap/core/pixel_buffer.cpp"
+    },
+    {
+      "pinnedAt": "2026-12-02T06:58:41Z",
+      "record": "7c931139-8945-5418-b19d-8afccab4aa34",
+      "sha256": "da35468db66ae604fdf05a043ca493fdaa9864e754bf00ef811b9f29b2f82104",
+      "unit": "modules/minimap/core/pixel_buffer.h"
+    },
+    {
+      "pinnedAt": "2026-12-29T02:30:10Z",
+      "record": "7c931139-8945-5418-b19d-8afccab4aa34",
+      "sha256": "4e30c36528948fe2f3503ad026be2fe3a8bef2139f20698011b0bdf8cd839b7c",
+      "unit": "modules/minimap/core/takeover.cpp"
+    },
+    {
+      "pinnedAt": "2026-12-29T02:30:10Z",
+      "record": "7c931139-8945-5418-b19d-8afccab4aa34",
+      "sha256": "7600e20bdcc236e3487ed2f4f5e9c357e891d75a6b6c1b748a4e9dd00705d171",
+      "unit": "modules/minimap/core/takeover.h"
+    },
+    {
+      "pinnedAt": "2026-12-18T21:04:31Z",
+      "record": "7c931139-8945-5418-b19d-8afccab4aa34",
+      "sha256": "6b3762b0f7d230225298c0b42f24f2d24407bc30c4352321ae86c65ff8b22190",
+      "unit": "modules/minimap/engine_glue.cpp"
+    },
+    {
+      "pinnedAt": "2026-12-18T11:30:16Z",
+      "record": "7c931139-8945-5418-b19d-8afccab4aa34",
+      "sha256": "e8ddaecf71508e8f07aeaae7936242a22675afa2d67d6812fc92e50910cd02dd",
+      "unit": "modules/minimap/engine_glue.h"
+    },
+    {
+      "pinnedAt": "2026-12-30T10:25:28Z",
+      "record": "7c931139-8945-5418-b19d-8afccab4aa34",
+      "sha256": "9f1c5506f58f5a29ba82e71594267c254654b3885bd135eb35d829472578a117",
+      "unit": "modules/minimap/module.cpp"
+    },
+    {
+      "pinnedAt": "2026-12-18T11:30:16Z",
+      "record": "7c931139-8945-5418-b19d-8afccab4aa34",
+      "sha256": "32ead70108ef4455c0d6ca6f1bb1bfcd7be1549856bc9f203cb621c621dcbb96",
+      "unit": "modules/minimap/module.mk"
+    },
+    {
+      "pinnedAt": "2026-12-29T02:30:10Z",
+      "record": "7c931139-8945-5418-b19d-8afccab4aa34",
+      "sha256": "52d3891a79c2bbb4acf87b48ddc0a68b8f7ca01d1d0475bd38929bc0dd204414",
+      "unit": "tests/loader-hosted/test_loader_hosted.cpp"
+    },
+    {
+      "pinnedAt": "2026-12-02T06:58:41Z",
+      "record": "7c931139-8945-5418-b19d-8afccab4aa34",
+      "sha256": "6f85df9616bb45c001f3a9d9677fd691b1f8f9c4dbdf253e9d252ec4f1a4ef6e",
+      "unit": "tests/minimap/fake_buffer.h"
+    },
+    {
+      "pinnedAt": "2026-12-29T02:30:10Z",
+      "record": "7c931139-8945-5418-b19d-8afccab4aa34",
+      "sha256": "e85cdfb21a85151611d97bf44ce52d1e4b30437949993ddd506d89c7421aed4c",
+      "unit": "tests/minimap/fake_data.h"
+    },
+    {
+      "pinnedAt": "2026-12-29T02:30:10Z",
+      "record": "7c931139-8945-5418-b19d-8afccab4aa34",
+      "sha256": "fbad0ef0bd6eff86e408944b5a2ad459945aa4440ed6a7b3d17ecf69a30209ef",
+      "unit": "tests/minimap/host_glue.cpp"
+    },
+    {
+      "pinnedAt": "2026-12-29T02:30:10Z",
+      "record": "7c931139-8945-5418-b19d-8afccab4aa34",
+      "sha256": "e42a245d2b6c93f66056612da6d83750991f1e975fbdc44138fdb548c3505019",
+      "unit": "tests/minimap/host_glue.h"
+    },
+    {
+      "pinnedAt": "2026-12-29T02:30:10Z",
+      "record": "7c931139-8945-5418-b19d-8afccab4aa34",
+      "sha256": "ab7893fcfa212bfe94f737a3d68cfb335f3edeaf1cf6c68997130b529ef80186",
+      "unit": "tests/minimap/test_module.cpp"
+    },
+    {
+      "pinnedAt": "2026-12-02T06:58:41Z",
+      "record": "7c931139-8945-5418-b19d-8afccab4aa34",
+      "sha256": "9dbf421603381fd0cd9639ef1a925edfd8ee2137e1939cc7029e8ba0af395f53",
+      "unit": "tests/minimap/test_pixel_buffer.cpp"
+    },
+    {
+      "pinnedAt": "2026-12-29T02:30:10Z",
+      "record": "7c931139-8945-5418-b19d-8afccab4aa34",
+      "sha256": "0e2d3bae3544e498e7abaf8194987e2bd2f4bd882645283e5a167f2b6babe47b",
+      "unit": "tests/minimap/test_takeover.cpp"
+    },
+    {
+      "pinnedAt": "2026-12-29T02:30:10Z",
+      "record": "7c931139-8945-5418-b19d-8afccab4aa34",
+      "sha256": "d92d028a9abe48f85b2497ac55c8a09f0b951c1c94cadf4c1d80c602b941b13a",
+      "unit": "tools/size-budget.txt"
+    },
+    {
+      "pinnedAt": "2026-12-30T09:48:28Z",
+      "record": "7c9c68cb-3e07-54c5-b8cc-8f5bcc9642bd",
+      "sha256": "72b7a960b76aba1e7854481e9c0eb384c86271861fcda5ab541fff4d1fadb216",
+      "unit": "docs/architecture/adrs/fix/FIX-002-latitude-delivery.md"
+    },
+    {
+      "pinnedAt": "2026-12-02T06:58:41Z",
+      "record": "7d5c93d6-19e1-5b6e-8b91-195cf903fd63",
+      "sha256": "ae1f25dd19587b14a1e945f1295d7697cf5b9dbc3f42704f29ccd108ca42ddf8",
+      "unit": "modules/minimap/core/direct_create.cpp"
+    },
+    {
+      "pinnedAt": "2026-12-09T19:01:13Z",
+      "record": "7d5c93d6-19e1-5b6e-8b91-195cf903fd63",
+      "sha256": "3abd3f31340a98371e44618da952207f0a3973b9ac8728396b5b9cf822a8ece8",
+      "unit": "modules/minimap/core/direct_create.h"
+    },
+    {
+      "pinnedAt": "2026-12-02T06:58:41Z",
+      "record": "7d5c93d6-19e1-5b6e-8b91-195cf903fd63",
+      "sha256": "17867cca358cb87423ed5e45ffa639b0723aceae6b49da1c95f96d8ec5dd88e8",
+      "unit": "tests/minimap/fake_direct.h"
+    },
+    {
+      "pinnedAt": "2026-12-18T11:30:16Z",
+      "record": "7d5c93d6-19e1-5b6e-8b91-195cf903fd63",
+      "sha256": "20fd86941eb5b68a7191d4c0098138d5f2c7a46fb8f61feb441c5ad941180c76",
+      "unit": "tests/minimap/test_direct_create.cpp"
+    },
+    {
+      "pinnedAt": "2026-12-30T09:48:28Z",
+      "record": "817e61ea-923f-5c05-a617-3be47d160d47",
+      "sha256": "72b7a960b76aba1e7854481e9c0eb384c86271861fcda5ab541fff4d1fadb216",
+      "unit": "docs/architecture/adrs/fix/FIX-002-latitude-delivery.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "868e6db0-07a6-5424-b3a5-c72e1b829c47",
+      "sha256": "0b8b476544c200924f8a69c92ebb78a241130f437b2c5df0dc220292ac25e6e7",
+      "unit": "docs/architecture/adrs/cef/CEF-003-adapter-layout-and-identity.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T10:25:28Z",
+      "record": "8bc47685-0b7b-5122-94c3-40252b16ea74",
+      "sha256": "cdb842bb7161813b32b97687581f1ce7891f2b1c7f7d4d0b6ce4ab133f04cb76",
+      "unit": "docs/architecture/adrs/fix/FIX-001-minimap-replacement-whole-grid-view.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "8fa166c6-b229-5097-87f8-d5bbec582ec4",
+      "sha256": "0b8b476544c200924f8a69c92ebb78a241130f437b2c5df0dc220292ac25e6e7",
+      "unit": "docs/architecture/adrs/cef/CEF-003-adapter-layout-and-identity.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "910962ab-8426-59ae-8d03-74ed76b96c53",
+      "sha256": "d74d54a757d1aad4cb0295f2130fe110a35618c73febf7e058b0e37c8277a61c",
+      "unit": "docs/architecture/adrs/fix/FIX-003-pak-memory-mapping-lever-deferred.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "91f7b5e7-ef6c-5b65-be32-cab0fc1c4df8",
+      "sha256": "955219613337cb44b0e8b5cb4c213f7921892422c75251d7afa5d484357287ad",
+      "unit": "docs/architecture/adrs/aut/AUT-006-deterministic-two-run-replay.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "930ab30c-770e-5095-931d-a68814f133a5",
+      "sha256": "d786db3f973bf61c935d705010a2dac395a0b88b81b40493dfac546b55be5f73",
+      "unit": "docs/architecture/adrs/cef/CEF-006-test-artefacts-are-test-kind-stages.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "93d9b6cf-d5cf-5d7b-af1e-e6ca621db38b",
+      "sha256": "955219613337cb44b0e8b5cb4c213f7921892422c75251d7afa5d484357287ad",
+      "unit": "docs/architecture/adrs/aut/AUT-006-deterministic-two-run-replay.md"
+    },
+    {
+      "pinnedAt": "2026-12-29T02:30:10Z",
+      "record": "93efe8cc-5ed1-55ad-a408-35710fb9e9a3",
+      "sha256": "911a44e77012cc9d356c717d2b9ee7d491180506b7412f8bf1eaeb22a883968f",
+      "unit": "modules/minimap/core/engine_inputs.cpp"
+    },
+    {
+      "pinnedAt": "2026-12-29T02:30:10Z",
+      "record": "93efe8cc-5ed1-55ad-a408-35710fb9e9a3",
+      "sha256": "c8da060f4b0abb4c704aead4ac34cd0ef96a94dad6010b9d30628345ec6e8d54",
+      "unit": "modules/minimap/core/engine_inputs.h"
+    },
+    {
+      "pinnedAt": "2026-12-18T21:04:31Z",
+      "record": "93efe8cc-5ed1-55ad-a408-35710fb9e9a3",
+      "sha256": "95a6d36931fd09a90da711e43e73c822b046c6c27c0eff1107e4a7d7364e5ac7",
+      "unit": "modules/minimap/core/lightmap_checks.cpp"
+    },
+    {
+      "pinnedAt": "2026-12-29T02:30:10Z",
+      "record": "93efe8cc-5ed1-55ad-a408-35710fb9e9a3",
+      "sha256": "ad7e904662baec6ab664f0a5f001924475c974cbace4776654e3731f76b44ad0",
+      "unit": "modules/minimap/core/shell.cpp"
+    },
+    {
+      "pinnedAt": "2026-12-29T02:30:10Z",
+      "record": "93efe8cc-5ed1-55ad-a408-35710fb9e9a3",
+      "sha256": "6024fbcdd1d33120c1fd7402fe15541b044771e071e60749c57ac18cb6fa9dbc",
+      "unit": "modules/minimap/core/shell.h"
+    },
+    {
+      "pinnedAt": "2026-12-29T02:30:10Z",
+      "record": "93efe8cc-5ed1-55ad-a408-35710fb9e9a3",
+      "sha256": "e845a74a6f7a9584861debcfe44f698301ff39aec80d11eda1677feab5a5d3bb",
+      "unit": "tests/minimap/fake_engine.h"
+    },
+    {
+      "pinnedAt": "2026-12-18T11:30:16Z",
+      "record": "93efe8cc-5ed1-55ad-a408-35710fb9e9a3",
+      "sha256": "c267fc7c8b218849a881ee77c319299fe0b96b937d07b406df34eafcf07fa006",
+      "unit": "tests/minimap/test_engine_inputs.cpp"
+    },
+    {
+      "pinnedAt": "2026-12-29T02:30:10Z",
+      "record": "93efe8cc-5ed1-55ad-a408-35710fb9e9a3",
+      "sha256": "d0a75da6aabb5a0eeb8313c2956c66ba1824f81fead40ed5c80d2a91ffccc532",
+      "unit": "vendor/loader/tests/fixkit/fakehost.h"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "954ae228-cace-52c1-8c3a-321591dd0271",
+      "sha256": "955219613337cb44b0e8b5cb4c213f7921892422c75251d7afa5d484357287ad",
+      "unit": "docs/architecture/adrs/aut/AUT-006-deterministic-two-run-replay.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "9a54a9a1-99a4-5eeb-85a6-9244c2e21437",
+      "sha256": "45381303994042a24c48946a08e1ff929fcb55c84024e47e113772b5b805c938",
+      "unit": "docs/architecture/adrs/cef/CEF-004-module-sidecar-agreement-check-and-default-configuration-merge.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "9d2cd54a-a2c1-5cde-a39e-f418b74c644e",
+      "sha256": "955219613337cb44b0e8b5cb4c213f7921892422c75251d7afa5d484357287ad",
+      "unit": "docs/architecture/adrs/aut/AUT-006-deterministic-two-run-replay.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "9df32afc-523b-5db0-b970-ea625dd7bab1",
+      "sha256": "a43a9304e60fbd54bc81f9f8ce10bc4f8f6f1451ff80171018dfcaf24314299f",
+      "unit": "docs/architecture/adrs/cef/CEF-002-module-state-classification-and-multiplayer-policy.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "9df32afc-523b-5db0-b970-ea625dd7bab1",
+      "sha256": "0b8b476544c200924f8a69c92ebb78a241130f437b2c5df0dc220292ac25e6e7",
+      "unit": "docs/architecture/adrs/cef/CEF-003-adapter-layout-and-identity.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:14Z",
+      "record": "a0b38043-73dc-5c83-bf31-e88eeee73a46",
+      "sha256": "b52777ab5e0e42e80f23bf59849bbb1fdba02b8634285517568f8ef69c59fbad",
+      "unit": "docs/architecture/adrs/cef/CEF-005-agent-automation-module-separate-developer-package.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "a0ff0c08-360c-59f8-821c-7e695bd336a8",
+      "sha256": "0b8b476544c200924f8a69c92ebb78a241130f437b2c5df0dc220292ac25e6e7",
+      "unit": "docs/architecture/adrs/cef/CEF-003-adapter-layout-and-identity.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "a318c1c3-cfb6-5442-89e7-dc4a5c2dec3b",
+      "sha256": "a5e7a83601bd0edce7ca259787c44d89dff828d514f925f0e633da0cf50d5bc2",
+      "unit": "docs/architecture/adrs/cef/CEF-007-harness-applies-manager-profiles-and-installs-nothing.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "a40e41e2-45f1-5322-900b-50ec9214e18a",
+      "sha256": "b52777ab5e0e42e80f23bf59849bbb1fdba02b8634285517568f8ef69c59fbad",
+      "unit": "docs/architecture/adrs/cef/CEF-005-agent-automation-module-separate-developer-package.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T10:25:28Z",
+      "record": "a51b7632-8fee-5063-9deb-b041e69e177c",
+      "sha256": "cdb842bb7161813b32b97687581f1ce7891f2b1c7f7d4d0b6ce4ab133f04cb76",
+      "unit": "docs/architecture/adrs/fix/FIX-001-minimap-replacement-whole-grid-view.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T09:48:28Z",
+      "record": "a69316f9-a7c6-5d17-9efa-f51561868d4f",
+      "sha256": "8dbd3d4f06e35ca9682ceda10ca7d83adae9cfc66ceb7623b3de503f71a7af56",
+      "unit": "docs/architecture/adrs/fix/FIX-004-pak-mapping-key-honoured-at-the-catalog-call.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T10:25:28Z",
+      "record": "a72f5c15-79f6-5f53-ac47-03401c904ec6",
+      "sha256": "baa19bd22d046f6faba4ac94b566bfd9d8841cd26e65a59205ce8e9bb1c4deb7",
+      "unit": "docs/architecture/adrs/aut/AUT-002-loading-a-named-save.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "a7495f03-cb40-529b-b83f-4001cba5017b",
+      "sha256": "dac56618bdd61ebde85eccc43ea6f2d9ce840806371a2702f94df8fbd16ee85d",
+      "unit": "docs/architecture/adrs/cef/CEF-001-one-dll-per-fix-against-vendored-sdk.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T09:48:28Z",
+      "record": "a98329d8-e123-5507-8354-4f091e5d8c8d",
+      "sha256": "72b7a960b76aba1e7854481e9c0eb384c86271861fcda5ab541fff4d1fadb216",
+      "unit": "docs/architecture/adrs/fix/FIX-002-latitude-delivery.md"
+    },
+    {
+      "pinnedAt": "2026-12-09T19:01:13Z",
+      "record": "a98329d8-e123-5507-8354-4f091e5d8c8d",
+      "sha256": "a63e3f4ca20f1f0d4ee8287f6a615b97367f59651ca56409baaaecc651bfaa23",
+      "unit": "docs/latitude-spikes-l1-l2.md"
+    },
+    {
+      "pinnedAt": "2026-12-15T16:15:45Z",
+      "record": "a98329d8-e123-5507-8354-4f091e5d8c8d",
+      "sha256": "7f7d9578265bae1e9f20b7afc0354a1b401a872c321ecc92691e61f95dcf6557",
+      "unit": "lib/latitude/INDEX.md"
+    },
+    {
+      "pinnedAt": "2026-12-18T21:04:31Z",
+      "record": "a98329d8-e123-5507-8354-4f091e5d8c8d",
+      "sha256": "a2a04435bea541f95c52ba94d09a67ef407c5aea798fc257b71d216fd47b5425",
+      "unit": "lib/latitude/core.cpp"
+    },
+    {
+      "pinnedAt": "2026-12-18T21:04:31Z",
+      "record": "a98329d8-e123-5507-8354-4f091e5d8c8d",
+      "sha256": "ddc5f2a65b7c5730b6c09dca588c13085a7e41ebd4006614f51119d84eef8276",
+      "unit": "lib/latitude/host.cpp"
+    },
+    {
+      "pinnedAt": "2026-12-22T15:55:05Z",
+      "record": "a98329d8-e123-5507-8354-4f091e5d8c8d",
+      "sha256": "44c93f6d9df148ec698aa26e779d67aab0e6ff0b831f5931e64afc52ab285d5c",
+      "unit": "lib/latitude/latitude.h"
+    },
+    {
+      "pinnedAt": "2026-12-03T15:53:39Z",
+      "record": "a98329d8-e123-5507-8354-4f091e5d8c8d",
+      "sha256": "55134d99ec4023def3e77f8d5233c803929ea4279ab7d4925920c2876ae8f1da",
+      "unit": "lib/latitude/rows.cpp"
+    },
+    {
+      "pinnedAt": "2026-12-15T16:15:45Z",
+      "record": "a98329d8-e123-5507-8354-4f091e5d8c8d",
+      "sha256": "fcaaeb8382408bae17ddcfc0f2a25288f49740729dbc9a84202c5579ca9ac976",
+      "unit": "mk/latitude.mk"
+    },
+    {
+      "pinnedAt": "2026-12-15T06:44:25Z",
+      "record": "aa85c0de-ad00-5aae-b351-e39da4e80bb5",
+      "sha256": "3e839101175f90140476adc1a9e7f38d0dcbe730de42f9e6ba39e08292f5acb7",
+      "unit": "docs/architecture/adrs/aut/AUT-005-whole-map-dump-render-and-diff.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "abc2e2f8-34fa-5338-9d81-10b2b097d48c",
+      "sha256": "a5e7a83601bd0edce7ca259787c44d89dff828d514f925f0e633da0cf50d5bc2",
+      "unit": "docs/architecture/adrs/cef/CEF-007-harness-applies-manager-profiles-and-installs-nothing.md"
+    },
+    {
+      "pinnedAt": "2026-12-29T02:30:10Z",
+      "record": "ad1cd3b8-fb4b-5e87-ac60-29c356f66bd1",
+      "sha256": "ad7e904662baec6ab664f0a5f001924475c974cbace4776654e3731f76b44ad0",
+      "unit": "modules/minimap/core/shell.cpp"
+    },
+    {
+      "pinnedAt": "2026-12-29T02:30:10Z",
+      "record": "ad1cd3b8-fb4b-5e87-ac60-29c356f66bd1",
+      "sha256": "6024fbcdd1d33120c1fd7402fe15541b044771e071e60749c57ac18cb6fa9dbc",
+      "unit": "modules/minimap/core/shell.h"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "ad1cd3b8-fb4b-5e87-ac60-29c356f66bd1",
+      "sha256": "dfdcc62c099a42f113fba1fa9a3bc40e0e141005ce67424f8d72ee7ed03ee178",
+      "unit": "modules/minimap/minimap.ini"
+    },
+    {
+      "pinnedAt": "2026-12-30T10:25:28Z",
+      "record": "ad1cd3b8-fb4b-5e87-ac60-29c356f66bd1",
+      "sha256": "9f1c5506f58f5a29ba82e71594267c254654b3885bd135eb35d829472578a117",
+      "unit": "modules/minimap/module.cpp"
+    },
+    {
+      "pinnedAt": "2026-12-18T11:30:16Z",
+      "record": "ad1cd3b8-fb4b-5e87-ac60-29c356f66bd1",
+      "sha256": "32ead70108ef4455c0d6ca6f1bb1bfcd7be1549856bc9f203cb621c621dcbb96",
+      "unit": "modules/minimap/module.mk"
+    },
+    {
+      "pinnedAt": "2026-12-29T02:30:10Z",
+      "record": "ad1cd3b8-fb4b-5e87-ac60-29c356f66bd1",
+      "sha256": "fcc48b584ff9cff2520f531234ea8766e0e03f90e054e2da5454bd0479ab13d9",
+      "unit": "modules/minimap/test/minimap.module.ini"
+    },
+    {
+      "pinnedAt": "2026-12-29T02:30:10Z",
+      "record": "ad1cd3b8-fb4b-5e87-ac60-29c356f66bd1",
+      "sha256": "ab7893fcfa212bfe94f737a3d68cfb335f3edeaf1cf6c68997130b529ef80186",
+      "unit": "tests/minimap/test_module.cpp"
+    },
+    {
+      "pinnedAt": "2026-12-29T02:30:10Z",
+      "record": "ad1cd3b8-fb4b-5e87-ac60-29c356f66bd1",
+      "sha256": "70f9b2df7380f7ccd631c35d9351c59fa2621690904b2b91151792e92f234bd2",
+      "unit": "tests/minimap/test_shell.cpp"
+    },
+    {
+      "pinnedAt": "2026-12-30T10:25:28Z",
+      "record": "aea57be2-a05e-5500-9b94-ffdda4221cd9",
+      "sha256": "cdb842bb7161813b32b97687581f1ce7891f2b1c7f7d4d0b6ce4ab133f04cb76",
+      "unit": "docs/architecture/adrs/fix/FIX-001-minimap-replacement-whole-grid-view.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "af52d3cc-a362-55f7-96d1-2c471fe0c50d",
+      "sha256": "b52777ab5e0e42e80f23bf59849bbb1fdba02b8634285517568f8ef69c59fbad",
+      "unit": "docs/architecture/adrs/cef/CEF-005-agent-automation-module-separate-developer-package.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T09:48:28Z",
+      "record": "b0acce0b-1b11-5614-ab21-6cf9f552b1b7",
+      "sha256": "72b7a960b76aba1e7854481e9c0eb384c86271861fcda5ab541fff4d1fadb216",
+      "unit": "docs/architecture/adrs/fix/FIX-002-latitude-delivery.md"
+    },
+    {
+      "pinnedAt": "2026-12-15T16:15:45Z",
+      "record": "b14661be-2995-51cf-a9d8-feadbb96d2e2",
+      "sha256": "e1680a2168f57f2cad7fd530f44345624a9b4ede462f611dad9df37806e43db9",
+      "unit": "adapters/bts/latitude/bts-latitude.module.ini"
+    },
+    {
+      "pinnedAt": "2026-12-22T15:55:05Z",
+      "record": "b14661be-2995-51cf-a9d8-feadbb96d2e2",
+      "sha256": "93f82c5576d3619bd3b251b60545da10f409d81522f1a837615f2e8e453c7263",
+      "unit": "adapters/c2c/latitude/c2c-latitude.module.ini"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "b14661be-2995-51cf-a9d8-feadbb96d2e2",
+      "sha256": "45381303994042a24c48946a08e1ff929fcb55c84024e47e113772b5b805c938",
+      "unit": "docs/architecture/adrs/cef/CEF-004-module-sidecar-agreement-check-and-default-configuration-merge.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "b14661be-2995-51cf-a9d8-feadbb96d2e2",
+      "sha256": "b52777ab5e0e42e80f23bf59849bbb1fdba02b8634285517568f8ef69c59fbad",
+      "unit": "docs/architecture/adrs/cef/CEF-005-agent-automation-module-separate-developer-package.md"
+    },
+    {
+      "pinnedAt": "2026-12-29T02:30:10Z",
+      "record": "b14661be-2995-51cf-a9d8-feadbb96d2e2",
+      "sha256": "9d298cc4f4cc2920c00e49a1dad788bff842c3d4005c81e4079944dc8ee89dd5",
+      "unit": "mk/sidecars.mk"
+    },
+    {
+      "pinnedAt": "2026-12-14T05:02:44Z",
+      "record": "b14661be-2995-51cf-a9d8-feadbb96d2e2",
+      "sha256": "0a945b0d2fbef4a9857dcd5312b4a8ec30d771b26cce2332315d81e76ef87d6e",
+      "unit": "modules/automation/automation.ini"
+    },
+    {
+      "pinnedAt": "2026-12-15T16:15:45Z",
+      "record": "b14661be-2995-51cf-a9d8-feadbb96d2e2",
+      "sha256": "dec59b0e794b9f05e89ecff9940a45923b28b140709a687b3fc3dc62e01ea643",
+      "unit": "modules/automation/automation.module.ini"
+    },
+    {
+      "pinnedAt": "2026-12-29T02:30:10Z",
+      "record": "b14661be-2995-51cf-a9d8-feadbb96d2e2",
+      "sha256": "a27898022560a84b65e6d422c3fcfe9715e190451f9378ad0378f0c302b0a674",
+      "unit": "modules/minimap/minimap.module.ini"
+    },
+    {
+      "pinnedAt": "2026-12-29T02:30:10Z",
+      "record": "b14661be-2995-51cf-a9d8-feadbb96d2e2",
+      "sha256": "fcc48b584ff9cff2520f531234ea8766e0e03f90e054e2da5454bd0479ab13d9",
+      "unit": "modules/minimap/test/minimap.module.ini"
+    },
+    {
+      "pinnedAt": "2026-12-20T17:58:35Z",
+      "record": "b14661be-2995-51cf-a9d8-feadbb96d2e2",
+      "sha256": "e84dbeaeb119e7e8c8c01e7164f71ce22b9360f5b4943989594d7745d0a3f16a",
+      "unit": "tests/tools/test_repo_option_reads.py"
+    },
+    {
+      "pinnedAt": "2026-12-29T02:30:10Z",
+      "record": "b14661be-2995-51cf-a9d8-feadbb96d2e2",
+      "sha256": "6c0d2eb6f8dd73083125b18c0922f47061ccbb42c44385e36d544a0d2d9b2578",
+      "unit": "tests/tools/test_repo_sidecars.py"
+    },
+    {
+      "pinnedAt": "2026-12-08T14:38:12Z",
+      "record": "b14661be-2995-51cf-a9d8-feadbb96d2e2",
+      "sha256": "2635f87859ad448d5a12d7053ce5e75c3bb41c9f551d096a0671cfd8166be129",
+      "unit": "tools/automation-describe.cpp"
+    },
+    {
+      "pinnedAt": "2026-12-20T08:15:37Z",
+      "record": "b14661be-2995-51cf-a9d8-feadbb96d2e2",
+      "sha256": "ef5ead0ab7ee429e6f8b2aee6c3a2e1a960457da57205eebeccafee4e74bf70f",
+      "unit": "tools/check-automation-package.py"
+    },
+    {
+      "pinnedAt": "2026-12-20T08:15:37Z",
+      "record": "b14661be-2995-51cf-a9d8-feadbb96d2e2",
+      "sha256": "40e98a5fe2929016ad7fd97819ced5c9a3564f37c5cb7708623a27bf0185fd9e",
+      "unit": "tools/check-test-stage.py"
+    },
+    {
+      "pinnedAt": "2026-12-20T09:38:52Z",
+      "record": "b14661be-2995-51cf-a9d8-feadbb96d2e2",
+      "sha256": "decc1d0237a91c09c9e4176c6b0983b0d7d771c76a34c61fd77feaeb52c54285",
+      "unit": "tools/stage-manifest-test.txt"
+    },
+    {
+      "pinnedAt": "2026-12-29T02:30:10Z",
+      "record": "b14661be-2995-51cf-a9d8-feadbb96d2e2",
+      "sha256": "8695741f1ea939a65a8348d52b8b7de0d34b800fcc10223e4f3a667643c410af",
+      "unit": "tools/stage-manifest.txt"
+    },
+    {
+      "pinnedAt": "2026-12-26T22:48:11Z",
+      "record": "b14661be-2995-51cf-a9d8-feadbb96d2e2",
+      "sha256": "c15fd97a1e5dc0a6485b4f55160b31160bd3602bb4e1cd151826d73842a52b38",
+      "unit": "vendor/loader/mk/sidecars.mk"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "b14661be-2995-51cf-a9d8-feadbb96d2e2",
+      "sha256": "e72d875f960110c98bba7f61fef299947ff0036bf2d775ba3cb201bcbaf2f791",
+      "unit": "vendor/loader/tests/tools/sidecar-corpus-findings.txt"
+    },
+    {
+      "pinnedAt": "2026-12-20T17:58:35Z",
+      "record": "b14661be-2995-51cf-a9d8-feadbb96d2e2",
+      "sha256": "aa781262c6bd970821b88f1a6c556969f05ff31a644643f0514ddec63a0d68fb",
+      "unit": "vendor/loader/tests/tools/test_check_option_reads.py"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "b14661be-2995-51cf-a9d8-feadbb96d2e2",
+      "sha256": "b258592c614188a015893300d2f1b6017b3155e585204fe05c79d133310158be",
+      "unit": "vendor/loader/tests/tools/test_check_sidecars.py"
+    },
+    {
+      "pinnedAt": "2026-12-22T11:07:44Z",
+      "record": "b14661be-2995-51cf-a9d8-feadbb96d2e2",
+      "sha256": "d0b8e10f9efd3a6b269fee746dd67d7ae6a6fbfeb8c8309d33b84aab6eeedf70",
+      "unit": "vendor/loader/tests/tools/test_sidecar_corpus.py"
+    },
+    {
+      "pinnedAt": "2026-12-20T17:58:35Z",
+      "record": "b14661be-2995-51cf-a9d8-feadbb96d2e2",
+      "sha256": "8c6cdf8b1c73d8f2a4f9db743c9d86319ef75ddfea33c857a58fc5356fb6461b",
+      "unit": "vendor/loader/tools/check-option-reads.py"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "b14661be-2995-51cf-a9d8-feadbb96d2e2",
+      "sha256": "2003da44dfdfc8369904f4ee221ca3c7f82ffd66772fba1bc0b9c4b1d58f6640",
+      "unit": "vendor/loader/tools/check-sidecars.py"
+    },
+    {
+      "pinnedAt": "2026-12-20T17:58:35Z",
+      "record": "b14661be-2995-51cf-a9d8-feadbb96d2e2",
+      "sha256": "4061c784edcb58405eed5fdb99c6f897f2181db991e0f9d56086f8e350867c13",
+      "unit": "vendor/loader/tools/option-reads.cpp"
+    },
+    {
+      "pinnedAt": "2026-12-20T08:15:37Z",
+      "record": "b14661be-2995-51cf-a9d8-feadbb96d2e2",
+      "sha256": "5d01f97b713d21ecdf91790ed7c9e7006a9176795735e6acc3a0cd99f74363fe",
+      "unit": "vendor/loader/tools/sidecar-describe.cpp"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "b6e0c78e-5aa8-5327-ae78-bc1b726a0633",
+      "sha256": "45381303994042a24c48946a08e1ff929fcb55c84024e47e113772b5b805c938",
+      "unit": "docs/architecture/adrs/cef/CEF-004-module-sidecar-agreement-check-and-default-configuration-merge.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T09:48:28Z",
+      "record": "b88a1e97-fbaa-5d60-ab0f-bdf61fd3acb0",
+      "sha256": "8dbd3d4f06e35ca9682ceda10ca7d83adae9cfc66ceb7623b3de503f71a7af56",
+      "unit": "docs/architecture/adrs/fix/FIX-004-pak-mapping-key-honoured-at-the-catalog-call.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T09:48:28Z",
+      "record": "ba67a610-9f85-5313-9ab1-7caed57354fb",
+      "sha256": "72b7a960b76aba1e7854481e9c0eb384c86271861fcda5ab541fff4d1fadb216",
+      "unit": "docs/architecture/adrs/fix/FIX-002-latitude-delivery.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T10:25:28Z",
+      "record": "bdd450f6-24f8-55b7-924e-ce53b020b7da",
+      "sha256": "cdb842bb7161813b32b97687581f1ce7891f2b1c7f7d4d0b6ce4ab133f04cb76",
+      "unit": "docs/architecture/adrs/fix/FIX-001-minimap-replacement-whole-grid-view.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "be236f3a-d92a-5cc6-9e63-c0a33d2156b0",
+      "sha256": "b52777ab5e0e42e80f23bf59849bbb1fdba02b8634285517568f8ef69c59fbad",
+      "unit": "docs/architecture/adrs/cef/CEF-005-agent-automation-module-separate-developer-package.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "beaaeec3-3c94-53ff-aebb-46275ed1aa55",
+      "sha256": "45381303994042a24c48946a08e1ff929fcb55c84024e47e113772b5b805c938",
+      "unit": "docs/architecture/adrs/cef/CEF-004-module-sidecar-agreement-check-and-default-configuration-merge.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T10:25:28Z",
+      "record": "bfc5ca36-9439-50bc-b861-da724e59d067",
+      "sha256": "cdb842bb7161813b32b97687581f1ce7891f2b1c7f7d4d0b6ce4ab133f04cb76",
+      "unit": "docs/architecture/adrs/fix/FIX-001-minimap-replacement-whole-grid-view.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "c07891b3-31aa-56df-ac14-bb74ed3b3372",
+      "sha256": "d786db3f973bf61c935d705010a2dac395a0b88b81b40493dfac546b55be5f73",
+      "unit": "docs/architecture/adrs/cef/CEF-006-test-artefacts-are-test-kind-stages.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "c2916ac6-0f31-5461-8969-13f988be636c",
+      "sha256": "dac56618bdd61ebde85eccc43ea6f2d9ce840806371a2702f94df8fbd16ee85d",
+      "unit": "docs/architecture/adrs/cef/CEF-001-one-dll-per-fix-against-vendored-sdk.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "c4e42892-3d81-5c6b-a55c-0604707bb1f2",
+      "sha256": "a5e7a83601bd0edce7ca259787c44d89dff828d514f925f0e633da0cf50d5bc2",
+      "unit": "docs/architecture/adrs/cef/CEF-007-harness-applies-manager-profiles-and-installs-nothing.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "c5529ec8-a5ec-4450-8462-ad49a713efa9",
+      "sha256": "a9372b1fed25d86223b411770c69be58228e0b73f3489d4cac5a28c691100fff",
+      "unit": "docs/pak-mapping-trace-findings.md"
+    },
+    {
+      "pinnedAt": "2026-12-29T02:30:10Z",
+      "record": "c5529ec8-a5ec-4450-8462-ad49a713efa9",
+      "sha256": "b95260984446f2a74dd3f7ab3e606bdd0967ed853338b4a2dba6fa5ee1f8dc61",
+      "unit": "harness/pak_trace.py"
+    },
+    {
+      "pinnedAt": "2026-12-29T02:30:10Z",
+      "record": "c5529ec8-a5ec-4450-8462-ad49a713efa9",
+      "sha256": "c133fed7fe3041bde661304761a5152733413e4abe82e43a503e0e268ea87619",
+      "unit": "tests/harness/test_pak_trace.py"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "c65f5c27-1b9e-5d8e-9ca6-1022f7de9c93",
+      "sha256": "0b8b476544c200924f8a69c92ebb78a241130f437b2c5df0dc220292ac25e6e7",
+      "unit": "docs/architecture/adrs/cef/CEF-003-adapter-layout-and-identity.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T09:48:28Z",
+      "record": "cb2c8916-eb40-5f39-b5de-8da94e1a7402",
+      "sha256": "8dbd3d4f06e35ca9682ceda10ca7d83adae9cfc66ceb7623b3de503f71a7af56",
+      "unit": "docs/architecture/adrs/fix/FIX-004-pak-mapping-key-honoured-at-the-catalog-call.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "ccce7c2f-75e0-5095-bf6c-42b4df0aecbb",
+      "sha256": "dac56618bdd61ebde85eccc43ea6f2d9ce840806371a2702f94df8fbd16ee85d",
+      "unit": "docs/architecture/adrs/cef/CEF-001-one-dll-per-fix-against-vendored-sdk.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "ccce7c2f-75e0-5095-bf6c-42b4df0aecbb",
+      "sha256": "0b8b476544c200924f8a69c92ebb78a241130f437b2c5df0dc220292ac25e6e7",
+      "unit": "docs/architecture/adrs/cef/CEF-003-adapter-layout-and-identity.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "cce4f384-dd8a-56dd-a229-79d7b31f639b",
+      "sha256": "d74d54a757d1aad4cb0295f2130fe110a35618c73febf7e058b0e37c8277a61c",
+      "unit": "docs/architecture/adrs/fix/FIX-003-pak-memory-mapping-lever-deferred.md"
+    },
+    {
+      "pinnedAt": "2026-12-25T07:44:46Z",
+      "record": "cd1d9577-1d30-5034-b0ea-02c4e1351800",
+      "sha256": "491d45dbfb97e4ea17e61d270c4e75e8c4cf86a68a3214a9253d354b9dc80174",
+      "unit": "harness/auto.py"
+    },
+    {
+      "pinnedAt": "2026-12-19T01:03:59Z",
+      "record": "cd1d9577-1d30-5034-b0ea-02c4e1351800",
+      "sha256": "957fe751b4871438c037802ab9b1f49e6b3be26b0ee2df6215d5893bd0a9cdb7",
+      "unit": "harness/await_load.py"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "cd1d9577-1d30-5034-b0ea-02c4e1351800",
+      "sha256": "bb2691a8ff9b3bb00ab11e653acec5ddfa52c00096f3988de984756d1fc291bc",
+      "unit": "harness/civ4-test"
+    },
+    {
+      "pinnedAt": "2026-12-25T07:44:46Z",
+      "record": "cd1d9577-1d30-5034-b0ea-02c4e1351800",
+      "sha256": "fdd4d683187a334c6498bc2a49b63a223b472e5e8970981c0ffa2153243c81fd",
+      "unit": "harness/console_load.py"
+    },
+    {
+      "pinnedAt": "2026-12-08T14:38:12Z",
+      "record": "cd1d9577-1d30-5034-b0ea-02c4e1351800",
+      "sha256": "814156620f86172701fa3bb7fb4013ab3c26034e289f182bde3f609141990837",
+      "unit": "harness/fix001/REGENERATE.md"
+    },
+    {
+      "pinnedAt": "2026-12-25T07:44:46Z",
+      "record": "cd1d9577-1d30-5034-b0ea-02c4e1351800",
+      "sha256": "0e643435aee145bd3af4f244537abe52cd8aa021eec5545c25d448807893d131",
+      "unit": "harness/guided/flow.py"
+    },
+    {
+      "pinnedAt": "2026-12-25T07:44:46Z",
+      "record": "cd1d9577-1d30-5034-b0ea-02c4e1351800",
+      "sha256": "805a6fda2f37df9581886224eff6ac9fa44c5b565361a46d5f412d23599107b9",
+      "unit": "harness/guided/game.py"
+    },
+    {
+      "pinnedAt": "2026-12-19T01:03:59Z",
+      "record": "cd1d9577-1d30-5034-b0ea-02c4e1351800",
+      "sha256": "8b6da647c3bc8fe5ec730d7173a3d87ccae79975e1c27d8d6b41eb26f9950a4b",
+      "unit": "harness/guided/loading.py"
+    },
+    {
+      "pinnedAt": "2026-12-18T22:40:17Z",
+      "record": "cd1d9577-1d30-5034-b0ea-02c4e1351800",
+      "sha256": "a72042088509a613db7b86ca22244374394f75093e01949265f73f3aff5126be",
+      "unit": "harness/guided/logsig.py"
+    },
+    {
+      "pinnedAt": "2026-12-30T07:02:29Z",
+      "record": "cd1d9577-1d30-5034-b0ea-02c4e1351800",
+      "sha256": "7a501280808906b598f004d20c7893e85ec1e53c5503fdd80e04f7a038b8d2f9",
+      "unit": "harness/install_record.py"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "cd1d9577-1d30-5034-b0ea-02c4e1351800",
+      "sha256": "f22d8a44bb944fa2b12083865b14e850e080308c8a7ef81759699a80857394e4",
+      "unit": "harness/launch_hold.py"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "cd1d9577-1d30-5034-b0ea-02c4e1351800",
+      "sha256": "f3c2acb56bcb530b5a5093f1202c2ad3a6cd942971e76d71fec4b0d2746b8991",
+      "unit": "harness/load_witness.py"
+    },
+    {
+      "pinnedAt": "2026-12-18T22:40:17Z",
+      "record": "cd1d9577-1d30-5034-b0ea-02c4e1351800",
+      "sha256": "1aa033854abc2703922ec0dd73aa68e0fba9918eea7b2b4eb5398e69268a127c",
+      "unit": "harness/loader_map_line.py"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "cd1d9577-1d30-5034-b0ea-02c4e1351800",
+      "sha256": "78b859d1413d716d6b1b830f8f7a72f51dd1201014923d18c8a4a2d66fc96380",
+      "unit": "harness/manager.py"
+    },
+    {
+      "pinnedAt": "2026-12-15T06:39:56Z",
+      "record": "cd1d9577-1d30-5034-b0ea-02c4e1351800",
+      "sha256": "57fa5dcfdbcda478beb9b2e87d78172b8d200e3047272a825a05c6e943d017d6",
+      "unit": "harness/map_diff.py"
+    },
+    {
+      "pinnedAt": "2026-12-25T07:44:46Z",
+      "record": "cd1d9577-1d30-5034-b0ea-02c4e1351800",
+      "sha256": "c118771353fb97cd6fcc3889b26ead5456e6d3559e18bdc45dd44f768482381d",
+      "unit": "harness/map_dump.py"
+    },
+    {
+      "pinnedAt": "2026-12-15T06:39:56Z",
+      "record": "cd1d9577-1d30-5034-b0ea-02c4e1351800",
+      "sha256": "73e8373e1abae92411cc51883bcc687e1d633ff09daffc1758504335af72ce1c",
+      "unit": "harness/map_png.py"
+    },
+    {
+      "pinnedAt": "2026-12-15T06:39:56Z",
+      "record": "cd1d9577-1d30-5034-b0ea-02c4e1351800",
+      "sha256": "267a61b7e42a54a821fc2b681e85430ef9b9dabba2dbb9772029b753a0e0a742",
+      "unit": "harness/map_render.py"
+    },
+    {
+      "pinnedAt": "2026-12-22T23:01:54Z",
+      "record": "cd1d9577-1d30-5034-b0ea-02c4e1351800",
+      "sha256": "9364ea3a507bbe9db302a3cfa3133c445e2660cf982d0d78d174f034bb3c5408",
+      "unit": "harness/map_tools.py"
+    },
+    {
+      "pinnedAt": "2026-12-25T07:44:46Z",
+      "record": "cd1d9577-1d30-5034-b0ea-02c4e1351800",
+      "sha256": "fdb745dac1b5b9dcb853b9084a961a559d17be7dd6f62fe6ebc1a0dbf8a94e19",
+      "unit": "harness/own_game.py"
+    },
+    {
+      "pinnedAt": "2026-12-26T18:18:43Z",
+      "record": "cd1d9577-1d30-5034-b0ea-02c4e1351800",
+      "sha256": "dc38d9ea09ccaa878ffd0f42782a73bea24f47e5f7a74758e77a31083b25540f",
+      "unit": "harness/pack_phase5.py"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "cd1d9577-1d30-5034-b0ea-02c4e1351800",
+      "sha256": "d86529d7dc4f5ed3fb65c806c1aa800dd816fa5ec502a66f3b023efc07a1bc41",
+      "unit": "harness/pack_spikes.py"
+    },
+    {
+      "pinnedAt": "2026-12-14T05:02:44Z",
+      "record": "cd1d9577-1d30-5034-b0ea-02c4e1351800",
+      "sha256": "b4e085fab3af13354c5f29c441c075267f8539e5b96b4947ca4ef2d4ae9be133",
+      "unit": "harness/probe/SizeProbe.py"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "cd1d9577-1d30-5034-b0ea-02c4e1351800",
+      "sha256": "9fe38c1276877bc0b1c26c1ccff409d8e1544e209d5ed77506f29c087d6868c5",
+      "unit": "harness/profile_run.py"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "cd1d9577-1d30-5034-b0ea-02c4e1351800",
+      "sha256": "1e2b4d2e9c96d96a8599f56bff0f605770a796a0a5560250167402aadb095bd5",
+      "unit": "harness/quick_slot.py"
+    },
+    {
+      "pinnedAt": "2026-12-25T07:44:46Z",
+      "record": "cd1d9577-1d30-5034-b0ea-02c4e1351800",
+      "sha256": "2d9de6394db6c48770443ac4fad06243272aac3e5331a4ff8944577574b84901",
+      "unit": "harness/run_lock.py"
+    },
+    {
+      "pinnedAt": "2026-12-23T01:20:59Z",
+      "record": "cd1d9577-1d30-5034-b0ea-02c4e1351800",
+      "sha256": "429283e8b01b2d38135a08301c9c083b0d2e45fc72bb0c1cd6bc9e83b1c9a091",
+      "unit": "harness/run_record.py"
+    },
+    {
+      "pinnedAt": "2026-12-26T18:18:43Z",
+      "record": "cd1d9577-1d30-5034-b0ea-02c4e1351800",
+      "sha256": "1f4f8edcb52b6a0f98d504a3bea205ffe16c94c049bb861875d029b52a7c7b9a",
+      "unit": "harness/save_runs.py"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "cd1d9577-1d30-5034-b0ea-02c4e1351800",
+      "sha256": "46d2c27262a047a3e6995a4bb1e620ca9f3bfec2ef424252f40c8787ebcb5ecf",
+      "unit": "harness/saves_guard.py"
+    },
+    {
+      "pinnedAt": "2026-12-25T07:44:46Z",
+      "record": "cd1d9577-1d30-5034-b0ea-02c4e1351800",
+      "sha256": "185b83157f8348a07d09612faa59f09013bac0d2d9bc98a60fa4bf44c79cdebe",
+      "unit": "harness/waits.py"
+    },
+    {
+      "pinnedAt": "2026-12-22T16:08:21Z",
+      "record": "cd1d9577-1d30-5034-b0ea-02c4e1351800",
+      "sha256": "233ddc96109cf564a405a4012f46b5cac477a57c363953aa8791be8bfcd93402",
+      "unit": "harness/watch_prompts.py"
+    },
+    {
+      "pinnedAt": "2026-12-22T23:01:54Z",
+      "record": "cd1d9577-1d30-5034-b0ea-02c4e1351800",
+      "sha256": "599b888bf0059d1eafb9de673b79da77641b5a8843cf036752c4b1019c213e91",
+      "unit": "mk/harness.mk"
+    },
+    {
+      "pinnedAt": "2026-12-29T03:43:15Z",
+      "record": "cd1d9577-1d30-5034-b0ea-02c4e1351800",
+      "sha256": "4c722792d45864b6e8dad5b1c0f771fe379e0a3f8435af62f5dd9deda2888ee1",
+      "unit": "tests/harness/conftest.py"
+    },
+    {
+      "pinnedAt": "2026-12-29T03:43:15Z",
+      "record": "cd1d9577-1d30-5034-b0ea-02c4e1351800",
+      "sha256": "9636cb6e7ec657fcb2a3b257ef62265bb1789cf650d005065009a62120e2638f",
+      "unit": "tests/harness/fake_manager.py"
+    },
+    {
+      "pinnedAt": "2026-12-28T17:16:58Z",
+      "record": "cd1d9577-1d30-5034-b0ea-02c4e1351800",
+      "sha256": "585d2570db69d51aab10d34963be86715c4148114540a389122305d075c291c8",
+      "unit": "tests/harness/fake_proc.py"
+    },
+    {
+      "pinnedAt": "2026-12-25T07:44:46Z",
+      "record": "cd1d9577-1d30-5034-b0ea-02c4e1351800",
+      "sha256": "25e11ad11e2e2f49556377f75d7cd58cd1a4425d5cd192b775b485856421573d",
+      "unit": "tests/harness/test_auto.py"
+    },
+    {
+      "pinnedAt": "2026-12-20T09:38:52Z",
+      "record": "cd1d9577-1d30-5034-b0ea-02c4e1351800",
+      "sha256": "62dc8f944c028ec8cee65410097eb88b366368830fbf6c21582006d557993c6a",
+      "unit": "tests/harness/test_await_load.py"
+    },
+    {
+      "pinnedAt": "2026-12-28T17:16:58Z",
+      "record": "cd1d9577-1d30-5034-b0ea-02c4e1351800",
+      "sha256": "ec29c71a5825e23ebfe306aeea7a8c6c328acae9a46ee149f5524f091aacc8e6",
+      "unit": "tests/harness/test_console_load.py"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "cd1d9577-1d30-5034-b0ea-02c4e1351800",
+      "sha256": "d6cc821d0826b283e7506e68fe7c8c3ebd1e40b89ce980a2205ced54ba1724b4",
+      "unit": "tests/harness/test_launch_hold.py"
+    },
+    {
+      "pinnedAt": "2026-12-22T23:01:54Z",
+      "record": "cd1d9577-1d30-5034-b0ea-02c4e1351800",
+      "sha256": "d2ce95482d91fb2eeb77830cd676ff3e758f7c75396a6646831f8f86984fcb88",
+      "unit": "tests/harness/test_load_named.py"
+    },
+    {
+      "pinnedAt": "2026-12-18T22:40:17Z",
+      "record": "cd1d9577-1d30-5034-b0ea-02c4e1351800",
+      "sha256": "e7c361c8cd7631b95332275623ea1b959b2e5e14956e6c34967d1322fd42e052",
+      "unit": "tests/harness/test_load_witness_loader_line.py"
+    },
+    {
+      "pinnedAt": "2026-12-26T18:18:43Z",
+      "record": "cd1d9577-1d30-5034-b0ea-02c4e1351800",
+      "sha256": "5deb0f9e9dd7107ab162d6b845beb8ccc86ace19e961705fbadd5bba88ef1beb",
+      "unit": "tests/harness/test_manager_client.py"
+    },
+    {
+      "pinnedAt": "2026-12-28T17:16:58Z",
+      "record": "cd1d9577-1d30-5034-b0ea-02c4e1351800",
+      "sha256": "5275a7cc1a3adbece8a88f22a3969d779446af5bef51af1b0d4cd78b873659b8",
+      "unit": "tests/harness/test_map_tools.py"
+    },
+    {
+      "pinnedAt": "2026-12-15T07:36:01Z",
+      "record": "cd1d9577-1d30-5034-b0ea-02c4e1351800",
+      "sha256": "209bd622986afa547ca785f1df0b9b98cb5db457508448eb7fa894c68cefa697",
+      "unit": "tests/harness/test_no_go_ahead_ledger.py"
+    },
+    {
+      "pinnedAt": "2026-12-25T07:44:46Z",
+      "record": "cd1d9577-1d30-5034-b0ea-02c4e1351800",
+      "sha256": "e296bf873b8c2565fc8a1ae2faf69f4c515f09834b39840e5b6779f4938da4de",
+      "unit": "tests/harness/test_no_real_process_table.py"
+    },
+    {
+      "pinnedAt": "2026-12-26T18:18:43Z",
+      "record": "cd1d9577-1d30-5034-b0ea-02c4e1351800",
+      "sha256": "1e7de93aea1549a2bce57441f00862a6539b381a8ad047ff09ac839341cb28f6",
+      "unit": "tests/harness/test_own_game.py"
+    },
+    {
+      "pinnedAt": "2026-12-22T23:01:54Z",
+      "record": "cd1d9577-1d30-5034-b0ea-02c4e1351800",
+      "sha256": "e450a1513cffef7a60fde5390eff8f3b105b8e59db2ddb211d6ee0492b4eea64",
+      "unit": "tests/harness/test_own_game_sessions.py"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "cd1d9577-1d30-5034-b0ea-02c4e1351800",
+      "sha256": "fbb7e928ae5f157ef8b9cf23281d74b9b6b0f8a59cd17e57dec26b8e31629e92",
+      "unit": "tests/harness/test_pack_phase5.py"
+    },
+    {
+      "pinnedAt": "2026-12-28T17:16:58Z",
+      "record": "cd1d9577-1d30-5034-b0ea-02c4e1351800",
+      "sha256": "acfad394cc14f930294b1d7af5ffa96f27621a70d149f26fd4ab7cf1c79f4362",
+      "unit": "tests/harness/test_pack_spikes.py"
+    },
+    {
+      "pinnedAt": "2026-12-30T07:02:29Z",
+      "record": "cd1d9577-1d30-5034-b0ea-02c4e1351800",
+      "sha256": "a30402fb3b3054d8818ab7cbfee9558304c2c7bc75b306f23327a85ebffff7a4",
+      "unit": "tests/harness/test_profile_run.py"
+    },
+    {
+      "pinnedAt": "2026-12-19T03:14:04Z",
+      "record": "cd1d9577-1d30-5034-b0ea-02c4e1351800",
+      "sha256": "0a03443f875305794951e8283975ca425dfadf790d0918aa8f5069b1cb19fd51",
+      "unit": "tests/harness/test_prompt_channel.py"
+    },
+    {
+      "pinnedAt": "2026-12-15T06:39:56Z",
+      "record": "cd1d9577-1d30-5034-b0ea-02c4e1351800",
+      "sha256": "d6446bcd828fb948dd9942494b5d986455efedb04cfa39ec5978a10d9e9181af",
+      "unit": "tests/harness/test_quick_slot.py"
+    },
+    {
+      "pinnedAt": "2026-12-17T17:42:46Z",
+      "record": "cd1d9577-1d30-5034-b0ea-02c4e1351800",
+      "sha256": "2266d3455b7e5a981834ac7d5358a57e3c314870e7a119c97fc9763fdc0ab153",
+      "unit": "tests/harness/test_real_manager.py"
+    },
+    {
+      "pinnedAt": "2026-12-23T01:20:59Z",
+      "record": "cd1d9577-1d30-5034-b0ea-02c4e1351800",
+      "sha256": "e439227944cc929c612cdd9127788b504bbe6521920aed550f780d2a3fb0476e",
+      "unit": "tests/harness/test_run_game_record.py"
+    },
+    {
+      "pinnedAt": "2026-12-15T16:15:45Z",
+      "record": "cd1d9577-1d30-5034-b0ea-02c4e1351800",
+      "sha256": "078c2b5cd64f1781634185171b29b6592ac9f1b9f9197dd57e0f599b21755b7f",
+      "unit": "tests/harness/test_run_lock.py"
+    },
+    {
+      "pinnedAt": "2026-12-26T22:48:11Z",
+      "record": "cd1d9577-1d30-5034-b0ea-02c4e1351800",
+      "sha256": "6b238db9240b3abfe0c86dcd62d3429bb52c7530fc2480183b40b792d3f6cbbb",
+      "unit": "tests/harness/test_saves_guard.py"
+    },
+    {
+      "pinnedAt": "2026-12-28T17:16:58Z",
+      "record": "cd1d9577-1d30-5034-b0ea-02c4e1351800",
+      "sha256": "d95d2258dbbd6c33a6d929c54a42b317a74eb72b062fab01a33b42f881af15e9",
+      "unit": "tests/harness/test_saves_guard_hardening.py"
+    },
+    {
+      "pinnedAt": "2026-12-22T23:01:54Z",
+      "record": "cd1d9577-1d30-5034-b0ea-02c4e1351800",
+      "sha256": "0402382482e161ca8fc03a3f8217b441ebeda4ed66d8a1f3caf4795d3fbad3bf",
+      "unit": "tests/harness/test_saves_guard_origin.py"
+    },
+    {
+      "pinnedAt": "2026-12-20T09:38:52Z",
+      "record": "cd1d9577-1d30-5034-b0ea-02c4e1351800",
+      "sha256": "6f2d6792f8b6b0379b9b7cf55a2b89c30a5f5c1e248b703229cd8d759950244f",
+      "unit": "tests/harness/test_waits.py"
+    },
+    {
+      "pinnedAt": "2026-12-26T18:18:43Z",
+      "record": "cd1d9577-1d30-5034-b0ea-02c4e1351800",
+      "sha256": "f93e3e33d6a36ff03abd0dc5a4e4b260544907e3a1e51f560372430597e74acf",
+      "unit": "tools/check-game-api.py"
+    },
+    {
+      "pinnedAt": "2026-12-14T01:20:42Z",
+      "record": "cd1d9577-1d30-5034-b0ea-02c4e1351800",
+      "sha256": "43ee6ac657a3f0a9fe5115cdfa97853f041f10773c1c84627c4d201a5e23351a",
+      "unit": "tools/check-manager-contract.py"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "ce55d5c5-4ea7-5b0f-b1b1-ec52da94d229",
+      "sha256": "dac56618bdd61ebde85eccc43ea6f2d9ce840806371a2702f94df8fbd16ee85d",
+      "unit": "docs/architecture/adrs/cef/CEF-001-one-dll-per-fix-against-vendored-sdk.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "cf78fd69-71f6-5366-8f5e-663ea7912bdc",
+      "sha256": "d74d54a757d1aad4cb0295f2130fe110a35618c73febf7e058b0e37c8277a61c",
+      "unit": "docs/architecture/adrs/fix/FIX-003-pak-memory-mapping-lever-deferred.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "cfeda0bb-75ac-5bbf-97e0-c8802e80df2b",
+      "sha256": "45381303994042a24c48946a08e1ff929fcb55c84024e47e113772b5b805c938",
+      "unit": "docs/architecture/adrs/cef/CEF-004-module-sidecar-agreement-check-and-default-configuration-merge.md"
+    },
+    {
+      "pinnedAt": "2026-12-18T21:04:31Z",
+      "record": "d02a0ea8-53e5-5c28-9998-47a9cbfbcff9",
+      "sha256": "f72d8e239b8c2a6f98d1788f33c475cd423cfb26b55344c95d636a6dffb78306",
+      "unit": "modules/minimap/core/probe.cpp"
+    },
+    {
+      "pinnedAt": "2026-12-18T21:04:31Z",
+      "record": "d02a0ea8-53e5-5c28-9998-47a9cbfbcff9",
+      "sha256": "2ed0181d950b9d65f79635a2d3a8270c1fac380d3768da7dc13f8d31eaaeb2e6",
+      "unit": "modules/minimap/core/probe.h"
+    },
+    {
+      "pinnedAt": "2026-12-18T21:04:31Z",
+      "record": "d02a0ea8-53e5-5c28-9998-47a9cbfbcff9",
+      "sha256": "25dc928a28132477f3e937764b1a2e0405d4cd59a7dbfe2c2156042bbb993deb",
+      "unit": "tests/minimap/bench_probe_scan.cpp"
+    },
+    {
+      "pinnedAt": "2026-12-18T21:04:31Z",
+      "record": "d02a0ea8-53e5-5c28-9998-47a9cbfbcff9",
+      "sha256": "eda1f4c7e01d85605061077d2a9ecb484feeede5b02dc996cad607035bd8ef3c",
+      "unit": "tests/minimap/test_probe.cpp"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "d2bf9899-a547-5d60-93f1-885936c89b09",
+      "sha256": "955219613337cb44b0e8b5cb4c213f7921892422c75251d7afa5d484357287ad",
+      "unit": "docs/architecture/adrs/aut/AUT-006-deterministic-two-run-replay.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "d2bf9899-a547-5d60-93f1-885936c89b09",
+      "sha256": "d786db3f973bf61c935d705010a2dac395a0b88b81b40493dfac546b55be5f73",
+      "unit": "docs/architecture/adrs/cef/CEF-006-test-artefacts-are-test-kind-stages.md"
+    },
+    {
+      "pinnedAt": "2026-12-26T18:18:43Z",
+      "record": "d2bf9899-a547-5d60-93f1-885936c89b09",
+      "sha256": "86a9e5c3735d4cc57d6c5a694e0903ec48fe948a026f4593bb00367149a0e709",
+      "unit": "harness/module_state.py"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "d2bf9899-a547-5d60-93f1-885936c89b09",
+      "sha256": "9fe38c1276877bc0b1c26c1ccff409d8e1544e209d5ed77506f29c087d6868c5",
+      "unit": "harness/profile_run.py"
+    },
+    {
+      "pinnedAt": "2026-12-26T18:18:43Z",
+      "record": "d2bf9899-a547-5d60-93f1-885936c89b09",
+      "sha256": "883faa0f3156cf8284751a11a00b46f5fa8fc27b1ca86b00b2d6d1209d513caa",
+      "unit": "harness/recovery.py"
+    },
+    {
+      "pinnedAt": "2026-12-25T07:44:46Z",
+      "record": "d2bf9899-a547-5d60-93f1-885936c89b09",
+      "sha256": "147f6357f762893ec751bc0aca4d63b8f5f4ad84725a8975258955cb525872bf",
+      "unit": "harness/repl_client.py"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "d2bf9899-a547-5d60-93f1-885936c89b09",
+      "sha256": "f507cb5873d6e5b10b0f1a057f3f2aaafdc46ff18df4e4ff49ec9b40fa498a3f",
+      "unit": "harness/replay.py"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "d2bf9899-a547-5d60-93f1-885936c89b09",
+      "sha256": "7d309e44009fbe0d425f56d3e15a0657744d448d47229bf2ff3ebe9da92803f7",
+      "unit": "harness/replay_digest.py"
+    },
+    {
+      "pinnedAt": "2026-12-28T17:16:58Z",
+      "record": "d2bf9899-a547-5d60-93f1-885936c89b09",
+      "sha256": "fac30915365d438eaf7ef7e09a13212b0c482a8dd366b16b0f9162cbf368c8ff",
+      "unit": "harness/replay_dump.py"
+    },
+    {
+      "pinnedAt": "2026-12-25T07:44:46Z",
+      "record": "d2bf9899-a547-5d60-93f1-885936c89b09",
+      "sha256": "e98c79b09cf0b9ad6e756eadf9ac13b41cffe2af3fef03dc17e2469f6e7a5949",
+      "unit": "harness/signal_hold.py"
+    },
+    {
+      "pinnedAt": "2026-12-25T07:44:46Z",
+      "record": "d2bf9899-a547-5d60-93f1-885936c89b09",
+      "sha256": "99e74daf15fbb8324ac754bbd727b4d97f700d5df71fb825c98e6b9f99f4b864",
+      "unit": "tests/harness/test_profile_map_stage.py"
+    },
+    {
+      "pinnedAt": "2026-12-26T18:18:43Z",
+      "record": "d2bf9899-a547-5d60-93f1-885936c89b09",
+      "sha256": "356a2d5ef890593b01483c22438bbd19ee8b59ae42ea31ecb36c8e06ec0e87ba",
+      "unit": "tests/harness/test_recovery.py"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "d2bf9899-a547-5d60-93f1-885936c89b09",
+      "sha256": "9e81f24bcc3cc904d601fbe30d74680a4985768be6d322fcc053f404339a5cca",
+      "unit": "tests/harness/test_replay.py"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "d2bf9899-a547-5d60-93f1-885936c89b09",
+      "sha256": "a2fdf4db287b68d590aa23924f559c69707840d48ea9cc6882ed81c0c60c13ff",
+      "unit": "tests/harness/test_replay_digest.py"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "d2bf9899-a547-5d60-93f1-885936c89b09",
+      "sha256": "5d0eccd895f74ff42f1d372bbd7c636dd314da0cc8b509005f4ce682d128e514",
+      "unit": "tests/harness/test_replay_safety.py"
+    },
+    {
+      "pinnedAt": "2026-12-25T07:44:46Z",
+      "record": "d2bf9899-a547-5d60-93f1-885936c89b09",
+      "sha256": "0cc99fbae22b1e03fba633a62746a5254657a8fcf198f80c132fb342055e0390",
+      "unit": "tests/harness/test_replay_signals.py"
+    },
+    {
+      "pinnedAt": "2026-12-25T07:44:46Z",
+      "record": "d2bf9899-a547-5d60-93f1-885936c89b09",
+      "sha256": "0f08ea3d10a283b48e19f71481fc4abdaa6763bc48ef0467e5d90e4c13d289e9",
+      "unit": "tests/harness/test_signal_hold.py"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "d762940a-8c29-561e-98c7-bc4004b18763",
+      "sha256": "b52777ab5e0e42e80f23bf59849bbb1fdba02b8634285517568f8ef69c59fbad",
+      "unit": "docs/architecture/adrs/cef/CEF-005-agent-automation-module-separate-developer-package.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "d8303b62-61eb-59c0-b4e7-72fb069a077b",
+      "sha256": "45381303994042a24c48946a08e1ff929fcb55c84024e47e113772b5b805c938",
+      "unit": "docs/architecture/adrs/cef/CEF-004-module-sidecar-agreement-check-and-default-configuration-merge.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "d8811b78-b7c9-574c-9dad-eb54d510832f",
+      "sha256": "a43a9304e60fbd54bc81f9f8ce10bc4f8f6f1451ff80171018dfcaf24314299f",
+      "unit": "docs/architecture/adrs/cef/CEF-002-module-state-classification-and-multiplayer-policy.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "d9487034-a3cc-5037-bf23-f8b8b07ea966",
+      "sha256": "955219613337cb44b0e8b5cb4c213f7921892422c75251d7afa5d484357287ad",
+      "unit": "docs/architecture/adrs/aut/AUT-006-deterministic-two-run-replay.md"
+    },
+    {
+      "pinnedAt": "2026-12-26T22:48:11Z",
+      "record": "da5578e3-97c4-5203-aced-98c081570945",
+      "sha256": "6b7e60586444e2f6adbdb0ecfaf8bf584c420f6d803e1a9a8a14323be0be687f",
+      "unit": "mk/gates.mk"
+    },
+    {
+      "pinnedAt": "2026-12-18T21:04:31Z",
+      "record": "da5578e3-97c4-5203-aced-98c081570945",
+      "sha256": "18aa0605ecd283ce9e3e2ac37316dac9f2d390c6a67c039e760abe208b8b75f6",
+      "unit": "modules/minimap/core/lightmap.cpp"
+    },
+    {
+      "pinnedAt": "2026-12-30T10:25:28Z",
+      "record": "da5578e3-97c4-5203-aced-98c081570945",
+      "sha256": "43cf0ff0abab6fdbbd5911f8202a6d19fdaea6ca04b604aebbfbcbdd7ef401e4",
+      "unit": "modules/minimap/core/lightmap.h"
+    },
+    {
+      "pinnedAt": "2026-12-18T21:04:31Z",
+      "record": "da5578e3-97c4-5203-aced-98c081570945",
+      "sha256": "bb9b96ef30b53a4de0ac6a6a2c04d1fb39beb2c0a2e0c06024b1f6ea741256e3",
+      "unit": "modules/minimap/core/lightmap_cache.cpp"
+    },
+    {
+      "pinnedAt": "2026-12-02T06:58:41Z",
+      "record": "da5578e3-97c4-5203-aced-98c081570945",
+      "sha256": "f3917f701c31ca98ae77dded5e2e540f678657906bbbb52cfabbe36fb1c59e2a",
+      "unit": "modules/minimap/core/lightmap_cache.h"
+    },
+    {
+      "pinnedAt": "2026-12-18T21:04:31Z",
+      "record": "da5578e3-97c4-5203-aced-98c081570945",
+      "sha256": "95a6d36931fd09a90da711e43e73c822b046c6c27c0eff1107e4a7d7364e5ac7",
+      "unit": "modules/minimap/core/lightmap_checks.cpp"
+    },
+    {
+      "pinnedAt": "2026-12-18T11:30:16Z",
+      "record": "da5578e3-97c4-5203-aced-98c081570945",
+      "sha256": "32ead70108ef4455c0d6ca6f1bb1bfcd7be1549856bc9f203cb621c621dcbb96",
+      "unit": "modules/minimap/module.mk"
+    },
+    {
+      "pinnedAt": "2026-12-02T06:58:41Z",
+      "record": "da5578e3-97c4-5203-aced-98c081570945",
+      "sha256": "fd8a6aae1b07ba7b89e3452facd6be81c1e19d07ff8ad81860008fd1e2a77a9d",
+      "unit": "tests/minimap/lightmap_oracle.h"
+    },
+    {
+      "pinnedAt": "2026-12-02T06:58:41Z",
+      "record": "da5578e3-97c4-5203-aced-98c081570945",
+      "sha256": "7f3c1c306ae2be57414d21a89d85a15551183ec232d49e2054975487c70dff25",
+      "unit": "tests/minimap/suite.h"
+    },
+    {
+      "pinnedAt": "2026-12-02T06:58:41Z",
+      "record": "da5578e3-97c4-5203-aced-98c081570945",
+      "sha256": "75f80ebb89a7128f21f6d77199a865c582236aa7ecd0ed554d4c199d8a8386d0",
+      "unit": "tests/minimap/test_core_grids.cpp"
+    },
+    {
+      "pinnedAt": "2026-12-29T02:30:10Z",
+      "record": "da5578e3-97c4-5203-aced-98c081570945",
+      "sha256": "c001b206c1c1acc25dfe39e96e1cb6e6d89d4514ea2eb50bedd98854ecaeb3f2",
+      "unit": "tests/minimap/test_core_suite.cpp"
+    },
+    {
+      "pinnedAt": "2026-12-18T21:04:31Z",
+      "record": "da5578e3-97c4-5203-aced-98c081570945",
+      "sha256": "e3d0bfc23cbe9500a7a66a0b1e92821e86abc2b8ae2c8c127ee0c0287a7fbade",
+      "unit": "tests/minimap/test_lightmap.cpp"
+    },
+    {
+      "pinnedAt": "2026-12-02T22:34:04Z",
+      "record": "da5578e3-97c4-5203-aced-98c081570945",
+      "sha256": "0cd63bc93fa8bf554f902c6842311a00d1cb667884ee8c3445d6cc1719bd69b9",
+      "unit": "tests/minimap/test_lightmap_cache.cpp"
+    },
+    {
+      "pinnedAt": "2026-12-18T21:04:31Z",
+      "record": "da5578e3-97c4-5203-aced-98c081570945",
+      "sha256": "1186a692f15f341a210efa4e0765ccbad66186e4e50d968df61634b5af725f1f",
+      "unit": "vendor/loader/lib/fixkit/bytes.h"
+    },
+    {
+      "pinnedAt": "2026-12-18T21:04:31Z",
+      "record": "da5578e3-97c4-5203-aced-98c081570945",
+      "sha256": "a3e6619d3bac9b7b518dbcd640036e31c4ca6727d9a244a18480c33606f7fa3f",
+      "unit": "vendor/loader/lib/fixkit/fmath.h"
+    },
+    {
+      "pinnedAt": "2026-12-18T11:30:16Z",
+      "record": "da5578e3-97c4-5203-aced-98c081570945",
+      "sha256": "53a1759a8b62515d6ce6e2c1def87b082984b4531afc3eec668f6b407580f036",
+      "unit": "vendor/loader/mk/fixkit.mk"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "db19a7a7-a53d-5779-ae04-1ad98cf5a112",
+      "sha256": "b52777ab5e0e42e80f23bf59849bbb1fdba02b8634285517568f8ef69c59fbad",
+      "unit": "docs/architecture/adrs/cef/CEF-005-agent-automation-module-separate-developer-package.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "dc24c0dc-e8dc-574b-b765-59436f7684de",
+      "sha256": "45381303994042a24c48946a08e1ff929fcb55c84024e47e113772b5b805c938",
+      "unit": "docs/architecture/adrs/cef/CEF-004-module-sidecar-agreement-check-and-default-configuration-merge.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "dcac6bfc-77d3-53b8-9504-9899884a366c",
+      "sha256": "b52777ab5e0e42e80f23bf59849bbb1fdba02b8634285517568f8ef69c59fbad",
+      "unit": "docs/architecture/adrs/cef/CEF-005-agent-automation-module-separate-developer-package.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T09:48:28Z",
+      "record": "e0e0d9e9-3519-5770-bc76-50cc9d686259",
+      "sha256": "72b7a960b76aba1e7854481e9c0eb384c86271861fcda5ab541fff4d1fadb216",
+      "unit": "docs/architecture/adrs/fix/FIX-002-latitude-delivery.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "e1b72a79-a4b7-571e-a28c-d7c1eb5db50a",
+      "sha256": "b52777ab5e0e42e80f23bf59849bbb1fdba02b8634285517568f8ef69c59fbad",
+      "unit": "docs/architecture/adrs/cef/CEF-005-agent-automation-module-separate-developer-package.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T09:48:28Z",
+      "record": "e2584de1-58da-575a-bd2f-f8cc150c5354",
+      "sha256": "72b7a960b76aba1e7854481e9c0eb384c86271861fcda5ab541fff4d1fadb216",
+      "unit": "docs/architecture/adrs/fix/FIX-002-latitude-delivery.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T07:02:29Z",
+      "record": "e2584de1-58da-575a-bd2f-f8cc150c5354",
+      "sha256": "699af9667956742da4b8771b1ca2d7f9334bd7091bfdcaa035cb5654aee511e9",
+      "unit": "harness/INDEX.md"
+    },
+    {
+      "pinnedAt": "2026-12-15T01:37:17Z",
+      "record": "e2584de1-58da-575a-bd2f-f8cc150c5354",
+      "sha256": "9de8b2665b3a03a380e4d60f955923947052fe24ba27ed6b902ce3483d9737ac",
+      "unit": "harness/compare_captures.py"
+    },
+    {
+      "pinnedAt": "2026-12-22T23:01:54Z",
+      "record": "e2584de1-58da-575a-bd2f-f8cc150c5354",
+      "sha256": "b9ce983f7f56c752f136e04ec8421900c78d6d65a5754304effd4b5449891d97",
+      "unit": "harness/guided/INDEX.md"
+    },
+    {
+      "pinnedAt": "2026-12-22T11:07:44Z",
+      "record": "e2584de1-58da-575a-bd2f-f8cc150c5354",
+      "sha256": "e5719b9cd88b52da4e3faed069756bf75f17797bfb645d7677f7c8264a9ffb35",
+      "unit": "harness/latitude_checks.py"
+    },
+    {
+      "pinnedAt": "2026-12-22T23:01:54Z",
+      "record": "e2584de1-58da-575a-bd2f-f8cc150c5354",
+      "sha256": "f6a8af38e9eea8b8a706cf1d6c4166973210583d26f150fbc24e0181bc57d675",
+      "unit": "harness/latitude_phases.py"
+    },
+    {
+      "pinnedAt": "2026-12-14T14:40:13Z",
+      "record": "e2584de1-58da-575a-bd2f-f8cc150c5354",
+      "sha256": "34fa56a40bb1ec4fe5f48042bf4b6b9e4927eb537072c23db98a9cbb8ccea9ef",
+      "unit": "harness/latitude_plan.example.json"
+    },
+    {
+      "pinnedAt": "2026-12-25T07:44:46Z",
+      "record": "e2584de1-58da-575a-bd2f-f8cc150c5354",
+      "sha256": "807ab5d382b61064111569fe02c6cb7d75a22fa418faf92edb6f0fea799b5faa",
+      "unit": "harness/latitude_session.py"
+    },
+    {
+      "pinnedAt": "2026-12-28T17:16:58Z",
+      "record": "e2584de1-58da-575a-bd2f-f8cc150c5354",
+      "sha256": "4afa03e972fec2584d7f71710c25ce8f42cb5d9426d4381d4fd66ebf3799bb95",
+      "unit": "harness/probe/LatitudeRowsProbe.py"
+    },
+    {
+      "pinnedAt": "2026-12-14T01:21:08Z",
+      "record": "e2584de1-58da-575a-bd2f-f8cc150c5354",
+      "sha256": "e9b52e831d979ecf66b926d8e618aef99a72f595fa197db419adddc0103a7d69",
+      "unit": "harness/probe/multi_maps.py"
+    },
+    {
+      "pinnedAt": "2026-12-22T23:01:54Z",
+      "record": "e2584de1-58da-575a-bd2f-f8cc150c5354",
+      "sha256": "b5a4f3a7c82b15b83b0957868a14e4c50dee0283bbdea43b16a87340b33efae2",
+      "unit": "harness/row_census.py"
+    },
+    {
+      "pinnedAt": "2026-12-03T15:53:39Z",
+      "record": "e2584de1-58da-575a-bd2f-f8cc150c5354",
+      "sha256": "7a7ba83db5909f8130d56ef4f1d4613aceff29d8b2730f3aa7641e669d078ab9",
+      "unit": "tests/harness/probe/test_latitude_rows_probe.py"
+    },
+    {
+      "pinnedAt": "2026-12-17T03:33:34Z",
+      "record": "e2584de1-58da-575a-bd2f-f8cc150c5354",
+      "sha256": "5c008ccaa76e9ed3adbdcd2450823b1f523826b17d702db12c2907d66eb71350",
+      "unit": "tests/harness/test_latitude_rerun.py"
+    },
+    {
+      "pinnedAt": "2026-12-28T17:16:58Z",
+      "record": "e2584de1-58da-575a-bd2f-f8cc150c5354",
+      "sha256": "b7cca2e715301e058bc6992b92a6f6f755a2397bad86e083c21200e21db447f2",
+      "unit": "tests/harness/test_latitude_session.py"
+    },
+    {
+      "pinnedAt": "2026-12-28T17:16:58Z",
+      "record": "e2584de1-58da-575a-bd2f-f8cc150c5354",
+      "sha256": "0a54c33d6a07911b9ddac65809b1c78e88914f124d8fbfe8880792994b9194ed",
+      "unit": "tests/harness/test_row_census.py"
+    },
+    {
+      "pinnedAt": "2026-12-20T09:38:52Z",
+      "record": "e2584de1-58da-575a-bd2f-f8cc150c5354",
+      "sha256": "846c33de1ca40c4c855410b6db2a1f62f8d64e0bbbabbf6912b23af309cff2e4",
+      "unit": "tests/harness/test_spike_row_wiring.py"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "e3a4daa7-2ee1-50e1-bc63-695d65a3770e",
+      "sha256": "d74d54a757d1aad4cb0295f2130fe110a35618c73febf7e058b0e37c8277a61c",
+      "unit": "docs/architecture/adrs/fix/FIX-003-pak-memory-mapping-lever-deferred.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T09:48:28Z",
+      "record": "e4944391-61d6-571a-aa32-7fe314bea0f2",
+      "sha256": "72b7a960b76aba1e7854481e9c0eb384c86271861fcda5ab541fff4d1fadb216",
+      "unit": "docs/architecture/adrs/fix/FIX-002-latitude-delivery.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "ea8a533c-597e-5667-b110-8cbc9a80a06d",
+      "sha256": "0b8b476544c200924f8a69c92ebb78a241130f437b2c5df0dc220292ac25e6e7",
+      "unit": "docs/architecture/adrs/cef/CEF-003-adapter-layout-and-identity.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T09:48:28Z",
+      "record": "ead3b217-4003-53d2-b9d7-79c7826b4cb2",
+      "sha256": "8dbd3d4f06e35ca9682ceda10ca7d83adae9cfc66ceb7623b3de503f71a7af56",
+      "unit": "docs/architecture/adrs/fix/FIX-004-pak-mapping-key-honoured-at-the-catalog-call.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "ee119982-a9c6-5472-b378-c51cb367c2e6",
+      "sha256": "955219613337cb44b0e8b5cb4c213f7921892422c75251d7afa5d484357287ad",
+      "unit": "docs/architecture/adrs/aut/AUT-006-deterministic-two-run-replay.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "ef5d14ec-2f98-5761-ba4f-2d3c9b46ae47",
+      "sha256": "bf678d8f73908defcc3bd92cc720297603732966c086a1cde4339471e9672e93",
+      "unit": "docs/architecture/adrs/aut/AUT-003-unattended-new-game.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T10:25:28Z",
+      "record": "f0101072-ab86-5036-aec1-f5e35ed34166",
+      "sha256": "cdb842bb7161813b32b97687581f1ce7891f2b1c7f7d4d0b6ce4ab133f04cb76",
+      "unit": "docs/architecture/adrs/fix/FIX-001-minimap-replacement-whole-grid-view.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "f155d24b-e322-5d64-870f-d3b793057fe2",
+      "sha256": "45381303994042a24c48946a08e1ff929fcb55c84024e47e113772b5b805c938",
+      "unit": "docs/architecture/adrs/cef/CEF-004-module-sidecar-agreement-check-and-default-configuration-merge.md"
+    },
+    {
+      "pinnedAt": "2026-12-20T09:25:07Z",
+      "record": "f569226b-3ab0-5d20-b5ae-b2a20033324a",
+      "sha256": "36052c7a058d78c292bc8819af82536fb2ae3afde69ea3cba938c736ed2e4879",
+      "unit": "docs/minimap-engine-findings.md"
+    },
+    {
+      "pinnedAt": "2026-12-20T09:38:52Z",
+      "record": "f569226b-3ab0-5d20-b5ae-b2a20033324a",
+      "sha256": "3e06acf464757ba1f08e4e7c1c795e86b32c8e4f69a6d2fa69aeddb7fee34562",
+      "unit": "mk/reset-trace-sigtable.mk"
+    },
+    {
+      "pinnedAt": "2026-12-18T21:04:31Z",
+      "record": "f569226b-3ab0-5d20-b5ae-b2a20033324a",
+      "sha256": "f91cd008052bc4b004b87e63cac735066ac94cd661dbe121157a20510469e5be",
+      "unit": "modules/reset-trace/core/reset_trace.cpp"
+    },
+    {
+      "pinnedAt": "2026-12-20T09:38:52Z",
+      "record": "f569226b-3ab0-5d20-b5ae-b2a20033324a",
+      "sha256": "e7c1909e009b55fbb6ae89afe26519fb5b1559f71d0fe4b248ce1c5aac78a00a",
+      "unit": "modules/reset-trace/core/reset_trace.h"
+    },
+    {
+      "pinnedAt": "2026-12-20T09:38:52Z",
+      "record": "f569226b-3ab0-5d20-b5ae-b2a20033324a",
+      "sha256": "f6f100ec57af013a8ca4ef3b3aefd718f3956a8c72457ba3c45f007e01889271",
+      "unit": "modules/reset-trace/module.cpp"
+    },
+    {
+      "pinnedAt": "2026-12-20T09:38:52Z",
+      "record": "f569226b-3ab0-5d20-b5ae-b2a20033324a",
+      "sha256": "1834136449addc374b772a2f7082bbf6230a78273e007d2d4a593582c56a4eba",
+      "unit": "modules/reset-trace/module.mk"
+    },
+    {
+      "pinnedAt": "2026-12-20T09:38:52Z",
+      "record": "f569226b-3ab0-5d20-b5ae-b2a20033324a",
+      "sha256": "04467767795470c34437b80450704bfdbcae43c61c7eabfcb416c0bdfd1f512d",
+      "unit": "modules/reset-trace/reset-trace.ini"
+    },
+    {
+      "pinnedAt": "2026-12-20T09:38:52Z",
+      "record": "f569226b-3ab0-5d20-b5ae-b2a20033324a",
+      "sha256": "79a1bf672c86587a1061f881c48663f05edbc978318136b786e1179392ec2424",
+      "unit": "modules/reset-trace/test/reset-trace.module.ini"
+    },
+    {
+      "pinnedAt": "2026-12-18T21:04:31Z",
+      "record": "f569226b-3ab0-5d20-b5ae-b2a20033324a",
+      "sha256": "e122c4f09e7860fa871a03c1acf0d799024d620d781d9ce7b5754ab8d93c877e",
+      "unit": "signatures/exe-gog-4a0c27e6/testbuild-trace-recreate.sighash"
+    },
+    {
+      "pinnedAt": "2026-12-20T09:38:52Z",
+      "record": "f569226b-3ab0-5d20-b5ae-b2a20033324a",
+      "sha256": "8be079293578b25d79b4d2206956c6e12748afa264ece7b1adf4f4c6547cf519",
+      "unit": "tests/loader-hosted/test_reset_trace.cpp"
+    },
+    {
+      "pinnedAt": "2026-12-18T21:04:31Z",
+      "record": "f569226b-3ab0-5d20-b5ae-b2a20033324a",
+      "sha256": "a7bb886758842db9ea6190148d5432aa635a87f6bf98d17f5675b4e4acc2deb8",
+      "unit": "tests/reset-trace/test_module.cpp"
+    },
+    {
+      "pinnedAt": "2026-12-18T21:04:31Z",
+      "record": "f569226b-3ab0-5d20-b5ae-b2a20033324a",
+      "sha256": "af53577c84e071fa2fd7c346a228def309c113bfdff46c55a3e9b559321b29e7",
+      "unit": "tests/reset-trace/test_reset_trace.cpp"
+    },
+    {
+      "pinnedAt": "2026-12-20T09:38:52Z",
+      "record": "f569226b-3ab0-5d20-b5ae-b2a20033324a",
+      "sha256": "decc1d0237a91c09c9e4176c6b0983b0d7d771c76a34c61fd77feaeb52c54285",
+      "unit": "tools/stage-manifest-test.txt"
+    },
+    {
+      "pinnedAt": "2026-12-20T17:58:35Z",
+      "record": "f569226b-3ab0-5d20-b5ae-b2a20033324a",
+      "sha256": "b2acec0b7d96004ce69f782ec07c482b4fcb244abed6f2649236eb0e89044acf",
+      "unit": "vendor/loader/lib/fixkit/window_scan.h"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "f655b3ca-dcd1-561f-ae47-032ef951a9ed",
+      "sha256": "b52777ab5e0e42e80f23bf59849bbb1fdba02b8634285517568f8ef69c59fbad",
+      "unit": "docs/architecture/adrs/cef/CEF-005-agent-automation-module-separate-developer-package.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T10:25:28Z",
+      "record": "f715a988-f978-5729-bd89-c280f662a34d",
+      "sha256": "cdb842bb7161813b32b97687581f1ce7891f2b1c7f7d4d0b6ce4ab133f04cb76",
+      "unit": "docs/architecture/adrs/fix/FIX-001-minimap-replacement-whole-grid-view.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "f76d1edd-cc4e-59fd-9638-336523146fff",
+      "sha256": "dac56618bdd61ebde85eccc43ea6f2d9ce840806371a2702f94df8fbd16ee85d",
+      "unit": "docs/architecture/adrs/cef/CEF-001-one-dll-per-fix-against-vendored-sdk.md"
+    },
+    {
+      "pinnedAt": "2026-12-18T21:04:31Z",
+      "record": "f8f12b38-d4c5-58ab-9d2e-31352ab64bc2",
+      "sha256": "77fb4cb59959938303cb524e8e1bddb515662e0106d37224605fb48c0c607190",
+      "unit": "vendor/loader/lib/fixkit/mod_gate.h"
+    },
+    {
+      "pinnedAt": "2026-12-18T21:04:31Z",
+      "record": "f8f12b38-d4c5-58ab-9d2e-31352ab64bc2",
+      "sha256": "53a1759a8b62515d6ce6e2c1def87b082984b4531afc3eec668f6b407580f036",
+      "unit": "vendor/loader/mk/fixkit.mk"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "fa488542-b27b-5147-b9c6-b6884481df5a",
+      "sha256": "dac56618bdd61ebde85eccc43ea6f2d9ce840806371a2702f94df8fbd16ee85d",
+      "unit": "docs/architecture/adrs/cef/CEF-001-one-dll-per-fix-against-vendored-sdk.md"
+    },
+    {
+      "pinnedAt": "2026-12-29T02:30:10Z",
+      "record": "fb9448dc-71d9-40ad-996b-3e0a882029fc",
+      "sha256": "5b8f81d2c2e6481040d785e642d122c51672c703bf556ec4e891370cf1caece9",
+      "unit": "mk/pak-mapping-sigtable.mk"
+    },
+    {
+      "pinnedAt": "2026-12-29T02:30:10Z",
+      "record": "fb9448dc-71d9-40ad-996b-3e0a882029fc",
+      "sha256": "ece03409c93b173690eab1ecc0bb4082e2ac5d85fabd43b6fea895e4dcdd93ba",
+      "unit": "modules/pak-mapping/core/pak_mapping.cpp"
+    },
+    {
+      "pinnedAt": "2026-12-29T02:30:10Z",
+      "record": "fb9448dc-71d9-40ad-996b-3e0a882029fc",
+      "sha256": "d31536e5d9ca8a5fe785b90c36316067422be6c940dff24b1329e6d1507897d3",
+      "unit": "modules/pak-mapping/core/pak_mapping.h"
+    },
+    {
+      "pinnedAt": "2026-12-29T02:30:10Z",
+      "record": "fb9448dc-71d9-40ad-996b-3e0a882029fc",
+      "sha256": "3963dfe1e005fc31de568742abb55b037dc3f70c6bcc7a07315fa9dea12ead4b",
+      "unit": "modules/pak-mapping/module.cpp"
+    },
+    {
+      "pinnedAt": "2026-12-29T02:30:10Z",
+      "record": "fb9448dc-71d9-40ad-996b-3e0a882029fc",
+      "sha256": "3e03be75a36abd74646f7970d3a105ccc05e7e1eeb5d802ca29c3f11cd15f6c1",
+      "unit": "modules/pak-mapping/module.mk"
+    },
+    {
+      "pinnedAt": "2026-12-29T02:30:10Z",
+      "record": "fb9448dc-71d9-40ad-996b-3e0a882029fc",
+      "sha256": "7b596ff7326467e9eaa71bfcfd2dacff5f20d7f4d324758b5c61077be0eecc09",
+      "unit": "modules/pak-mapping/pak-mapping.ini"
+    },
+    {
+      "pinnedAt": "2026-12-29T02:30:10Z",
+      "record": "fb9448dc-71d9-40ad-996b-3e0a882029fc",
+      "sha256": "1aaceb2925d2da97f8c5a5745eca70bea70bae1f413d0400c7f65e73b3e0c183",
+      "unit": "modules/pak-mapping/pak-mapping.module.ini"
+    },
+    {
+      "pinnedAt": "2026-12-29T02:30:10Z",
+      "record": "fb9448dc-71d9-40ad-996b-3e0a882029fc",
+      "sha256": "8f453e3c5e4f018d1a472fea2f4e5387bf99999f360bb78241163cb72b76c76b",
+      "unit": "modules/pak-mapping/stub.cpp"
+    },
+    {
+      "pinnedAt": "2026-12-29T02:30:10Z",
+      "record": "fb9448dc-71d9-40ad-996b-3e0a882029fc",
+      "sha256": "cc3352de3f4b811b05476e7b27b7bde4604a0b58ccca6d7da898113d8d788cf8",
+      "unit": "modules/pak-mapping/stub.h"
+    },
+    {
+      "pinnedAt": "2026-12-29T02:30:10Z",
+      "record": "fb9448dc-71d9-40ad-996b-3e0a882029fc",
+      "sha256": "b77fa033d24fd58e8e75d4afe28e43bec5113d6bfaf234e20cca77e886ccc0fb",
+      "unit": "signatures/exe-gog-4a0c27e6/pak-mapping-catalog-call.sighash"
+    },
+    {
+      "pinnedAt": "2026-12-29T02:30:10Z",
+      "record": "fb9448dc-71d9-40ad-996b-3e0a882029fc",
+      "sha256": "b21b55c2df8a1b221e45d084db6e60f973a29bd684cac5d3082455c24beee378",
+      "unit": "signatures/exe-gog-4a0c27e6/pak-mapping-flag-load.sighash"
+    },
+    {
+      "pinnedAt": "2026-12-29T02:30:10Z",
+      "record": "fb9448dc-71d9-40ad-996b-3e0a882029fc",
+      "sha256": "9ce22a15a671dc0f68dc8ab37ef4fa8a2f6c84758f148589d7df0c4a8dc45538",
+      "unit": "signatures/exe-gog-4a0c27e6/pak-mapping-flag-store.sighash"
+    },
+    {
+      "pinnedAt": "2026-12-29T02:30:10Z",
+      "record": "fb9448dc-71d9-40ad-996b-3e0a882029fc",
+      "sha256": "bc67eece22f72b205ebd673ab99a0deddcc751a823d9b04734d46ff40e9d9ff2",
+      "unit": "signatures/exe-gog-4a0c27e6/pak-mapping-key-lookup.sighash"
+    },
+    {
+      "pinnedAt": "2026-12-29T02:30:10Z",
+      "record": "fb9448dc-71d9-40ad-996b-3e0a882029fc",
+      "sha256": "efd8ebec00d099c654f933162a1bb77bd865dc5b58e8ad95e4c47d6efee01adf",
+      "unit": "signatures/exe-gog-4a0c27e6/pak-mapping-key-read.sighash"
+    },
+    {
+      "pinnedAt": "2026-12-29T02:30:10Z",
+      "record": "fb9448dc-71d9-40ad-996b-3e0a882029fc",
+      "sha256": "08199655cd6504b35dc47ff6f285b10fd99f744c60a3dde2659a84a83aaf7e24",
+      "unit": "signatures/exe-gog-4a0c27e6/pak-mapping-map-gate.sighash"
+    },
+    {
+      "pinnedAt": "2026-12-29T02:30:10Z",
+      "record": "fb9448dc-71d9-40ad-996b-3e0a882029fc",
+      "sha256": "31f21f3c236cf09b778ea0bffbd2dcce215af90bb743fadb3ad98550c871c741",
+      "unit": "signatures/exe-gog-4a0c27e6/pak-mapping-section-lookup.sighash"
+    },
+    {
+      "pinnedAt": "2026-12-29T02:30:10Z",
+      "record": "fb9448dc-71d9-40ad-996b-3e0a882029fc",
+      "sha256": "2a5ba0465a5a23d4e22d5ae1d36713136455ee76bc240fd6a68812dde4d3ec40",
+      "unit": "signatures/exe-steam-53869b61/pak-mapping-catalog-call.sighash"
+    },
+    {
+      "pinnedAt": "2026-12-29T02:30:10Z",
+      "record": "fb9448dc-71d9-40ad-996b-3e0a882029fc",
+      "sha256": "1a8679eae61366dd4cc5e884c8300352ab7b44bac3c950d79a2686a67f4480d5",
+      "unit": "signatures/exe-steam-53869b61/pak-mapping-flag-load.sighash"
+    },
+    {
+      "pinnedAt": "2026-12-29T02:30:10Z",
+      "record": "fb9448dc-71d9-40ad-996b-3e0a882029fc",
+      "sha256": "b92e49e3fa42be92038a898092092668e852b617c08de0eafe9a7db3e27b06fe",
+      "unit": "signatures/exe-steam-53869b61/pak-mapping-flag-store.sighash"
+    },
+    {
+      "pinnedAt": "2026-12-29T02:30:10Z",
+      "record": "fb9448dc-71d9-40ad-996b-3e0a882029fc",
+      "sha256": "0c3b3db0aeca0a85ec1df96a7bf6bc7f3488c9a1007f9e2e0a1b4faa546282a9",
+      "unit": "signatures/exe-steam-53869b61/pak-mapping-key-lookup.sighash"
+    },
+    {
+      "pinnedAt": "2026-12-29T02:30:10Z",
+      "record": "fb9448dc-71d9-40ad-996b-3e0a882029fc",
+      "sha256": "0b3f622449dd0c4b4de336e391d5c011da34c18f84df6828bbb65f6220588f70",
+      "unit": "signatures/exe-steam-53869b61/pak-mapping-key-read.sighash"
+    },
+    {
+      "pinnedAt": "2026-12-29T02:30:10Z",
+      "record": "fb9448dc-71d9-40ad-996b-3e0a882029fc",
+      "sha256": "54bf49fdace0208fa0a5ee7c39d41c96ba0ef14756e3922fdbe33a24abdf946b",
+      "unit": "signatures/exe-steam-53869b61/pak-mapping-map-gate.sighash"
+    },
+    {
+      "pinnedAt": "2026-12-29T02:30:10Z",
+      "record": "fb9448dc-71d9-40ad-996b-3e0a882029fc",
+      "sha256": "1441065856ba81a887daef11c8aafc405df7fac228afbfd0d4ad2937db240f5d",
+      "unit": "signatures/exe-steam-53869b61/pak-mapping-section-lookup.sighash"
+    },
+    {
+      "pinnedAt": "2026-12-29T02:30:10Z",
+      "record": "fb9448dc-71d9-40ad-996b-3e0a882029fc",
+      "sha256": "7ee9141077b45f1c9a4a2ef5f7a5cae3c07720802a20901fd13ed189a833aedb",
+      "unit": "tests/loader-hosted/test_pak_mapping.cpp"
+    },
+    {
+      "pinnedAt": "2026-12-29T02:30:10Z",
+      "record": "fb9448dc-71d9-40ad-996b-3e0a882029fc",
+      "sha256": "515e1d82e4e8037b64c80c63ab62258c030571bc6023bc837e11433b5c690e50",
+      "unit": "tests/pak-mapping/run-restore-control.sh"
+    },
+    {
+      "pinnedAt": "2026-12-29T02:30:10Z",
+      "record": "fb9448dc-71d9-40ad-996b-3e0a882029fc",
+      "sha256": "587f2402e3e275e4b1963acdc942e213db8dbebf3adb33e21918b1853782a853",
+      "unit": "tests/pak-mapping/run-stub-test.sh"
+    },
+    {
+      "pinnedAt": "2026-12-29T02:30:10Z",
+      "record": "fb9448dc-71d9-40ad-996b-3e0a882029fc",
+      "sha256": "9ce3a50ca35ba3f6fb4f5847c37a1697b1d3eedc9fb30c02a980596302cd4fba",
+      "unit": "tests/pak-mapping/test_module.cpp"
+    },
+    {
+      "pinnedAt": "2026-12-29T02:30:10Z",
+      "record": "fb9448dc-71d9-40ad-996b-3e0a882029fc",
+      "sha256": "a7aacf6ffe5bb23cca955e7562a3c7bfb20be1ab4b98229b977e86a47121085f",
+      "unit": "tests/pak-mapping/test_pak_mapping.cpp"
+    },
+    {
+      "pinnedAt": "2026-12-29T02:30:10Z",
+      "record": "fb9448dc-71d9-40ad-996b-3e0a882029fc",
+      "sha256": "7dea8325f128ab90580cdaf30194f7780ca1c477d7dbe26d4c61da74342d95cb",
+      "unit": "tests/pak-mapping/test_stub_win.cpp"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "fdeea267-5e25-5f61-94ef-cafb92b1f1fa",
+      "sha256": "b52777ab5e0e42e80f23bf59849bbb1fdba02b8634285517568f8ef69c59fbad",
+      "unit": "docs/architecture/adrs/cef/CEF-005-agent-automation-module-separate-developer-package.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T09:48:28Z",
+      "record": "fe047058-0528-5ba5-85ed-0805ae951ac9",
+      "sha256": "8dbd3d4f06e35ca9682ceda10ca7d83adae9cfc66ceb7623b3de503f71a7af56",
+      "unit": "docs/architecture/adrs/fix/FIX-004-pak-mapping-key-honoured-at-the-catalog-call.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "ff48fca0-287f-56a3-9144-27a6ff4d9328",
+      "sha256": "955219613337cb44b0e8b5cb4c213f7921892422c75251d7afa5d484357287ad",
+      "unit": "docs/architecture/adrs/aut/AUT-006-deterministic-two-run-replay.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "ff542ee0-dccb-5f8a-a12f-a49549f996fc",
+      "sha256": "b52777ab5e0e42e80f23bf59849bbb1fdba02b8634285517568f8ef69c59fbad",
+      "unit": "docs/architecture/adrs/cef/CEF-005-agent-automation-module-separate-developer-package.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "ff542ee0-dccb-5f8a-a12f-a49549f996fc",
+      "sha256": "d786db3f973bf61c935d705010a2dac395a0b88b81b40493dfac546b55be5f73",
+      "unit": "docs/architecture/adrs/cef/CEF-006-test-artefacts-are-test-kind-stages.md"
+    },
+    {
+      "pinnedAt": "2026-12-30T05:15:01Z",
+      "record": "ff542ee0-dccb-5f8a-a12f-a49549f996fc",
+      "sha256": "a5e7a83601bd0edce7ca259787c44d89dff828d514f925f0e633da0cf50d5bc2",
+      "unit": "docs/architecture/adrs/cef/CEF-007-harness-applies-manager-profiles-and-installs-nothing.md"
+    },
+    {
+      "pinnedAt": "2026-12-20T09:38:52Z",
+      "record": "ff542ee0-dccb-5f8a-a12f-a49549f996fc",
+      "sha256": "aa4cf412a914a5881951f1a814a33c67213f66466048f491790710f9d1320601",
+      "unit": "harness/api_survey.py"
+    },
+    {
+      "pinnedAt": "2026-12-15T01:37:17Z",
+      "record": "ff542ee0-dccb-5f8a-a12f-a49549f996fc",
+      "sha256": "0376050064cdba2bf176eb88a7bd34163c5e1da80500e1d4be3c675d7e63925f",
+      "unit": "harness/automation_log.py"
+    },
+    {
+      "pinnedAt": "2026-12-16T14:16:15Z",
+      "record": "ff542ee0-dccb-5f8a-a12f-a49549f996fc",
+      "sha256": "f7e32f16ec3b729ad0fda0eeac4a54339026409f9f20e533889243fec16c697f",
+      "unit": "harness/capture.py"
+    },
+    {
+      "pinnedAt": "2026-12-15T01:37:17Z",
+      "record": "ff542ee0-dccb-5f8a-a12f-a49549f996fc",
+      "sha256": "9de8b2665b3a03a380e4d60f955923947052fe24ba27ed6b902ce3483d9737ac",
+      "unit": "harness/compare_captures.py"
+    },
+    {
+      "pinnedAt": "2026-12-22T23:01:54Z",
+      "record": "ff542ee0-dccb-5f8a-a12f-a49549f996fc",
+      "sha256": "7dde93dffe6b6a2163a7886a9468a20ccc85462f2ff7db9b20c3950206cd20d6",
+      "unit": "harness/device_reset.py"
+    },
+    {
+      "pinnedAt": "2026-12-20T09:38:52Z",
+      "record": "ff542ee0-dccb-5f8a-a12f-a49549f996fc",
+      "sha256": "f2ab28e4144861da1366811b723ff8809874f2fe9c32865b64a45398deb57dbd",
+      "unit": "harness/fix001/provoke.py"
+    },
+    {
+      "pinnedAt": "2026-12-20T09:38:52Z",
+      "record": "ff542ee0-dccb-5f8a-a12f-a49549f996fc",
+      "sha256": "8870c7300b2545af7f8b8d4a693cb6f545b39e7d34179f3eeed546e17afa3e3e",
+      "unit": "harness/fix001/session_checks.py"
+    },
+    {
+      "pinnedAt": "2026-12-25T07:44:46Z",
+      "record": "ff542ee0-dccb-5f8a-a12f-a49549f996fc",
+      "sha256": "8ca12149b0c53f4639076d0a274ca2a1bf99dd45223eb87e67665352d022af3f",
+      "unit": "harness/guided/lifecycle.py"
+    },
+    {
+      "pinnedAt": "2026-12-17T03:20:58Z",
+      "record": "ff542ee0-dccb-5f8a-a12f-a49549f996fc",
+      "sha256": "355bd6542230760169c0cd5442ff2334e43796900db06fd9394312fa5c5bb707",
+      "unit": "harness/guided/notify.py"
+    },
+    {
+      "pinnedAt": "2026-12-17T03:20:58Z",
+      "record": "ff542ee0-dccb-5f8a-a12f-a49549f996fc",
+      "sha256": "b3615c3e0b086e55f67c9704d468a2504428301ff5f062c2f2b0968ec35b31fe",
+      "unit": "harness/guided/quickstart.py"
+    },
+    {
+      "pinnedAt": "2026-12-22T23:01:54Z",
+      "record": "ff542ee0-dccb-5f8a-a12f-a49549f996fc",
+      "sha256": "f327f29844fd008851da6705a332d0f6772795c9a75f4f8062a82c856ed8b7ee",
+      "unit": "harness/hung_quit.py"
+    },
+    {
+      "pinnedAt": "2026-12-23T01:20:59Z",
+      "record": "ff542ee0-dccb-5f8a-a12f-a49549f996fc",
+      "sha256": "895f5a9bba55c0b173423fcb95e114f563d6914a8766ffe1df8b3a1cf8935e21",
+      "unit": "harness/map_census.py"
+    },
+    {
+      "pinnedAt": "2026-12-23T01:20:59Z",
+      "record": "ff542ee0-dccb-5f8a-a12f-a49549f996fc",
+      "sha256": "3d2b02b1acfefbc2de13442eb002d918a40cc5177a2dbd68182ca14577bcbf83",
+      "unit": "harness/mapscript_wrapper.py"
+    },
+    {
+      "pinnedAt": "2026-12-26T18:18:43Z",
+      "record": "ff542ee0-dccb-5f8a-a12f-a49549f996fc",
+      "sha256": "3fc1e862563c69ab4f8398e1ecd5cc6e2f25c1f374c56331aeeb006debb68e81",
+      "unit": "harness/new_game.py"
+    },
+    {
+      "pinnedAt": "2026-12-23T01:20:59Z",
+      "record": "ff542ee0-dccb-5f8a-a12f-a49549f996fc",
+      "sha256": "12d2763187283a092070a28541c48a5f31e07516a8ab4d8ab3e8a2b77753fd31",
+      "unit": "harness/probe/MapScriptWrapper.py"
+    },
+    {
+      "pinnedAt": "2026-12-14T22:43:16Z",
+      "record": "ff542ee0-dccb-5f8a-a12f-a49549f996fc",
+      "sha256": "977b96ba7f9e7050fd422c5828fa9b71babda58e480e6e22926711632cf0ecc7",
+      "unit": "harness/probe_size.py"
+    },
+    {
+      "pinnedAt": "2026-12-20T09:38:52Z",
+      "record": "ff542ee0-dccb-5f8a-a12f-a49549f996fc",
+      "sha256": "69e5a95c28eaf7257fb25715951bc1b23000d503a49b48741b1c5d2a40385077",
+      "unit": "tests/harness/fix001/test_provoke.py"
+    },
+    {
+      "pinnedAt": "2026-12-20T09:38:52Z",
+      "record": "ff542ee0-dccb-5f8a-a12f-a49549f996fc",
+      "sha256": "aabd7d2c49e722bd7cf6eddfc56060344dbc5e0459ef303f9566581cd71dc6ea",
+      "unit": "tests/harness/fix001/test_trace_reset.py"
+    },
+    {
+      "pinnedAt": "2026-12-17T03:20:58Z",
+      "record": "ff542ee0-dccb-5f8a-a12f-a49549f996fc",
+      "sha256": "50de4616f3d74fcfafb3bd6e81b3b0e5c26775b84cbdb30af437754c066ded66",
+      "unit": "tests/harness/test_api_survey.py"
+    },
+    {
+      "pinnedAt": "2026-12-15T01:37:17Z",
+      "record": "ff542ee0-dccb-5f8a-a12f-a49549f996fc",
+      "sha256": "5de2037bed33d28343014bf3aa509eff1fccb321e1441c9d9df2e0e9a44ed015",
+      "unit": "tests/harness/test_automation_log.py"
+    },
+    {
+      "pinnedAt": "2026-12-15T16:15:45Z",
+      "record": "ff542ee0-dccb-5f8a-a12f-a49549f996fc",
+      "sha256": "cad2b904adf613c0979e32d42a7727c9662ea58779f8789bd446212199a8041e",
+      "unit": "tests/harness/test_capture.py"
+    },
+    {
+      "pinnedAt": "2026-12-16T05:54:41Z",
+      "record": "ff542ee0-dccb-5f8a-a12f-a49549f996fc",
+      "sha256": "c2a06525ce658cf6911d8576c3c908722aedafa0448c99d9b1c0fd9f433a1eda",
+      "unit": "tests/harness/test_device_reset.py"
+    },
+    {
+      "pinnedAt": "2026-12-17T03:20:58Z",
+      "record": "ff542ee0-dccb-5f8a-a12f-a49549f996fc",
+      "sha256": "c193924b7a9801c35a36a14ecd70f064975ae906cf36f961d591b69a7ca77325",
+      "unit": "tests/harness/test_guided_signals.py"
+    },
+    {
+      "pinnedAt": "2026-12-22T23:01:54Z",
+      "record": "ff542ee0-dccb-5f8a-a12f-a49549f996fc",
+      "sha256": "4203b0b946f782f424b04965c5651fb8b5037fd955ea2279b63da0fdd1e85366",
+      "unit": "tests/harness/test_hung_quit.py"
+    },
+    {
+      "pinnedAt": "2026-12-28T17:16:58Z",
+      "record": "ff542ee0-dccb-5f8a-a12f-a49549f996fc",
+      "sha256": "d35a102379d01a6a2f3768e7c094c74a8eebfac5de977f3d86913ecacc24a6d6",
+      "unit": "tests/harness/test_map_census.py"
+    },
+    {
+      "pinnedAt": "2026-12-28T17:16:58Z",
+      "record": "ff542ee0-dccb-5f8a-a12f-a49549f996fc",
+      "sha256": "4235df3c2507cd4ea01bd6007d7c615abb27f2d2ca8b45b894b28e3633776036",
+      "unit": "tests/harness/test_mapscript_wrapper.py"
+    },
+    {
+      "pinnedAt": "2026-12-23T01:20:59Z",
+      "record": "ff542ee0-dccb-5f8a-a12f-a49549f996fc",
+      "sha256": "7f61a8f21183254c78483c4e2bc1eba93ad72f7f54ccff10de0b6624b74b2d5f",
+      "unit": "tests/harness/test_new_game.py"
+    },
+    {
+      "pinnedAt": "2026-12-25T07:44:46Z",
+      "record": "ff542ee0-dccb-5f8a-a12f-a49549f996fc",
+      "sha256": "d1c5d25726b798e3912d4d01ff21946dc4c69120922f9774bbe9069f3f2b5042",
+      "unit": "tests/harness/test_no_signal_in_new_tools.py"
+    },
+    {
+      "pinnedAt": "2026-12-30T10:25:28Z",
+      "record": "ff6f11f4-ea85-57a7-8a64-c573cc354752",
+      "sha256": "cdb842bb7161813b32b97687581f1ce7891f2b1c7f7d4d0b6ce4ab133f04cb76",
+      "unit": "docs/architecture/adrs/fix/FIX-001-minimap-replacement-whole-grid-view.md"
+    }
+  ],
+  "schemaVersion": 1
+}

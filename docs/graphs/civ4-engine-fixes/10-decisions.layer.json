@@ -1,0 +1,1022 @@
+{
+  "alias": "decisions",
+  "edges": [
+    {
+      "id": "03ee0a38-e035-5ce5-80d6-c7a2a5fe146e",
+      "kind": "Governs",
+      "source": "36394a68-2f6f-5514-8529-e49a25e2c02c",
+      "target": "4c899f13-57ea-5320-83ad-c8777ef84b4b"
+    },
+    {
+      "id": "1c4ba032-455d-5a66-9ef7-a7675e6172f9",
+      "kind": "Governs",
+      "source": "ef5d14ec-2f98-5761-ba4f-2d3c9b46ae47",
+      "target": "4c899f13-57ea-5320-83ad-c8777ef84b4b"
+    },
+    {
+      "id": "1df43bc0-1132-59db-866b-8649aaaba587",
+      "kind": "Governs",
+      "source": "aea57be2-a05e-5500-9b94-ffdda4221cd9",
+      "target": "ff6f11f4-ea85-57a7-8a64-c573cc354752"
+    },
+    {
+      "id": "2598d330-15c5-5925-a291-b007e4ce92f5",
+      "kind": "Governs",
+      "source": "13af2ed1-a4be-5282-9058-23cdcc39e386",
+      "target": "2164fd4d-2712-5dc3-8773-ba8f9f87df89"
+    },
+    {
+      "id": "2883e356-aedd-5773-bcde-05a848f2c675",
+      "kind": "Governs",
+      "source": "3b854ee8-fc8b-568d-8c4d-aedfaa06926f",
+      "target": "ccce7c2f-75e0-5095-bf6c-42b4df0aecbb"
+    },
+    {
+      "id": "2a12ec24-e859-5bc0-a8a9-df74a2d1f6ff",
+      "kind": "Governs",
+      "source": "a72f5c15-79f6-5f53-ac47-03401c904ec6",
+      "target": "cd1d9577-1d30-5034-b0ea-02c4e1351800"
+    },
+    {
+      "id": "361495ea-a6ba-5a42-9263-f792113312c6",
+      "kind": "Governs",
+      "source": "e4944391-61d6-571a-aa32-7fe314bea0f2",
+      "target": "a98329d8-e123-5507-8354-4f091e5d8c8d"
+    },
+    {
+      "id": "37fb8e0c-7645-592c-861f-73d2c747ea82",
+      "kind": "Relates",
+      "label": "supersedes",
+      "source": "fe047058-0528-5ba5-85ed-0805ae951ac9",
+      "target": "910962ab-8426-59ae-8d03-74ed76b96c53"
+    },
+    {
+      "id": "4fd81d3d-4dac-5fdf-8042-89018a0d0b39",
+      "kind": "Governs",
+      "source": "db19a7a7-a53d-5779-ae04-1ad98cf5a112",
+      "target": "4c899f13-57ea-5320-83ad-c8777ef84b4b"
+    },
+    {
+      "id": "51d3db2c-5915-57e6-9826-5b292b266034",
+      "kind": "Governs",
+      "source": "2652fb37-1f31-53cf-b1e8-d482afd87206",
+      "target": "4c899f13-57ea-5320-83ad-c8777ef84b4b"
+    },
+    {
+      "id": "6457744d-f55c-5fe2-be34-4fb6df1f3a52",
+      "kind": "Governs",
+      "source": "35de4e47-2092-5a62-8e7c-f31ac3c719c5",
+      "target": "ce55d5c5-4ea7-5b0f-b1b1-ec52da94d229"
+    },
+    {
+      "id": "6a506911-cd7b-51f4-a635-bf6476ab6143",
+      "kind": "Governs",
+      "source": "ef5d14ec-2f98-5761-ba4f-2d3c9b46ae47",
+      "target": "cd1d9577-1d30-5034-b0ea-02c4e1351800"
+    },
+    {
+      "id": "6cc5e2bc-6093-518d-9926-a21c4ea4bd76",
+      "kind": "Governs",
+      "source": "76479a53-30f2-5991-9e7f-7ee7e0b95165",
+      "target": "00191794-e646-50f0-b658-c5e1716c089a"
+    },
+    {
+      "id": "771f5404-6580-5945-a073-0472afbfef37",
+      "kind": "Governs",
+      "source": "910962ab-8426-59ae-8d03-74ed76b96c53",
+      "target": "e3a4daa7-2ee1-50e1-bc63-695d65a3770e"
+    },
+    {
+      "id": "7ccdf943-cd89-573e-bfe3-24678540137b",
+      "kind": "Governs",
+      "source": "4ecd9173-0145-57e0-be24-8c1d649266f2",
+      "target": "9df32afc-523b-5db0-b970-ea625dd7bab1"
+    },
+    {
+      "id": "7ec76104-d38f-528d-90e2-74aaefda6c9f",
+      "kind": "Governs",
+      "source": "0984a952-9983-5616-9ba8-011c4adaa85d",
+      "target": "cd1d9577-1d30-5034-b0ea-02c4e1351800"
+    },
+    {
+      "id": "8e59ddce-8f68-5d86-bd24-fe8b3fa36e41",
+      "kind": "Governs",
+      "source": "e4944391-61d6-571a-aa32-7fe314bea0f2",
+      "target": "117e62cd-51f9-5bc9-9c01-1a468bb3624f"
+    },
+    {
+      "id": "a0b38043-73dc-5c83-bf31-e88eeee73a46",
+      "kind": "Governs",
+      "provenance": [
+        {
+          "unit": "docs/architecture/adrs/cef/CEF-005-agent-automation-module-separate-developer-package.md"
+        }
+      ],
+      "source": "db19a7a7-a53d-5779-ae04-1ad98cf5a112",
+      "target": "cd1d9577-1d30-5034-b0ea-02c4e1351800"
+    },
+    {
+      "id": "a4906eb1-300b-535c-9303-1bef05eec593",
+      "kind": "Governs",
+      "source": "a72f5c15-79f6-5f53-ac47-03401c904ec6",
+      "target": "4c899f13-57ea-5320-83ad-c8777ef84b4b"
+    },
+    {
+      "id": "a6a683e3-6606-5515-95d0-849e18619ca4",
+      "kind": "Governs",
+      "source": "e4944391-61d6-571a-aa32-7fe314bea0f2",
+      "target": "37d319a5-6b64-5a14-93ab-daf241752b7b"
+    },
+    {
+      "id": "a6e53120-4cc1-5583-b566-8cd4003a7095",
+      "kind": "Governs",
+      "source": "fe047058-0528-5ba5-85ed-0805ae951ac9",
+      "target": "5c1be354-c5fd-596b-ba4c-8f015bc897ac"
+    },
+    {
+      "id": "b099717a-8a92-5967-be1c-c4a7ee413644",
+      "kind": "Governs",
+      "source": "aea57be2-a05e-5500-9b94-ffdda4221cd9",
+      "target": "4be4de13-cbf0-5d39-aaf4-3b1db8796d12"
+    },
+    {
+      "id": "c5278f7f-1de3-5c02-ab92-336dbbd4a8a1",
+      "kind": "Governs",
+      "source": "2652fb37-1f31-53cf-b1e8-d482afd87206",
+      "target": "d9487034-a3cc-5037-bf23-f8b8b07ea966"
+    },
+    {
+      "id": "d0877d30-22a5-580a-860d-476852253628",
+      "kind": "Governs",
+      "source": "3b854ee8-fc8b-568d-8c4d-aedfaa06926f",
+      "target": "0590cbb7-ef91-5df9-9d64-1d777c5451da"
+    },
+    {
+      "id": "da61b42b-4439-5e72-b32a-67bd9d80a6a2",
+      "kind": "Governs",
+      "source": "3f522d33-a932-54a5-8931-3b0d5921818a",
+      "target": "c4e42892-3d81-5c6b-a55c-0604707bb1f2"
+    },
+    {
+      "id": "e26c3680-3d05-5ea8-8de1-723e40595416",
+      "kind": "Governs",
+      "source": "35de4e47-2092-5a62-8e7c-f31ac3c719c5",
+      "target": "ccce7c2f-75e0-5095-bf6c-42b4df0aecbb"
+    },
+    {
+      "id": "e58b5c57-0a05-584e-a732-6bd1ac848083",
+      "kind": "Governs",
+      "source": "aa85c0de-ad00-5aae-b351-e39da4e80bb5",
+      "target": "cd1d9577-1d30-5034-b0ea-02c4e1351800"
+    },
+    {
+      "id": "eb22ec63-9758-59b1-abf9-72ca65b00f3c",
+      "kind": "Governs",
+      "source": "e4944391-61d6-571a-aa32-7fe314bea0f2",
+      "target": "129a319b-3c4c-5894-9c76-64f836aa2c37"
+    },
+    {
+      "id": "ec1fc42e-3013-5e3d-ab79-78a1417d0e52",
+      "kind": "Governs",
+      "source": "aea57be2-a05e-5500-9b94-ffdda4221cd9",
+      "target": "a51b7632-8fee-5063-9deb-b041e69e177c"
+    },
+    {
+      "id": "fadebe5c-f45f-5207-a41a-0b3f5b7f2479",
+      "kind": "Governs",
+      "source": "0984a952-9983-5616-9ba8-011c4adaa85d",
+      "target": "ff542ee0-dccb-5f8a-a12f-a49549f996fc"
+    }
+  ],
+  "id": "3e7353d7-b1be-53e2-b63e-995504ded65d",
+  "kind": "Design",
+  "nodes": [
+    {
+      "alias": "dec.aut-004",
+      "id": "0984a952-9983-5616-9ba8-011c4adaa85d",
+      "kind": "Decision",
+      "provenance": [
+        {
+          "unit": "docs/architecture/adrs/aut/AUT-004-run-lifecycle.md"
+        }
+      ],
+      "summary": "The record status is read from its header.",
+      "title": "AUT-004: The Run Lifecycle: One Run Folder per Run, the Module's Clean Quit, a Relaunch from the Menu, and a Bounded, Always-FAIL Hung-Quit Escalation"
+    },
+    {
+      "alias": "dec.cef-004",
+      "id": "13af2ed1-a4be-5282-9058-23cdcc39e386",
+      "kind": "Decision",
+      "provenance": [
+        {
+          "unit": "docs/architecture/adrs/cef/CEF-004-module-sidecar-agreement-check-and-default-configuration-merge.md"
+        }
+      ],
+      "summary": "The record status is read from its header.",
+      "title": "CEF-004: Each Fix Stages a Metadata Sidecar Checked Against Its Descriptor, and the Default Configuration Sections Merge One per Module"
+    },
+    {
+      "alias": "dec.aut-006",
+      "id": "2652fb37-1f31-53cf-b1e8-d482afd87206",
+      "kind": "Decision",
+      "provenance": [
+        {
+          "unit": "docs/architecture/adrs/aut/AUT-006-deterministic-two-run-replay.md"
+        }
+      ],
+      "summary": "The record status is read from its header.",
+      "title": "AUT-006: A Deterministic Two-Run Replay: Two Runs From One Save, Compared by Plot, Unit, City and Project-Table Digests"
+    },
+    {
+      "alias": "dec.cef-001",
+      "id": "35de4e47-2092-5a62-8e7c-f31ac3c719c5",
+      "kind": "Decision",
+      "provenance": [
+        {
+          "unit": "docs/architecture/adrs/cef/CEF-001-one-dll-per-fix-against-vendored-sdk.md"
+        }
+      ],
+      "summary": "The record status is read from its header.",
+      "title": "CEF-001: One DLL per Fix or Adapter, Built Against a Vendored, Hash-Verified SDK"
+    },
+    {
+      "alias": "dec.aut-001",
+      "id": "36394a68-2f6f-5514-8529-e49a25e2c02c",
+      "kind": "Decision",
+      "provenance": [
+        {
+          "unit": "docs/architecture/adrs/aut/AUT-001-menu-console-pump-driven-from-the-loader-tick.md"
+        }
+      ],
+      "summary": "The record status is read from its header.",
+      "title": "AUT-001: The Menu Console Pump: the Loader's Tick Drives AgentRepl's Poll Through a Bounded Python Call, and the Module Reads the Session Kind Itself"
+    },
+    {
+      "alias": "dec.cef-003",
+      "id": "3b854ee8-fc8b-568d-8c4d-aedfaa06926f",
+      "kind": "Decision",
+      "provenance": [
+        {
+          "unit": "docs/architecture/adrs/cef/CEF-003-adapter-layout-and-identity.md"
+        }
+      ],
+      "summary": "The record status is read from its header.",
+      "title": "CEF-003: Adapter Layout and Identity, Disable on Mismatch"
+    },
+    {
+      "alias": "dec.cef-007",
+      "id": "3f522d33-a932-54a5-8931-3b0d5921818a",
+      "kind": "Decision",
+      "provenance": [
+        {
+          "unit": "docs/architecture/adrs/cef/CEF-007-harness-applies-manager-profiles-and-installs-nothing.md"
+        }
+      ],
+      "summary": "The record status is read from its header.",
+      "title": "CEF-007: The Test Harness Installs Nothing, It Applies Manager Profiles"
+    },
+    {
+      "alias": "dec.cef-002",
+      "id": "4ecd9173-0145-57e0-be24-8c1d649266f2",
+      "kind": "Decision",
+      "provenance": [
+        {
+          "unit": "docs/architecture/adrs/cef/CEF-002-module-state-classification-and-multiplayer-policy.md"
+        }
+      ],
+      "summary": "The record status is read from its header.",
+      "title": "CEF-002: Gamestate and State Classification of Every Module, Against the Loader's Multiplayer Policy"
+    },
+    {
+      "alias": "dec.cef-006",
+      "id": "76479a53-30f2-5991-9e7f-7ee7e0b95165",
+      "kind": "Decision",
+      "provenance": [
+        {
+          "unit": "docs/architecture/adrs/cef/CEF-006-test-artefacts-are-test-kind-stages.md"
+        }
+      ],
+      "summary": "The record status is read from its header.",
+      "title": "CEF-006: Test Artefacts Are Stages of a Third Kind, Referenced Only by a Test Profile"
+    },
+    {
+      "alias": "dec.fix-003",
+      "id": "910962ab-8426-59ae-8d03-74ed76b96c53",
+      "kind": "Decision",
+      "provenance": [
+        {
+          "unit": "docs/architecture/adrs/fix/FIX-003-pak-memory-mapping-lever-deferred.md"
+        }
+      ],
+      "summary": "The record status is read from its header.",
+      "title": "FIX-003: The Pak Memory-Mapping Lever Is Deferred Until the Root Cause Is Known"
+    },
+    {
+      "alias": "dec.aut-002",
+      "id": "a72f5c15-79f6-5f53-ac47-03401c904ec6",
+      "kind": "Decision",
+      "provenance": [
+        {
+          "unit": "docs/architecture/adrs/aut/AUT-002-loading-a-named-save.md"
+        }
+      ],
+      "summary": "The record status is read from its header.",
+      "title": "AUT-002: Loading a Named Save: /FXSLOAD at Launch, the Console's exitingToMainMenu(path, False) Inside a Game, a Relaunch from the Main Menu, and the Quickstart New Game"
+    },
+    {
+      "alias": "dec.aut-005",
+      "id": "aa85c0de-ad00-5aae-b351-e39da4e80bb5",
+      "kind": "Decision",
+      "provenance": [
+        {
+          "unit": "docs/architecture/adrs/aut/AUT-005-whole-map-dump-render-and-diff.md"
+        }
+      ],
+      "summary": "The record status is read from its header.",
+      "title": "AUT-005: The Whole-Map Dump, Render and Diff: a Read-Only Console Dump to a Versioned JSON, a Byte-Deterministic Standard-Library PNG, and a Plot-by-Plot Diff"
+    },
+    {
+      "alias": "dec.fix-001",
+      "id": "aea57be2-a05e-5500-9b94-ffdda4221cd9",
+      "kind": "Decision",
+      "provenance": [
+        {
+          "unit": "docs/architecture/adrs/fix/FIX-001-minimap-replacement-whole-grid-view.md"
+        }
+      ],
+      "summary": "The record status is read from its header.",
+      "title": "FIX-001: Minimap Replacement, Suppressing the Engine's Whole-Map Texture Build and Drawing the Whole Grid Ourselves"
+    },
+    {
+      "alias": "dec.cef-005",
+      "id": "db19a7a7-a53d-5779-ae04-1ad98cf5a112",
+      "kind": "Decision",
+      "provenance": [
+        {
+          "unit": "docs/architecture/adrs/cef/CEF-005-agent-automation-module-separate-developer-package.md"
+        }
+      ],
+      "summary": "The record status is read from its header.",
+      "title": "CEF-005: The Agent-Automation Module: Absent from the Owner's Play Profile, Released Only as a Separate Developer Package"
+    },
+    {
+      "alias": "dec.fix-002",
+      "id": "e4944391-61d6-571a-aa32-7fe314bea0f2",
+      "kind": "Decision",
+      "provenance": [
+        {
+          "unit": "docs/architecture/adrs/fix/FIX-002-latitude-delivery.md"
+        }
+      ],
+      "summary": "Latitude is injected through the loader: a mod-agnostic core in the shared library and one thin adapter per game DLL (C2C and the stock game DLL first); the plot's row is read from a per-build field offset recorded in each identity-set entry, and a build without one is unsupported; no upstream pull request, no save field, no published source patch. The record header is the authority on its status.",
+      "title": "FIX-002: Latitude Delivery as a Loader-Injected Fix: a Mod-Agnostic Core and One Adapter per Game DLL"
+    },
+    {
+      "alias": "dec.aut-003",
+      "id": "ef5d14ec-2f98-5761-ba4f-2d3c9b46ae47",
+      "kind": "Decision",
+      "provenance": [
+        {
+          "unit": "docs/architecture/adrs/aut/AUT-003-unattended-new-game.md"
+        }
+      ],
+      "summary": "The record status is read from its header.",
+      "title": "AUT-003: The Unattended New Game: a quickstart Launch with a Run-Scoped Wrapper Map Script, Judged by What the Game Reports"
+    },
+    {
+      "alias": "dec.fix-004",
+      "id": "fe047058-0528-5ba5-85ed-0805ae951ac9",
+      "kind": "Decision",
+      "provenance": [
+        {
+          "unit": "docs/architecture/adrs/fix/FIX-004-pak-mapping-key-honoured-at-the-catalog-call.md"
+        }
+      ],
+      "summary": "The record status is read from its header.",
+      "title": "FIX-004: The Pak Memory-Mapping Key Is Honoured by Acting at the Engine's File Catalog Call"
+    }
+  ],
+  "rank": 10,
+  "references": [
+    {
+      "from": "2652fb37-1f31-53cf-b1e8-d482afd87206",
+      "id": "008ec54f-2d16-5632-8608-8a856c9c5862",
+      "kind": "Satisfies",
+      "to": "9d2cd54a-a2c1-5cde-a39e-f418b74c644e"
+    },
+    {
+      "from": "910962ab-8426-59ae-8d03-74ed76b96c53",
+      "id": "010e8ad4-205e-5179-beab-b6a0dd002601",
+      "kind": "Satisfies",
+      "to": "cce4f384-dd8a-56dd-a229-79d7b31f639b"
+    },
+    {
+      "from": "13af2ed1-a4be-5282-9058-23cdcc39e386",
+      "id": "01737041-2869-5fc8-a657-dd934d5421a9",
+      "kind": "Satisfies",
+      "to": "6801d96e-fe21-5820-a726-6c926a3d512e"
+    },
+    {
+      "from": "4ecd9173-0145-57e0-be24-8c1d649266f2",
+      "id": "04e924f9-0e1f-512e-b175-682b236913e6",
+      "kind": "Satisfies",
+      "to": "2fc3552a-ad13-54e7-b8e4-7fdb72bfa717"
+    },
+    {
+      "from": "e4944391-61d6-571a-aa32-7fe314bea0f2",
+      "id": "06ca0478-538d-5bd2-9940-89e1e1187066",
+      "kind": "Satisfies",
+      "to": "313b6db2-cc8e-5a91-beb1-efc8daebe3c8"
+    },
+    {
+      "from": "13af2ed1-a4be-5282-9058-23cdcc39e386",
+      "id": "090bc5c3-4535-52a8-bf8c-db611e8ab1ea",
+      "kind": "Satisfies",
+      "to": "5a497143-5c90-582a-9c56-d2f9c004f0a6"
+    },
+    {
+      "from": "db19a7a7-a53d-5779-ae04-1ad98cf5a112",
+      "id": "09dc71ed-519a-536e-a440-15d9f19c929a",
+      "kind": "Satisfies",
+      "to": "352cc866-1664-530e-a361-4c0384f626f9"
+    },
+    {
+      "from": "3b854ee8-fc8b-568d-8c4d-aedfaa06926f",
+      "id": "0a716970-ccf6-5478-a9d8-380c99c07912",
+      "kind": "Satisfies",
+      "to": "a0ff0c08-360c-59f8-821c-7e695bd336a8"
+    },
+    {
+      "from": "35de4e47-2092-5a62-8e7c-f31ac3c719c5",
+      "id": "0ab41bfa-515c-505d-ae19-a8d42506f4ee",
+      "kind": "Satisfies",
+      "to": "5ca11d55-a618-5dc4-982c-ba3a063f5842"
+    },
+    {
+      "from": "e4944391-61d6-571a-aa32-7fe314bea0f2",
+      "id": "1503bb36-cdd8-599c-861b-d88a5fcfd579",
+      "kind": "Satisfies",
+      "to": "72343661-2b8f-5796-ba04-c64983de83dc"
+    },
+    {
+      "from": "db19a7a7-a53d-5779-ae04-1ad98cf5a112",
+      "id": "199b292d-70f2-5b8e-9a95-fe2c54e7e0b0",
+      "kind": "Satisfies",
+      "to": "d762940a-8c29-561e-98c7-bc4004b18763"
+    },
+    {
+      "from": "e4944391-61d6-571a-aa32-7fe314bea0f2",
+      "id": "23ac13bc-2b17-5c7c-b961-84beeb57def6",
+      "kind": "Satisfies",
+      "to": "b0acce0b-1b11-5614-ab21-6cf9f552b1b7"
+    },
+    {
+      "from": "3b854ee8-fc8b-568d-8c4d-aedfaa06926f",
+      "id": "25c09dfb-2ed5-5368-acab-72e5ae074c1b",
+      "kind": "Satisfies",
+      "to": "383bb24d-1ef3-5b64-ae4b-d739910ea143"
+    },
+    {
+      "from": "4ecd9173-0145-57e0-be24-8c1d649266f2",
+      "id": "2a5aaa5d-c817-5e6a-b3ba-bead74d29f73",
+      "kind": "Satisfies",
+      "to": "d8811b78-b7c9-574c-9dad-eb54d510832f"
+    },
+    {
+      "from": "76479a53-30f2-5991-9e7f-7ee7e0b95165",
+      "id": "2a9da9e4-554d-578e-a90a-d7ddb3338606",
+      "kind": "Satisfies",
+      "to": "c07891b3-31aa-56df-ac14-bb74ed3b3372"
+    },
+    {
+      "from": "e4944391-61d6-571a-aa32-7fe314bea0f2",
+      "id": "30eed32f-f218-5c2b-9d53-16f0cad86613",
+      "kind": "Satisfies",
+      "to": "32c140a4-4eed-5fd0-8647-83b824f28aa1"
+    },
+    {
+      "from": "2652fb37-1f31-53cf-b1e8-d482afd87206",
+      "id": "3a9235d3-7fc2-5447-a7ef-b240bfc61092",
+      "kind": "Satisfies",
+      "to": "ee119982-a9c6-5472-b378-c51cb367c2e6"
+    },
+    {
+      "from": "2652fb37-1f31-53cf-b1e8-d482afd87206",
+      "id": "3f571365-d130-5f82-ad4b-3906a93d790b",
+      "kind": "Satisfies",
+      "to": "91f7b5e7-ef6c-5b65-be32-cab0fc1c4df8"
+    },
+    {
+      "from": "e4944391-61d6-571a-aa32-7fe314bea0f2",
+      "id": "4073d27e-1d07-521b-b641-29251058bbb3",
+      "kind": "Satisfies",
+      "to": "817e61ea-923f-5c05-a617-3be47d160d47"
+    },
+    {
+      "from": "2652fb37-1f31-53cf-b1e8-d482afd87206",
+      "id": "47367de1-8b91-5b20-a78b-49e3523e76c8",
+      "kind": "Satisfies",
+      "to": "2940d506-007d-59d8-af80-f6bd7a22f73c"
+    },
+    {
+      "from": "fe047058-0528-5ba5-85ed-0805ae951ac9",
+      "id": "492620e5-efc4-5b9d-b738-0954b5ef64f4",
+      "kind": "Satisfies",
+      "to": "4aa3cedf-4566-5dc6-8282-fee5a077264b"
+    },
+    {
+      "from": "13af2ed1-a4be-5282-9058-23cdcc39e386",
+      "id": "4b8c2e0d-3eb2-53af-8bc1-95d85ec7d0c1",
+      "kind": "Satisfies",
+      "to": "44466194-c4ef-5096-ad7a-a795d8f5a016"
+    },
+    {
+      "from": "aa85c0de-ad00-5aae-b351-e39da4e80bb5",
+      "id": "4c351f87-90c4-5ff6-871f-b44dde114fb5",
+      "kind": "Satisfies",
+      "to": "dcac6bfc-77d3-53b8-9504-9899884a366c"
+    },
+    {
+      "from": "fe047058-0528-5ba5-85ed-0805ae951ac9",
+      "id": "5018d925-71b4-5804-b3f9-30e591c3446e",
+      "kind": "Satisfies",
+      "to": "cb2c8916-eb40-5f39-b5de-8da94e1a7402"
+    },
+    {
+      "from": "e4944391-61d6-571a-aa32-7fe314bea0f2",
+      "id": "50ff23fc-8e9a-583a-8248-f15f7efe8513",
+      "kind": "Satisfies",
+      "to": "713ef774-bded-5d97-919b-6fabdaff40dd"
+    },
+    {
+      "from": "910962ab-8426-59ae-8d03-74ed76b96c53",
+      "id": "520cb824-d6a4-5159-80e7-cb9c2542b1e3",
+      "kind": "Satisfies",
+      "to": "57edbfe6-1168-57d7-b680-286b24e0b6ff"
+    },
+    {
+      "from": "db19a7a7-a53d-5779-ae04-1ad98cf5a112",
+      "id": "55392463-83a9-54cf-908e-c69f3761a22f",
+      "kind": "Satisfies",
+      "to": "be236f3a-d92a-5cc6-9e63-c0a33d2156b0"
+    },
+    {
+      "from": "76479a53-30f2-5991-9e7f-7ee7e0b95165",
+      "id": "557e1707-ba67-5cfb-9d12-236fc01865d5",
+      "kind": "Satisfies",
+      "to": "930ab30c-770e-5095-931d-a68814f133a5"
+    },
+    {
+      "from": "3b854ee8-fc8b-568d-8c4d-aedfaa06926f",
+      "id": "5aa8e1a1-e810-5e30-a3e9-0ef9e7a0f772",
+      "kind": "Satisfies",
+      "to": "8fa166c6-b229-5097-87f8-d5bbec582ec4"
+    },
+    {
+      "from": "e4944391-61d6-571a-aa32-7fe314bea0f2",
+      "id": "5eb11f7b-ad2e-511f-9409-955efea9cc08",
+      "kind": "Satisfies",
+      "to": "e0e0d9e9-3519-5770-bc76-50cc9d686259"
+    },
+    {
+      "from": "13af2ed1-a4be-5282-9058-23cdcc39e386",
+      "id": "5f48790a-2e66-54bd-9138-8a29e394ef32",
+      "kind": "Satisfies",
+      "to": "beaaeec3-3c94-53ff-aebb-46275ed1aa55"
+    },
+    {
+      "from": "13af2ed1-a4be-5282-9058-23cdcc39e386",
+      "id": "6655e893-3f5e-5073-a6c9-3eab6865ef55",
+      "kind": "Satisfies",
+      "to": "68fe5a85-78bb-5666-845f-e05075d7bbb1"
+    },
+    {
+      "from": "13af2ed1-a4be-5282-9058-23cdcc39e386",
+      "id": "6a882c40-d8f0-5e8d-9f1e-ad04570da99e",
+      "kind": "Satisfies",
+      "to": "525e4054-040f-5538-b505-450ebb249db0"
+    },
+    {
+      "from": "fe047058-0528-5ba5-85ed-0805ae951ac9",
+      "id": "6b4aa94f-90d8-57b3-bd80-83efda4b4ca1",
+      "kind": "Satisfies",
+      "to": "a69316f9-a7c6-5d17-9efa-f51561868d4f"
+    },
+    {
+      "from": "aea57be2-a05e-5500-9b94-ffdda4221cd9",
+      "id": "6cc473ec-67c7-53dd-a2f0-3331b4d5b4a8",
+      "kind": "Satisfies",
+      "to": "8bc47685-0b7b-5122-94c3-40252b16ea74"
+    },
+    {
+      "from": "db19a7a7-a53d-5779-ae04-1ad98cf5a112",
+      "id": "7069ff87-0577-5388-a6c3-975833333ce2",
+      "kind": "Satisfies",
+      "to": "af52d3cc-a362-55f7-96d1-2c471fe0c50d"
+    },
+    {
+      "from": "13af2ed1-a4be-5282-9058-23cdcc39e386",
+      "id": "7274d1c1-85e5-52fa-b36d-92e42435b8fa",
+      "kind": "Satisfies",
+      "to": "9a54a9a1-99a4-5eeb-85a6-9244c2e21437"
+    },
+    {
+      "from": "13af2ed1-a4be-5282-9058-23cdcc39e386",
+      "id": "73c3e671-b238-5dae-a118-7ffd8b4aa329",
+      "kind": "Satisfies",
+      "to": "d8303b62-61eb-59c0-b4e7-72fb069a077b"
+    },
+    {
+      "from": "db19a7a7-a53d-5779-ae04-1ad98cf5a112",
+      "id": "765f3e0c-82f5-5c55-ac34-06b46bd5c0b8",
+      "kind": "Satisfies",
+      "to": "e1b72a79-a4b7-571e-a28c-d7c1eb5db50a"
+    },
+    {
+      "from": "db19a7a7-a53d-5779-ae04-1ad98cf5a112",
+      "id": "76b49b04-9aaa-51a8-8d77-a2e9ff9686d0",
+      "kind": "Satisfies",
+      "to": "a40e41e2-45f1-5322-900b-50ec9214e18a"
+    },
+    {
+      "from": "aea57be2-a05e-5500-9b94-ffdda4221cd9",
+      "id": "7877934f-3ecc-58d7-b82e-50b7e20d2cf7",
+      "kind": "Satisfies",
+      "to": "f0101072-ab86-5036-aec1-f5e35ed34166"
+    },
+    {
+      "from": "fe047058-0528-5ba5-85ed-0805ae951ac9",
+      "id": "78f617b3-37fb-5454-9fc9-2fd57016ac7f",
+      "kind": "Satisfies",
+      "to": "735ae968-235e-5e8b-a8f4-c75b164de894"
+    },
+    {
+      "from": "3f522d33-a932-54a5-8931-3b0d5921818a",
+      "id": "7921afdf-3578-54ea-985c-229730ce3110",
+      "kind": "Satisfies",
+      "to": "abc2e2f8-34fa-5338-9d81-10b2b097d48c"
+    },
+    {
+      "from": "db19a7a7-a53d-5779-ae04-1ad98cf5a112",
+      "id": "79cd4466-70fa-5f04-918e-7e03835b0eb0",
+      "kind": "Satisfies",
+      "to": "f655b3ca-dcd1-561f-ae47-032ef951a9ed"
+    },
+    {
+      "from": "ef5d14ec-2f98-5761-ba4f-2d3c9b46ae47",
+      "id": "7a91ac4f-1c6a-5abb-bb8f-a5a8c0ea9dc5",
+      "kind": "Satisfies",
+      "to": "dcac6bfc-77d3-53b8-9504-9899884a366c"
+    },
+    {
+      "from": "13af2ed1-a4be-5282-9058-23cdcc39e386",
+      "id": "7b6c94c0-cb3c-549c-ac9c-a99b99f516f2",
+      "kind": "Satisfies",
+      "to": "b6e0c78e-5aa8-5327-ae78-bc1b726a0633"
+    },
+    {
+      "from": "aea57be2-a05e-5500-9b94-ffdda4221cd9",
+      "id": "7c7ee418-b556-5994-be84-cf62a49e8d54",
+      "kind": "Satisfies",
+      "to": "3b56b9ed-492b-5688-8be6-bcf14b6f33ce"
+    },
+    {
+      "from": "db19a7a7-a53d-5779-ae04-1ad98cf5a112",
+      "id": "7cadca5b-dbb0-5f03-b01f-f9ae124004b8",
+      "kind": "Satisfies",
+      "to": "fdeea267-5e25-5f61-94ef-cafb92b1f1fa"
+    },
+    {
+      "from": "4ecd9173-0145-57e0-be24-8c1d649266f2",
+      "id": "807a16fe-abd0-5c00-8b64-76274a665551",
+      "kind": "Satisfies",
+      "to": "7b1c37c6-59fd-58c3-b53a-ed4decc114b4"
+    },
+    {
+      "from": "aea57be2-a05e-5500-9b94-ffdda4221cd9",
+      "id": "80e40e63-f1b1-5408-8472-ea6168dd4ed5",
+      "kind": "Satisfies",
+      "to": "bdd450f6-24f8-55b7-924e-ce53b020b7da"
+    },
+    {
+      "from": "aea57be2-a05e-5500-9b94-ffdda4221cd9",
+      "id": "820c736e-0180-5ff4-a3c3-cf75817ae0fe",
+      "kind": "Satisfies",
+      "to": "f715a988-f978-5729-bd89-c280f662a34d"
+    },
+    {
+      "from": "2652fb37-1f31-53cf-b1e8-d482afd87206",
+      "id": "8da1c466-e6eb-5660-a63f-f75da5a56d52",
+      "kind": "Satisfies",
+      "to": "954ae228-cace-52c1-8c3a-321591dd0271"
+    },
+    {
+      "from": "3b854ee8-fc8b-568d-8c4d-aedfaa06926f",
+      "id": "90659e15-eb0d-580c-87c9-af014e147e3b",
+      "kind": "Satisfies",
+      "to": "ea8a533c-597e-5667-b110-8cbc9a80a06d"
+    },
+    {
+      "from": "fe047058-0528-5ba5-85ed-0805ae951ac9",
+      "id": "92d96986-b69a-5c41-84b6-2cf1169286f5",
+      "kind": "Satisfies",
+      "to": "4303690a-0f6d-585f-b2b6-12a7164ecc60"
+    },
+    {
+      "from": "e4944391-61d6-571a-aa32-7fe314bea0f2",
+      "id": "92f1ba80-447c-508a-92c3-ef0ea963f3ad",
+      "kind": "Satisfies",
+      "to": "ba67a610-9f85-5313-9ab1-7caed57354fb"
+    },
+    {
+      "from": "aea57be2-a05e-5500-9b94-ffdda4221cd9",
+      "id": "93ac7df3-6249-5fea-9c7b-d69fd496f082",
+      "kind": "Satisfies",
+      "to": "bfc5ca36-9439-50bc-b861-da724e59d067"
+    },
+    {
+      "from": "910962ab-8426-59ae-8d03-74ed76b96c53",
+      "id": "962b498f-f6e4-53b1-828e-284b4848760f",
+      "kind": "Satisfies",
+      "to": "3d1d1a22-a0f3-56f5-9bcd-228706f6046e"
+    },
+    {
+      "from": "e4944391-61d6-571a-aa32-7fe314bea0f2",
+      "id": "9a551add-0ed6-5d31-894b-89549e85375f",
+      "kind": "Satisfies",
+      "to": "7c9c68cb-3e07-54c5-b8cc-8f5bcc9642bd"
+    },
+    {
+      "from": "910962ab-8426-59ae-8d03-74ed76b96c53",
+      "id": "9cbae8ce-1e2f-5a8a-b226-1093625668f6",
+      "kind": "Satisfies",
+      "to": "14e509a6-40d7-59e6-bde2-0766c016f01a"
+    },
+    {
+      "from": "3f522d33-a932-54a5-8931-3b0d5921818a",
+      "id": "9cf6b684-97a0-5dda-8499-85cfa6cdb3bb",
+      "kind": "Satisfies",
+      "to": "1336bc5c-bbff-58ad-9c7e-85131ffa1d8c"
+    },
+    {
+      "from": "2652fb37-1f31-53cf-b1e8-d482afd87206",
+      "id": "9db2fdb9-a01e-59c6-ae93-165b8213cee9",
+      "kind": "Satisfies",
+      "to": "93d9b6cf-d5cf-5d7b-af1e-e6ca621db38b"
+    },
+    {
+      "from": "3b854ee8-fc8b-568d-8c4d-aedfaa06926f",
+      "id": "9db71342-ab16-5b1a-9128-525455e9162c",
+      "kind": "Satisfies",
+      "to": "71d634a8-9647-5c0a-8a5a-467e818b60c4"
+    },
+    {
+      "from": "35de4e47-2092-5a62-8e7c-f31ac3c719c5",
+      "id": "9f5e9550-d865-5e2d-8e23-d1d9e7180e1d",
+      "kind": "Satisfies",
+      "to": "79afae3b-e0d4-5985-92a2-e358f6efd666"
+    },
+    {
+      "from": "76479a53-30f2-5991-9e7f-7ee7e0b95165",
+      "id": "a193aebd-1222-5630-be28-9284ebdabfd5",
+      "kind": "Satisfies",
+      "to": "4d5529f1-ce44-5400-9287-373a9d8f3001"
+    },
+    {
+      "from": "2652fb37-1f31-53cf-b1e8-d482afd87206",
+      "id": "a2b6fe22-7249-5960-9763-102cd3c16e2f",
+      "kind": "Satisfies",
+      "to": "26f4458d-0fe9-5332-8b30-2e37e69e293b"
+    },
+    {
+      "from": "fe047058-0528-5ba5-85ed-0805ae951ac9",
+      "id": "a7830f7b-149c-5ae7-adfd-4ba930315ab2",
+      "kind": "Satisfies",
+      "to": "ead3b217-4003-53d2-b9d7-79c7826b4cb2"
+    },
+    {
+      "from": "13af2ed1-a4be-5282-9058-23cdcc39e386",
+      "id": "a7c1cb20-167f-5074-86c8-909fd23eb8e5",
+      "kind": "Satisfies",
+      "to": "188ad64f-82d7-5e0f-8365-3db183d89526"
+    },
+    {
+      "from": "2652fb37-1f31-53cf-b1e8-d482afd87206",
+      "id": "add70557-cd96-52ba-a7e1-deac9813f1ea",
+      "kind": "Satisfies",
+      "to": "04111961-2d7c-5f48-b75a-3f9d7e353026"
+    },
+    {
+      "from": "13af2ed1-a4be-5282-9058-23cdcc39e386",
+      "id": "add9e1b7-af71-5169-ab56-13d7e36cffb3",
+      "kind": "Satisfies",
+      "to": "cfeda0bb-75ac-5bbf-97e0-c8802e80df2b"
+    },
+    {
+      "from": "e4944391-61d6-571a-aa32-7fe314bea0f2",
+      "id": "aff3c0a8-24f9-5392-8623-767fb23e4ac9",
+      "kind": "Satisfies",
+      "to": "17c7aef6-210e-524e-a045-928f8efe6fcc"
+    },
+    {
+      "from": "3b854ee8-fc8b-568d-8c4d-aedfaa06926f",
+      "id": "b1dcd192-209e-5d70-b993-16015034c002",
+      "kind": "Satisfies",
+      "to": "201c662a-d8fd-519b-8cfe-aa3f5ec8512a"
+    },
+    {
+      "from": "35de4e47-2092-5a62-8e7c-f31ac3c719c5",
+      "id": "b63a9e5d-9755-5a6c-acac-1b1244c440e3",
+      "kind": "Satisfies",
+      "to": "f76d1edd-cc4e-59fd-9638-336523146fff"
+    },
+    {
+      "from": "3b854ee8-fc8b-568d-8c4d-aedfaa06926f",
+      "id": "b66d688f-89ca-54ca-9e35-73cae1f3b9ea",
+      "kind": "Satisfies",
+      "to": "c65f5c27-1b9e-5d8e-9ca6-1022f7de9c93"
+    },
+    {
+      "from": "35de4e47-2092-5a62-8e7c-f31ac3c719c5",
+      "id": "b96d6d3f-005e-5f79-ab7d-11099cbfc9d8",
+      "kind": "Satisfies",
+      "to": "fa488542-b27b-5147-b9c6-b6884481df5a"
+    },
+    {
+      "from": "910962ab-8426-59ae-8d03-74ed76b96c53",
+      "id": "bd4ecbd9-91f7-5099-8002-73631c5c7555",
+      "kind": "Satisfies",
+      "to": "cf78fd69-71f6-5366-8f5e-663ea7912bdc"
+    },
+    {
+      "from": "2652fb37-1f31-53cf-b1e8-d482afd87206",
+      "id": "be5f6727-a780-5302-bcbc-657df981cc61",
+      "kind": "Satisfies",
+      "to": "13f5daf5-4d20-5beb-92bc-239a857b5e72"
+    },
+    {
+      "from": "fe047058-0528-5ba5-85ed-0805ae951ac9",
+      "id": "c4ff1574-2eba-53b1-8f73-682633e172c7",
+      "kind": "Satisfies",
+      "to": "b88a1e97-fbaa-5d60-ab0f-bdf61fd3acb0"
+    },
+    {
+      "from": "aea57be2-a05e-5500-9b94-ffdda4221cd9",
+      "id": "c5d7c023-c59e-5cb1-8673-ab5916b6dcc9",
+      "kind": "Satisfies",
+      "to": "341fe73d-a058-559a-926d-b4b46db6e549"
+    },
+    {
+      "from": "13af2ed1-a4be-5282-9058-23cdcc39e386",
+      "id": "c62e4dff-75bb-58a0-9a5b-7ba657946417",
+      "kind": "Satisfies",
+      "to": "dc24c0dc-e8dc-574b-b765-59436f7684de"
+    },
+    {
+      "from": "36394a68-2f6f-5514-8529-e49a25e2c02c",
+      "id": "c64159a4-21a2-5d02-a0ee-e0e57724d9cf",
+      "kind": "Satisfies",
+      "to": "be236f3a-d92a-5cc6-9e63-c0a33d2156b0"
+    },
+    {
+      "from": "db19a7a7-a53d-5779-ae04-1ad98cf5a112",
+      "id": "cd66189d-9f5c-5aaa-ad56-ece2b8ed4d5e",
+      "kind": "Satisfies",
+      "to": "3c129b5b-1d2b-55a8-a8ef-c39f85281c1a"
+    },
+    {
+      "from": "2652fb37-1f31-53cf-b1e8-d482afd87206",
+      "id": "d47bf4f2-c437-5421-80c3-5be8a197a9aa",
+      "kind": "Satisfies",
+      "to": "ff48fca0-287f-56a3-9144-27a6ff4d9328"
+    },
+    {
+      "from": "4ecd9173-0145-57e0-be24-8c1d649266f2",
+      "id": "d4a8b302-3666-5056-ac91-1710988ca67a",
+      "kind": "Satisfies",
+      "to": "3cfcead3-aaf4-5045-b3cd-0ce3ac9a3d7c"
+    },
+    {
+      "from": "db19a7a7-a53d-5779-ae04-1ad98cf5a112",
+      "id": "d874e7cf-feaa-5327-a2fc-c220a4c7714d",
+      "kind": "Satisfies",
+      "to": "dcac6bfc-77d3-53b8-9504-9899884a366c"
+    },
+    {
+      "from": "3b854ee8-fc8b-568d-8c4d-aedfaa06926f",
+      "id": "d95cd91a-3e10-5649-8810-3debab060a5c",
+      "kind": "Satisfies",
+      "to": "02d87e29-61bc-5565-bfde-a9a8e7dc22a1"
+    },
+    {
+      "from": "35de4e47-2092-5a62-8e7c-f31ac3c719c5",
+      "id": "dbda179f-5c17-50f6-b143-9b7d110912da",
+      "kind": "Satisfies",
+      "to": "c2916ac6-0f31-5461-8969-13f988be636c"
+    },
+    {
+      "from": "76479a53-30f2-5991-9e7f-7ee7e0b95165",
+      "id": "dd6c0e21-0c3a-5a7d-a40f-36e672947a1a",
+      "kind": "Satisfies",
+      "to": "353366b4-415d-5f15-bd17-a5c64112bec1"
+    },
+    {
+      "from": "3b854ee8-fc8b-568d-8c4d-aedfaa06926f",
+      "id": "e08b7430-111e-5424-8f19-73e44f1b4f94",
+      "kind": "Satisfies",
+      "to": "868e6db0-07a6-5424-b3a5-c72e1b829c47"
+    },
+    {
+      "from": "aea57be2-a05e-5500-9b94-ffdda4221cd9",
+      "id": "e312aae9-d31b-525b-99e9-1f8291574620",
+      "kind": "Satisfies",
+      "to": "1f053403-23dd-51b3-8899-e917601eb2da"
+    },
+    {
+      "from": "3f522d33-a932-54a5-8931-3b0d5921818a",
+      "id": "e6e655c7-d546-5a36-8789-35ed5e3ce889",
+      "kind": "Satisfies",
+      "to": "a318c1c3-cfb6-5442-89e7-dc4a5c2dec3b"
+    },
+    {
+      "from": "a72f5c15-79f6-5f53-ac47-03401c904ec6",
+      "id": "e8093fd9-626e-5fdf-94f7-210530c9c464",
+      "kind": "Satisfies",
+      "to": "d762940a-8c29-561e-98c7-bc4004b18763"
+    },
+    {
+      "from": "35de4e47-2092-5a62-8e7c-f31ac3c719c5",
+      "id": "e89abb53-59e0-5804-9b04-0d74b6825b8f",
+      "kind": "Satisfies",
+      "to": "a7495f03-cb40-529b-b83f-4001cba5017b"
+    },
+    {
+      "from": "13af2ed1-a4be-5282-9058-23cdcc39e386",
+      "id": "eadcc2af-c345-5df7-b9a9-07774d2a6c3a",
+      "kind": "Satisfies",
+      "to": "f155d24b-e322-5d64-870f-d3b793057fe2"
+    },
+    {
+      "from": "db19a7a7-a53d-5779-ae04-1ad98cf5a112",
+      "id": "eb6977e9-149b-5f5c-bd30-6dc0268ebf85",
+      "kind": "Satisfies",
+      "to": "17e2d6b2-6fd9-54df-9c8c-a6c45f72a1e0"
+    },
+    {
+      "from": "e4944391-61d6-571a-aa32-7fe314bea0f2",
+      "id": "eeff0175-1ff2-5867-8dde-5965e258e011",
+      "kind": "Satisfies",
+      "to": "748c6e2d-f726-52f4-95a0-c378b26e94c3"
+    },
+    {
+      "from": "fe047058-0528-5ba5-85ed-0805ae951ac9",
+      "id": "efe4a363-3426-5dd7-a89b-4b9839e1a813",
+      "kind": "Satisfies",
+      "to": "7a399a9a-af69-57aa-b8ef-c08acc9b062c"
+    },
+    {
+      "from": "fe047058-0528-5ba5-85ed-0805ae951ac9",
+      "id": "f2169d49-1ce9-55e4-ad33-02c87c9dbd43",
+      "kind": "Satisfies",
+      "to": "23d04994-5954-5663-b6c5-ab72e684d501"
+    },
+    {
+      "from": "13af2ed1-a4be-5282-9058-23cdcc39e386",
+      "id": "f2f7ccfc-be5c-5fc1-8a77-5fa4e1c9051f",
+      "kind": "Satisfies",
+      "to": "60282cb5-eaa2-5a76-bcc1-5ec179a89adb"
+    },
+    {
+      "from": "36394a68-2f6f-5514-8529-e49a25e2c02c",
+      "id": "f5a383a2-4e41-5ee3-acaa-6407bbc14e8d",
+      "kind": "Satisfies",
+      "to": "d762940a-8c29-561e-98c7-bc4004b18763"
+    },
+    {
+      "from": "4ecd9173-0145-57e0-be24-8c1d649266f2",
+      "id": "f92a7d64-5217-5442-9097-557e719fe070",
+      "kind": "Satisfies",
+      "to": "6740f496-f400-559e-97d1-2b80a2956cb4"
+    },
+    {
+      "from": "3f522d33-a932-54a5-8931-3b0d5921818a",
+      "id": "faf96596-5a3d-5d01-a117-6e6a02314c5f",
+      "kind": "Satisfies",
+      "to": "7c806ce1-45b5-5d18-b554-e494cdbafd60"
+    },
+    {
+      "from": "aea57be2-a05e-5500-9b94-ffdda4221cd9",
+      "id": "fc7991f4-8cf9-560a-ae38-0e5d5e70bfc1",
+      "kind": "Satisfies",
+      "to": "1135d276-d7aa-5758-8e47-ca1b8d937392"
+    },
+    {
+      "from": "0984a952-9983-5616-9ba8-011c4adaa85d",
+      "id": "fd411a01-1bf3-556b-bedd-f3ee0ed286cd",
+      "kind": "Satisfies",
+      "to": "352cc866-1664-530e-a361-4c0384f626f9"
+    }
+  ],
+  "schemaVersion": 1,
+  "title": "Decisions: the CEF, FIX and AUT records and the elements they govern"
+}

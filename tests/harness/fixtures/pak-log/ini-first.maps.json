@@ -1,0 +1,28 @@
+{
+ "schema": "civ4-pak-maps",
+ "version": 1,
+ "archives": [
+  {
+   "name": "Art0.FPK",
+   "segments": [
+    {
+     "start": 268435456,
+     "end": 269484032,
+     "perms": "r-xp",
+     "offset": 0
+    }
+   ]
+  },
+  {
+   "name": "UNIT.FPK",
+   "segments": [
+    {
+     "start": 285212672,
+     "end": 286261248,
+     "perms": "r-xp",
+     "offset": 0
+    }
+   ]
+  }
+ ]
+}

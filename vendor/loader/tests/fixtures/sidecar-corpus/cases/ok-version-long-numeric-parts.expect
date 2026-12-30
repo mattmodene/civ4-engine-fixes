@@ -1,0 +1,15 @@
+verdict=ok
+module.format=1
+module.name=mini
+module.file=ok-version-long-numeric-parts.dll
+module.version=123456789012345678901234567890.0.0-alpha.1+build.5
+module.abi_required=1.0
+module.title=Mini
+module.source=civ4-engine-fixes
+module.target_kind=exe
+module.effect=presentation
+module.state=none
+module.needs=python-ready
+module.mod_scope=any
+module.exe_builds=any
+module.capabilities=none

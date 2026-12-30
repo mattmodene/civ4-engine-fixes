@@ -1,0 +1,47 @@
+# tools/stage-manifest.txt
+#
+# Purpose: which built files, which default configuration and which metadata sidecars `make stage-play` puts in
+#          the for-play stage (stage/play), and where they go inside it (tools/stage.sh --for-play reads this file; the test stage's is tools/stage-manifest-test.txt). A module
+#          adds its lines here when it joins the build; `make selftest-stage` fails when a built module DLL has no line, or a line
+#          names a DLL the build no longer makes, and `make check-sidecars` fails when a staged DLL has no `sidecar` line.
+# Authors: Matt Modene (@mattmodene)
+#
+# Format, one per line:
+#   file SOURCE DEST     SOURCE is a built module DLL directly under build/ (build/<name>.dll).
+#   config SOURCE DEST   SOURCE is a module's committed default-configuration text, directly under its directory
+#                        (modules/<id>/<name>.ini or adapters/<mod>/<id>/<name>.ini). Every config line names the same
+#                        DEST, and the sources are merged into that one file.
+#   sidecar SOURCE DEST  SOURCE is a module's committed metadata sidecar, directly under its directory (<name>.module.ini, SDK-004;
+#                        CEF-004 part A item 3). DEST is civ4ml/modules/<name>.module.ini, beside the DLL's. `make stage-play` stages it
+#                        and checks it against the module's descriptor (the kit's vendor/loader/tools/check-sidecars.py).
+#   A module whose sidecar `needs` holds `pdb-map` has no line of its own for its request list: tools/stage.sh stages the list beside its
+#   sidecar (<name>.pdb-requests.txt) as tools/pdb-requests/<name>.txt, the path civ4ml-manager reads, never installed (HOST-007).
+#   Nothing else can be staged: no raw signature, no game file, no mod file.
+#   DEST     relative path inside the staging directory, laid out as the loader reads it: modules in
+#            civ4ml/modules/, the configuration at civ4ml/civ4ml.ini (HOST-004 item 1). Two lines may not
+#            name the same DEST, except the config lines, which share one.
+#
+# The loader reads one civ4ml.ini, so the config lines are merged by tools/stage.sh into it: each source holds
+# exactly one section, [<name>] for <name>.ini, which must name a DLL staged below as civ4ml/modules/<name>.dll;
+# a repeated section fails; the sections go in byte order of their names, whatever the order here; and the merged
+# text must be accepted by the loader's own parser (the HOST-004 reader, tools/ini-check.cpp). A module adds a
+# `file` line for its DLL and a `config` line for its default section when it joins the build.
+
+# modules/minimap (FIX-001)
+file build/minimap.dll civ4ml/modules/minimap.dll
+sidecar modules/minimap/minimap.module.ini civ4ml/modules/minimap.module.ini
+config modules/minimap/minimap.ini civ4ml/civ4ml.ini
+
+# adapters/c2c/latitude (FIX-002)
+file build/c2c-latitude.dll civ4ml/modules/c2c-latitude.dll
+sidecar adapters/c2c/latitude/c2c-latitude.module.ini civ4ml/modules/c2c-latitude.module.ini
+config adapters/c2c/latitude/c2c-latitude.ini civ4ml/civ4ml.ini
+
+# adapters/bts/latitude (FIX-002)
+file build/bts-latitude.dll civ4ml/modules/bts-latitude.dll
+sidecar adapters/bts/latitude/bts-latitude.module.ini civ4ml/modules/bts-latitude.module.ini
+config adapters/bts/latitude/bts-latitude.ini civ4ml/civ4ml.ini
+
+file build/pak-mapping.dll civ4ml/modules/pak-mapping.dll
+sidecar modules/pak-mapping/pak-mapping.module.ini civ4ml/modules/pak-mapping.module.ini
+config modules/pak-mapping/pak-mapping.ini civ4ml/civ4ml.ini

@@ -1,0 +1,37 @@
+# tools/size-budget-automation.txt
+#
+# Purpose: the largest size the agent-automation DLL may have (the loader's check-size.sh, run by `make build-automation`).
+#          Its own file, because tools/size-budget.txt is checked against the default build's DLL list and a line there
+#          for a DLL the default build does not make fails `make selftest-gates`. Same format and the same raise policy
+#          as that file: measured plus one 512-byte step, a raise reviewed with its reason written here.
+# Authors: Matt Modene (@mattmodene)
+
+# modules/automation (CEF-005: the skeleton and the menu pump). Measured 5120 bytes on a clean release build (the stripped DLL, no
+# imports) on 2026-12-07; the budget was that plus one 512-byte step, 5632.
+# Raised 2026-12-08 (the setDLLIFace interface capture, the `.text` check read from the exe's headers, channel P and
+# the four commands with their log lines). Measured 8192 bytes on a clean release build; trims checked first (no dead code
+# or duplicated helper: the `.text` finder is the shared vendor/loader/lib/fixkit one, the reason words are shared with the pump, and most
+# of the growth is the commands' and refusals' log text). The budget is that plus one 512-byte step, 8704.
+# Raised 2026-12-14 (the direct-fill commands `fill-light` and `fill-rebuild`, core/direct_fill.h: the signature lookup
+# and the module's own two-window table, the `.text` scan through site_verify, the guard chain and the located/refusal log
+# text). Measured 11264 bytes on a clean release build; trims checked first (the lookup is the shared vendor/loader/lib/sigtable one, the
+# table holds the module's two windows only, the hex formatter is the shared vendor/loader/lib/fixkit one, and the guards share one read
+# helper). The budget is that plus one 512-byte step, 11776.
+# Raised 2026-12-14 (the Python commands `dismiss-popups` and `reveal-map`, codes 7 and 8: two named console calls through the
+# loader's python_call, the count on the result line, the `python-error` word). Measured 11776 bytes on a clean release build:
+# the new code is small (one shared call helper, two entry names, one word) and fit in the last section's 512-byte file
+# alignment padding, so the file did not grow, but it now has no headroom left (it measured equal to the old budget). Trims
+# checked first (the call reuses the pump's `python_call` port and `reason_word`, no new library). The budget is that plus one
+# 512-byte step, 12288 (owner decision 2026-12-14: the automation DLL's budget may be raised as needed).
+# Raised again 2026-12-14 (`dismiss-popups` now does what its name says: the engine's own `clearQueuedPopups()` and the two popup
+# reads `isPopupUp()` and `isPopupQueued()` through the screen-interface object (a shared `screen_entry` helper in core/iface.cpp, three
+# thin wrappers), the console's `automationScreensLeft` call, and the `closed=`, `cleared=`, `left=` and `native=` result fields).
+# Measured 13312 bytes on a clean release build (12288 budget exceeded by one 1024 step of the 512-byte-aligned file). Trims checked
+# first (the three entries reuse one helper and the getter/vtable checks the `menu` command already has; the result fields reuse the
+# log-line builder and the interface words). The budget is that plus one 512-byte step, 13824 (owner decision 2026-12-14).
+# Raised 2026-12-15 (the general load line, AUT-002 Decision 5: the map-watch registration and its handler, core/map_report.h with
+# the `map-ready` line and the tick's `map-watch` state line, and their words). Measured 15360 bytes on a clean release build.
+# Trims checked first (both lines use the shared vendor/loader/lib/fixkit log-line builder, the words are two small switch tables, and the
+# state line is written only on a change). The budget is that plus one 512-byte step, 15872 (owner decision 2026-12-14: the
+# automation DLL's budget may be raised as needed).
+automation.dll 15872

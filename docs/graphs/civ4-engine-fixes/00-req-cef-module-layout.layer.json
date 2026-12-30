@@ -1,0 +1,90 @@
+{
+  "alias": "req-cef-module-layout",
+  "edges": [],
+  "id": "6797891a-8e7a-5d63-82db-bd26c3f05ed2",
+  "kind": "Requirement",
+  "nodes": [
+    {
+      "alias": "cef-001.3",
+      "id": "5ca11d55-a618-5dc4-982c-ba3a063f5842",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "Decision 3",
+          "unit": "docs/architecture/adrs/cef/CEF-001-one-dll-per-fix-against-vendored-sdk.md"
+        }
+      ],
+      "summary": "CEF-001 Decision 3. The record holds the wording; this node is its commitment as a traceable element.",
+      "title": "CEF-001 3: SDK header vendored under vendor/ at a pinned loader release, hash-verified at build"
+    },
+    {
+      "alias": "cef-001.1",
+      "id": "79afae3b-e0d4-5985-92a2-e358f6efd666",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "Decision 1",
+          "unit": "docs/architecture/adrs/cef/CEF-001-one-dll-per-fix-against-vendored-sdk.md"
+        }
+      ],
+      "summary": "CEF-001 Decision 1. The record holds the wording; this node is its commitment as a traceable element.",
+      "title": "CEF-001 1: Mod-agnostic fix is modules/<id>/ and builds modules/<id>.dll; an adapter is adapters/<mod>/<id>/"
+    },
+    {
+      "alias": "cef-001.5",
+      "id": "a7495f03-cb40-529b-b83f-4001cba5017b",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "Decision 5",
+          "unit": "docs/architecture/adrs/cef/CEF-001-one-dll-per-fix-against-vendored-sdk.md"
+        }
+      ],
+      "summary": "CEF-001 Decision 5. The record holds the wording; this node is its commitment as a traceable element.",
+      "title": "CEF-001 5: Run-time dependence is on the loader ABI major version only"
+    },
+    {
+      "alias": "cef-001.4",
+      "id": "c2916ac6-0f31-5461-8969-13f988be636c",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "Decision 4",
+          "unit": "docs/architecture/adrs/cef/CEF-001-one-dll-per-fix-against-vendored-sdk.md"
+        }
+      ],
+      "summary": "CEF-001 Decision 4. The record holds the wording; this node is its commitment as a traceable element.",
+      "title": "CEF-001 4: A fix owns its default configuration section"
+    },
+    {
+      "alias": "cef-001.2",
+      "id": "f76d1edd-cc4e-59fd-9638-336523146fff",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "Decision 2",
+          "unit": "docs/architecture/adrs/cef/CEF-001-one-dll-per-fix-against-vendored-sdk.md"
+        }
+      ],
+      "summary": "CEF-001 Decision 2. The record holds the wording; this node is its commitment as a traceable element.",
+      "title": "CEF-001 2: Each DLL exports the loader module entry points only"
+    },
+    {
+      "alias": "cef-001.6",
+      "id": "fa488542-b27b-5147-b9c6-b6884481df5a",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "Decision 6",
+          "unit": "docs/architecture/adrs/cef/CEF-001-one-dll-per-fix-against-vendored-sdk.md"
+        }
+      ],
+      "summary": "CEF-001 Decision 6. The loader's build kit (CML-005; kit version 8, 66 files, listed with roles in the loader's tools/build-kit.txt: the SDK headers, toolchain pin, build macros and runtime, the gates and their fixtures (imports, size, memory, exports, no-constructor, no-STL, no-bytes, sidecar, option-reads, PDB request-list lint), the signature and signature-table tools, the fix kit, the native test kit, the staging library and the pin verifier) and a copy of the loader's hashed signature windows are vendored under vendor/loader/ and signatures/loader/. vendor/loader/pins.txt records the loader base commit, tag and kit version and a SHA-256 and source per file, with loader-windows and extra lines marked (the extra lines: tools/game_process.py and the sidecar corpus). The set is never edited here, re-verified by the build with the loader's own verifier and a wiring positive control, and updated only by one explicit change. The record holds the roles and the file list by purpose; this node is its commitment as a traceable element.",
+      "title": "CEF-001 6: Beside the SDK header, the loader's build kit is vendored, pinned and hash-verified, and nothing else; no fix links the loader core"
+    }
+  ],
+  "rank": 0,
+  "references": [],
+  "schemaVersion": 1,
+  "title": "Requirements: one DLL per fix or adapter against a vendored, hash-verified SDK (CEF-001)"
+}

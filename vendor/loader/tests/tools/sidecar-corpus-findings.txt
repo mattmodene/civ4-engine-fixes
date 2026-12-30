@@ -1,0 +1,20 @@
+# tests/tools/sidecar-corpus-findings.txt
+#
+# Purpose: the findings of `make test-sidecar-corpus` (CEF-004 item 5; SDK-004 item 10): every case of the loader's sidecar corpus on which
+#          the kit reader, `read_sidecar` of tools/check-sidecars.py, does not give the case's `.expect`. The run fails on a disagreement
+#          not listed here and on a listed one that no longer occurs, so this file is the exact set. A fix is a separate change that removes its
+#          lines; a corpus change belongs to the loader and is re-vendored. Neither side is patched silently.
+#          The list is empty: the reader agrees with every case of the corpus, the run says `0 disagreements (all listed: yes)`, and any
+#          disagreement that arrives fails the run until it is fixed or listed.
+#          Line: case TAB kind TAB expected TAB reader TAB owner. Kinds: verdict, reason (`+later`: the expected word is among the reader's later
+#          faults, so only the order differs), line, records. The owner is classified by SDK-004 and CEF-004, or names the open choice of the
+#          corpus README ("Rules the reference reader fixes where the record is open") the case falls on.
+#          Line reporting (SDK-004 item 4, each verdict names its line, 0 for a fault about the whole file): the run compares the line for every refusal
+#          whose reason agrees; the reader names the corpus's line in every such case today.
+#          Decided (owner, 2026-12-20; SDK-004 item 4): the order of faults inside a section, and the line an
+#          `inconsistent` verdict names; the reader follows both and no case is listed for either.
+#          Decided the same day (choice 3 and question 4): a reserved word of a list is refused in any letter case, and `none` is refused in
+#          `exe_builds`; the reader follows both and no case is listed.
+#          Decided in principle, not yet built in the reference reader: the order of the line-syntax faults (`conflicting-key`,
+#          `key-outside-section`) against the meaning faults. The corpus pins neither answer and no case is listed.
+# Authors: Matt Modene (@mattmodene)

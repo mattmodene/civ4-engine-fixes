@@ -1,0 +1,312 @@
+{
+  "alias": "req-cef-automation",
+  "edges": [],
+  "id": "1c64c3b5-5de6-5562-93a8-9e080c477c4e",
+  "kind": "Requirement",
+  "nodes": [
+    {
+      "alias": "aut-006.4",
+      "id": "04111961-2d7c-5f48-b75a-3f9d7e353026",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "Decision 4",
+          "unit": "docs/architecture/adrs/aut/AUT-006-deterministic-two-run-replay.md"
+        }
+      ],
+      "strength": "MUST",
+      "summary": "A run is also compared with itself reloaded, and a planted nondeterminism (a stub that perturbs one plot on one run only) must be reported as a difference.",
+      "title": "AUT-006 Decision 4: controls: a run compared with itself reloaded, and a planted one-plot nondeterminism that must be reported, so a vacuous pass is impossible"
+    },
+    {
+      "alias": "aut-006.3",
+      "id": "13f5daf5-4d20-5beb-92bc-239a857b5e72",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "Decision 3",
+          "unit": "docs/architecture/adrs/aut/AUT-006-deterministic-two-run-replay.md"
+        }
+      ],
+      "strength": "MUST",
+      "summary": "The runs are equal if every per-turn digest matches. The first difference is reported with the turn, which digest (a project-table difference is reported as such, with no plot list) and, from the retained dump, the plots that differ (mapdiff, AUT-005). Exit codes follow AUT-005: 0 equal, 1 differs, a distinct code for an unreadable or incomplete run.",
+      "title": "AUT-006 Decision 3: the verdict: equal if every per-turn digest matches; the first difference is reported with turn, digest kind and differing plots; exit codes 0, 1 and a distinct code for an unreadable run"
+    },
+    {
+      "alias": "cef-005.i",
+      "id": "17e2d6b2-6fd9-54df-9c8c-a6c45f72a1e0",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "Decision I",
+          "unit": "docs/architecture/adrs/cef/CEF-005-agent-automation-module-separate-developer-package.md"
+        }
+      ],
+      "strength": "MUST",
+      "summary": "CEF-005 Decision A (item 7) and section I (items 27 to 29). Listed means installed and enabled, unlisted means absent; there is no installed-but-off state, no second ledger and no lock handshake. The owner's play profile does not list the module; a developer profile does. AgentRepl keeps its own installer, run through civ4-test repl install. The record holds the wording; this node is its commitment as a traceable element.",
+      "title": "CEF-005 I: One installer: civ4ml-manager installs the module only while the applied profile lists it, a module file it did not place is refused (unmanaged-module), and run-scoped state stays under the harness's run ledgers"
+    },
+    {
+      "alias": "aut-006.2",
+      "id": "26f4458d-0fe9-5332-8b30-2e37e69e293b",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "Decision 2; Digest format",
+          "unit": "docs/architecture/adrs/aut/AUT-006-deterministic-two-run-replay.md"
+        }
+      ],
+      "strength": "MUST",
+      "summary": "After each turn the harness records four digests, one over plot state, one over every unit, one over every city and one over the decoded project table (read through the console, not the encoded string), each a hash of a canonical text. The dump states `digest-format: 1` before a turn's digests; a reader refuses an unknown version as unreadable. Canonical text: ASCII, one line per record, decimal fields separated by one space, no timestamp, address or iteration order; plots by row then column (0 is the southern row), units and cities by owner then engine id, projects by project id; field order as the record lists them. One digest per kind. The full map dump is kept for the first differing turn. A later change to the text, the hash or the digest set is a change to the record and a new version number; digest-format 2 is one (see the record's 2026-12-27 subsection).",
+      "title": "AUT-006 Decision 2 and Digest format: four per-turn digests (plots, units, cities, projects) under the versioned contract digest-format 1"
+    },
+    {
+      "alias": "aut-006.amend-hash-and-field-forms",
+      "id": "2940d506-007d-59d8-af80-f6bd7a22f73c",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "Digest format; 2026-12-23: the digest-format 1 forms",
+          "unit": "docs/architecture/adrs/aut/AUT-006-deterministic-two-run-replay.md"
+        }
+      ],
+      "strength": "MUST",
+      "summary": "Accepted 2026-12-23: SHA-256 over the canonical text's bytes as written, the exact form of each field, the line grammar and the text of an empty set, a worked vector per digest kind, and the statement that the forms belong to version 1. The harness reads the status line of that subsection of the record and runs or compares only while it says accepted, so no digest is compared, the controls included, without accepted forms.",
+      "title": "AUT-006 Digest format: the hash function and the 17 per-field text forms are fixed in the record and accepted before any digest is compared"
+    },
+    {
+      "alias": "cef-005.f",
+      "id": "352cc866-1664-530e-a361-4c0384f626f9",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "Decision F",
+          "unit": "docs/architecture/adrs/cef/CEF-005-agent-automation-module-separate-developer-package.md"
+        }
+      ],
+      "strength": "MUST",
+      "summary": "CEF-005 Decision F (items 13 to 19). An agent-launched run is one plan and one run folder (a --resume or a re-run of the same run folder is the same run), and the harness neither asks for, records nor checks any approval (no --approval, go-ahead ledger, run-live.json or --run-ledger); whether and when an agent may start a run or apply a profile to the real game folder is outside this repository. The run lock, run.json (which records --launch-anyway), run-game.json (the pid and start time of the game the run launched, which quit, the hung-quit escalation and mapshot read), restore.json and the write-mode stop stay mechanical, and launch_hold.start_game refuses unless the run lock is held by that run's id. A game is quit or signalled only while it is proven to be the run's own and no other game is up (CEF-007 item 5). The hung-quit escalation (item 15) is built (harness/hung_quit.py, the one harness module that may signal) and applies only to a game the run launched: 120 s after the module's accepted command=quit line (300 s when none arrived), evidence first, SIGTERM to the exact pid through a pidfd, 30 s, then SIGKILL to that pid only; it refuses, signalling nothing, when any guard fails (the game is not proven to be the run's and alone, start time or image differs from run-game.json, a non-zero TracerPid on the process or any thread, a live winedbg, a foreign run lock, an attach record), then the operator's Exit Game block is the fallback; the result is always a FAIL hung-quit, never followed by a relaunch, and a module that refuses quit or is absent never reaches the ladder. A developer-launched game is its own go-ahead for that game only, and civ4-test attach keeps one record per game process, opening <work>/attach/<date>-pid<pid>-<starttime>/ once every earlier record's game has provably ended, with no manual new run folder. Loading a new map in the same process keeps that process's record (attach refuses with exit 4; mapshot uses the existing record). A record whose game runs, or whose state cannot be read, refuses; the four-fact evidence check runs for every game. Item 18: every launch protects the whole Saves folder, not only the quick-save slot (CEF-007 item 5; run with the real game on Steam on 2026-12-22 where every game was proven, the other cases tested off-game only). The record holds the wording; this node is its commitment as a traceable element.",
+      "title": "CEF-005 F: The owner's rulings: an agent-launched run is one plan and one run folder and the harness asks for no approval, a developer-launched game is its own go-ahead for that game, clean quit, hung-quit escalation, relaxed ask-first items, saves"
+    },
+    {
+      "alias": "cef-005.b",
+      "id": "3c129b5b-1d2b-55a8-a8ef-c39f85281c1a",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "Decision B",
+          "unit": "docs/architecture/adrs/cef/CEF-005-agent-automation-module-separate-developer-package.md"
+        }
+      ],
+      "strength": "MUST",
+      "summary": "CEF-005 Decision B (item 8). The record holds the wording; this node is its commitment as a traceable element.",
+      "title": "CEF-005 B: One DLL, CEF-001's one-DLL-per-fix rule not applying; the module declares no option and its enabled key is the one switch; inert DllMain and describe"
+    },
+    {
+      "alias": "aut-006.1",
+      "id": "91f7b5e7-ef6c-5b65-be32-cab0fc1c4df8",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "Decision 1",
+          "unit": "docs/architecture/adrs/aut/AUT-006-deterministic-two-run-replay.md"
+        }
+      ],
+      "strength": "MUST",
+      "summary": "From one save and one scripted list of commands (first test: end turn N times, module on) the harness performs two complete runs, one run folder each (AUT-004), each from a clean launch.",
+      "title": "AUT-006 Decision 1: one input, two runs: one save and one scripted command list, two complete runs in separate run folders, each from a clean launch"
+    },
+    {
+      "alias": "aut-006.5",
+      "id": "93d9b6cf-d5cf-5d7b-af1e-e6ca621db38b",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "Decision 5; Decision 6",
+          "unit": "docs/architecture/adrs/aut/AUT-006-deterministic-two-run-replay.md"
+        }
+      ],
+      "strength": "MUST",
+      "summary": "Scope: single player only; a hotseat replay is refused. A network game is deferred to the follow-up multiplayer project and the replay does not prove lockstep over a network. The first test runs 5 turns. Cost: two full launches per check, with a test profile applied through the manager as every harness run (CEF-007); no new install path.",
+      "title": "AUT-006 Decisions 5 and 6: single player only, hotseat replays refused (first test 5 turns, no network proof); two full launches per check through a manager test profile, no new install path"
+    },
+    {
+      "alias": "aut-006.amend-active-in-both-passes",
+      "id": "954ae228-cace-52c1-8c3a-321591dd0271",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "When no verdict is given",
+          "unit": "docs/architecture/adrs/aut/AUT-006-deterministic-two-run-replay.md"
+        }
+      ],
+      "strength": "MUST",
+      "summary": "Accepted 2026-12-23, details settled 2026-12-26. Neither EQUAL nor DIFFERS is given unless each module named with `--under-test` (`replay run` and `replay compare`, repeatable) has the state active in the loader log of both compared passes, those of the reload control included; inactive, partly, unknown, faulted, reverted and dropped hooks count as not active. Without a verdict: no difference line, no verdict file, exit 2, a line naming each module and its two states, the recordings kept. The planted, planted-project and reload controls follow the same rule (exit 2, not 19). A name outside the profile is refused before anything starts (exit 2). A run that names no module gives its verdict as before and shows nothing about any module.",
+      "title": "AUT-006 When no verdict is given: a replay gives no verdict unless every module under test was active in both passes"
+    },
+    {
+      "alias": "aut-006.amend-no-derived-table-digest",
+      "id": "9d2cd54a-a2c1-5cde-a39e-f418b74c644e",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "Digest format, No module digest",
+          "unit": "docs/architecture/adrs/aut/AUT-006-deterministic-two-run-replay.md"
+        }
+      ],
+      "strength": "MUST",
+      "summary": "Accepted 2026-12-20. The digest set of version 1 is the four digests of Decision 2 and no module adds a fifth; the module's derived index is not digested by the module or the harness. Adding a published derived-table digest is a change to the record that names the digest, its canonical text and the bridge call, under a new digest-format number (version 2 is the project's second line, so it would take the next free one). A module's own debugging diagnostics never enter the verdict and are not part of the format.",
+      "title": "AUT-006 Digest format, no module digest: version 1 has four digests; no module publishes a derived-table digest and the harness does not digest the derived table"
+    },
+    {
+      "alias": "cef-005.d",
+      "id": "a40e41e2-45f1-5322-900b-50ec9214e18a",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "Decision D",
+          "unit": "docs/architecture/adrs/cef/CEF-005-agent-automation-module-separate-developer-package.md"
+        }
+      ],
+      "strength": "MUST",
+      "summary": "CEF-005 Decision D (item 10; the module's target and kind rules are items 9 and 36). The module's target is both (exe and mod DLL), because the loader's interpose refuses a module without the mod-DLL target; no mod-adapter need, so it is not held. No game call is made without a command, and no command reads the game's state. Before a call the slot must be below the interface's count, the vtable aligned with its words inside the exe's image, and the entry inside the exe's .text. Vtable slots 1 and 115 (menu) and 86 (quit) are confirmed by their effect [observed: loader log]; slot 151 (QuickLoad) was run by S5 (2026-12-15): it loads a game in a game and does nothing useful at the menu (AUT-002 Decision 7). The frame point is observed safe for menu and quit (from a game and from the menu) and for the console load. The record holds the wording; this node is its commitment as a traceable element.",
+      "title": "CEF-005 D: Exe-interface call rule: interposed pointer, vtable entry inside the exe's .text, thiscall through the SDK helper, this module only"
+    },
+    {
+      "alias": "cef-005.a",
+      "id": "af52d3cc-a362-55f7-96d1-2c471fe0c50d",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "Decision A",
+          "unit": "docs/architecture/adrs/cef/CEF-005-agent-automation-module-separate-developer-package.md"
+        }
+      ],
+      "strength": "MUST",
+      "summary": "CEF-005 Decision A (items 1 to 7). One installer: civ4ml-manager. The harness installs nothing (CEF-007). The record holds the wording; this node is its commitment as a traceable element.",
+      "title": "CEF-005 A: Developer-package frame: never in the default bundle, built by build-automation, staged by stage-automation as a kind=developer stage refreshed in place at stage/automation, installed only by civ4ml-manager and only while the applied profile lists it (a developer profile, never the owner's play profile)"
+    },
+    {
+      "alias": "cef-005.c",
+      "id": "be236f3a-d92a-5cc6-9e63-c0a33d2156b0",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "Decision C",
+          "unit": "docs/architecture/adrs/cef/CEF-005-agent-automation-module-separate-developer-package.md"
+        }
+      ],
+      "strength": "MUST",
+      "summary": "CEF-005 Decision C (item 9). The record holds the wording; this node is its commitment as a traceable element.",
+      "title": "CEF-005 C: Classified gamestate and none; the module reads the session kind itself: the console pump is refused in network and PBEM sessions, commands act only in single player and are refused in hotseat too; multiplayer=on lifts neither"
+    },
+    {
+      "alias": "cef-005.e",
+      "id": "d762940a-8c29-561e-98c7-bc4004b18763",
+      "kind": "Requirement",
+      "marks": {
+        "notYetImplemented": {
+          "date": "2026-12-15",
+          "reason": "Built and observed: AgentRepl's half (civ4-debug-tools: automationStage, automationNext, the drop-on-switch-off) and the module's side of channel P (python_call of automationNext, the commands menu, quit and load-quick; an accepted line and a result line per accepted command), with menu and quit observed live (S4, S6, S11). Built (AUT-002): the module refuses code 3 with route-removed before the session-kind check and carries no staged-save name; AgentRepl's load staging and its SAVES_DIR and ALTROOT roots are removed. fill-light (5) and fill-rebuild (6), which call two unpublished exe routines by owner decision (CEF-005 item 10), were located at code-ready and run on Steam on 2026-12-14 (FIX-001 ledger row 15); that check is recorded on Steam only. load-quick (code 4) was run by S5 on 2026-12-15: it loads in a game and not at the menu (AUT-002 Decision 7). Not yet built: the harness has no quick-load request or command (AUT-002 Decision 7); a same-turn in-game load is seen only through a load witness line (AUT-002 Decision 5)."
+        }
+      },
+      "provenance": [
+        {
+          "ref": "Decision E",
+          "unit": "docs/architecture/adrs/cef/CEF-005-agent-automation-module-separate-developer-package.md"
+        }
+      ],
+      "strength": "MUST",
+      "summary": "CEF-005 Decision E (items 11 and 12; item 31, third bullet). A pending command is cleared when either switch is absent (owner: \"Clear it\"). The module's `seq` in its command log lines is its own hand-over counter, matched to AgentRepl's commands by order; the module's `automation: accepted command=<name> seq=<n>` line, not AgentRepl's auto_taken, is the receipt of an accepted command, and a hotseat or unknown command is consumed and refused, never left pending. The command codes are 1 menu, 2 quit, 4 load-quick, 5 fill-light and 6 fill-rebuild (the last two call two unpublished exe routines, the minimap fill's direct callers, located by hashed windows at code-ready and never from a command, single player only: the owner's widening of item 10, 2026-12-14; both located and run on Steam on 2026-12-14, FIX-001 ledger row 15). Code 3 (the module's load) is retired: the module consumes it and refuses it with `route-removed`, the code is reserved and never reused, and no path transport exists. A named save is loaded inside a running single-player game by the console, one `#@ write` request calling `CyInterface().exitingToMainMenu(<absolute path>, False)` built from one harness template (refusals not-in-game, gate-kind, not-run-save; never `True`); from the main menu there is no in-process load (an agent-launched run quits and relaunches with /FXSLOAD, or starts a quickstart new game; an attached game uses the OPERATOR Load Game block). AgentRepl's `load` staging and the SAVES_DIR and ALTROOT roots are removed outright (never released). Success is judged by the await-load verdict, never by the module's result=called; the verdict counts a new origin=load loader-log line as well as a rising game_epoch (AUT-002 Decision 5). Settled by the spikes of 2026-12-15 (AUT-002 Decisions 6 and 7), no longer open: quick-load (code 4, S5) loads in a game and not at the menu, so the menu route stays the quit and relaunch or the OPERATOR block; one named request left at the menu did not fire in one observed run (S6b), a single run that does not relax the harness's taint rule. The record holds the wording; this node is its commitment as a traceable element.",
+      "title": "CEF-005 E: Commands reach the module only through AgentRepl's own exchange (channel P), which hands one over only while ENABLE and ENABLE_WRITE exist and a #@ write request staged it (a command pending when either goes is cleared, not held); the module's load (code 3) is retired and a named save is loaded in a game by the console's exitingToMainMenu(path, False) under the harness's guards (AUT-002); the module has no file access and never creates or emulates the switches"
+    },
+    {
+      "alias": "cef-005.g",
+      "id": "dcac6bfc-77d3-53b8-9504-9899884a366c",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "Decision G",
+          "unit": "docs/architecture/adrs/cef/CEF-005-agent-automation-module-separate-developer-package.md"
+        }
+      ],
+      "strength": "MUST",
+      "summary": "CEF-005 Decision G (items 20 to 24). Item 20: the unattended new game is `civ4-test new-game`, a single-player game started with any map script and settings through a one-launch `[CONFIG] quickstart=1` under the ini guard, with a run-scoped CefNewGame.py wrapper map script that pins the size and the custom options; it is detected through the console and quit through the automation module; exit 16 (quickstart-not-honoured) has no automatic fallback; make-save is built on it (`--start operator` is the fallback), there is no template registry, and the exe's Custom Game path is still not reverse-engineered (Alternative 5). Observed working on the Steam build under Caveman2Cosmos on 2026-12-14: context game about 30 s after the launch, no blocking screen, every requested setting honoured (AUT-003); maprandseed repeatability and GOG are open. A save for a CEF-002 pair with the minimap DLL absent must be at most 204 rows tall. Item 21 covers two pictures: the data picture, rendered host-side (AUT-005), and the engine's own rendering captured through the camera and stitched in harness Python (civ4-test spike mapshot, harness/map_shot.py; items 38 to 40), with no picture code in the DLL. The space band's black areas are the engine's true rendering of empty-space terrains, so nothing is fixed there; the active team sees the whole map by default (game debug mode, restored exactly, --no-sight opts out; what else debug mode unlocks is a known gap and an accepted risk); --quick is a faster, further-out capture that searches for a sharp zoom (zoom 0.7 is the globe view on a 168 by 276 map), keeps writing both the mosaic and the preview, and resumes at the calibrated zoom with the orthographic camera on. The reveal runs row by row in requests of about 0.6 s with a read-back count, because one setRevealedPlots call overran AgentRepl's 2 s budget and raised the in-game error popup, and an in-game budget timeout stops the run and is never retried; the camera reads isGlobeviewUp; the selected head unit is put to sleep (else fortified) and woken and reselected on restore, because a selected settler forces the plot yields on (no helper unit, no other unit order); calibration re-reads the south-edge frame until two reads agree. The record holds the wording; this node is its commitment as a traceable element.",
+      "title": "CEF-005 G: Accepted scope decisions: the unattended new game is a quickstart launch (the exe's own ini key, used as a black box, with a run-scoped wrapper map script), host-side map picture, no stock console, static diagnosis only, the manager refuses the marker by stage kind and by manifest path, never by bytes"
+    },
+    {
+      "alias": "cef-005.j",
+      "id": "e1b72a79-a4b7-571e-a28c-d7c1eb5db50a",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "Decision J",
+          "unit": "docs/architecture/adrs/cef/CEF-005-agent-automation-module-separate-developer-package.md"
+        }
+      ],
+      "strength": "MUST",
+      "summary": "CEF-005 Decision A (item 6) and section J (items 30 to 33). The record holds the wording; this node is its commitment as a traceable element.",
+      "title": "CEF-005 J: Developer archive contents, README-DEV and SECURITY: a separate archive beside the fixes bundle, the module's security rules, a SECURITY.md section"
+    },
+    {
+      "alias": "aut-006.amend-refused-step-sent-again",
+      "id": "ee119982-a9c6-5472-b378-c51cb367c2e6",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "A step the loader refused is sent again",
+          "unit": "docs/architecture/adrs/aut/AUT-006-deterministic-two-run-replay.md"
+        }
+      ],
+      "strength": "MUST",
+      "summary": "Accepted 2026-12-25. The harness sends a scripted step again only when the request ended with status 0 and its whole output is one line `answer=<name>:-2147483645` (the loader's phase refusal, which ran nothing): at most 40 times, 0.5 s apart, with no later step sent before it is answered. A step still refused at the last try makes the run incomplete (exit 2); any other answer, output, failure or timeout is never a reason to send again. The steps sent again and their tries are recorded in repeats.json, printed beside the verdict, and never change it.",
+      "title": "AUT-006 A step the loader refused is sent again, and only then"
+    },
+    {
+      "alias": "cef-005.h",
+      "id": "f655b3ca-dcd1-561f-ae47-032ef951a9ed",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "Decision H",
+          "unit": "docs/architecture/adrs/cef/CEF-005-agent-automation-module-separate-developer-package.md"
+        }
+      ],
+      "strength": "MUST",
+      "summary": "CEF-005 Decision H (items 25 and 26). The AUT records are each written after the spikes that bear on them: AUT-001 (the menu console pump), AUT-002 (loading a named save), AUT-003 (the unattended new game of item 20, written after its first live trial), AUT-004 (the run lifecycle: the module quit, the return to the menu and the hung-quit escalation) and AUT-005 (the whole-map dump, render and diff of item 21); their statuses are in the AUT index. The rendered whole-map capture is not a feature record: it is items 38 to 40 of CEF-005. The record holds the wording; this node is its commitment as a traceable element.",
+      "title": "CEF-005 H: Depends on the loader's tick_register and python_call (the module requires ABI 1.3); the AUT feature records (AUT-001 to AUT-005) follow their spikes"
+    },
+    {
+      "alias": "cef-005.k",
+      "id": "fdeea267-5e25-5f61-94ef-cafb92b1f1fa",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "Decision K",
+          "unit": "docs/architecture/adrs/cef/CEF-005-agent-automation-module-separate-developer-package.md"
+        }
+      ],
+      "strength": "MUST",
+      "summary": "CEF-005 Decision J item 32 and section K (items 34 and 35). Apply-time consent (plan warning, profile confirmation, persistent banner) replaces a per-launch prompt; the module has no options so its profile entry is name, stage and order; producers refresh stage/play, stage/automation and stage/test in place and re-applying replaces changed files. The record holds the wording; this node is its commitment as a traceable element.",
+      "title": "CEF-005 K: Consent for the developer module is given when its profile is applied, the generated civ4ml.ini is never written by the harness, and newer bytes reach the folder from the same refreshed stage paths"
+    },
+    {
+      "alias": "aut-006.amend-seed-option-and-changed-stages",
+      "id": "ff48fca0-287f-56a3-9144-27a6ff4d9328",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "When no verdict is given",
+          "unit": "docs/architecture/adrs/aut/AUT-006-deterministic-two-run-replay.md"
+        }
+      ],
+      "strength": "MUST",
+      "summary": "Accepted 2026-12-26. The harness reads the game option that takes a new random seed on each load and refuses the run with exit 4 before its first turn. When the installed stages' manifests changed between the two runs there is no verdict (exit 2). The harness, not a module, records the state the digests are computed from.",
+      "title": "AUT-006 When no verdict is given: a game that takes a new random seed on reload is refused, and stages that changed between the two runs give no verdict"
+    }
+  ],
+  "rank": 0,
+  "references": [],
+  "schemaVersion": 1,
+  "title": "Requirements: the agent-automation module, off by default and released only as a separate developer package (CEF-005)"
+}

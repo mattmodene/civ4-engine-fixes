@@ -1,0 +1,3 @@
+seq=0000000024 2026-12-02T19:26:51.743Z tid=348 INFO core mod: level=info module=minimap create takes over grid=208x128 scale=9 engine-scale=10 texture=2048x2048 route=direct n=1
+seq=0000000026 2026-12-02T19:26:51.838Z tid=348 INFO core mod: level=info module=minimap CIV4CEF-TEST-FILL n=1 path=rendered rect=1872x1152 us=73000
+seq=0000000027 2026-12-02T19:26:52.093Z tid=348 INFO core mod: level=info module=minimap CIV4CEF-TEST-ORACLE oracle: stride=24 rows=48/48 samples=3744 failed=0 normal-samples=3744 max-normal-diff-micro=0 normal-mismatch=0 max-byte-diff=0 worst-x=0 worst-y=0 nonflat=733 h-min=0 h-max=147

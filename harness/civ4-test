@@ -1,0 +1,349 @@
+#!/usr/bin/env bash
+# civ4-test: the one command of the test harness (agent-driven tests of Civ4 engine fixes and loaders).
+# Dispatches to the harness's Python tools beside this file and passes their exit codes through unchanged.
+# Where the tools look for things (the output folder, the sibling checkouts, the installed mod) is configuration, never a
+# default of this repository: options, then environment, then harness/local.ini (see harness/config.py).
+set -euo pipefail
+
+# Resolve the real location of this script (works from any cwd and through symlinks).
+src="${BASH_SOURCE[0]}"
+while [ -L "$src" ]; do
+    dir="$(cd -P "$(dirname "$src")" && pwd)"
+    src="$(readlink "$src")"
+    [[ "$src" == /* ]] || src="$dir/$src"
+done
+here="$(cd -P "$(dirname "$src")" && pwd)"
+spike_tool="$here/spike.py"
+
+usage() {
+    cat <<'USAGE'
+Usage: civ4-test <command> [options]
+
+  civ4-test status                    the game state (the reviewed game-state check) and the run lock of a profile run
+  civ4-test profile apply [--stage DIR|WORD]... [--loader] [--loader-option K=V]... [--module NAME[@STAGE][:K=V,...]]... [--content ID[@STAGE][:mod=FOLDER]]... [--pack ID]...
+                          [--target steam|gog] [--game-dir DIR] [--run-dir DIR] [--launch-anyway] [--restage]
+                                      start a profile run (CEF-007): take the run lock, save what is applied now (restore.json), write the
+                                      harness's own test profile `test-<runid>` with civ4ml-manager `profile new --replace` and apply it
+                                      (a dry run, the plan digest compared, then --yes). The game is installed into only by civ4ml-manager;
+                                      --launch-anyway is recorded in run.json by the run's first apply (a later apply cannot add it).
+                                      Stage words: play, test, automation (this repository), loader. Exit 0 applied, 4 refused
+                                      (the refusal word: run-active, plan-changed, a manager refusal), 3 game running
+  civ4-test profile plan --out DIR [--target steam|gog] SPEC...   the manager's plan for a test profile, never applied: profile new,
+                                      a dry-run apply without --yes (saved as DIR/plan-only.json), profile delete; no run, no lock
+  civ4-test profile status [--run-dir DIR [--expect-run]]   the manager's status, the run lock and the run's profile (read only)
+  civ4-test profile restore --run-dir DIR   end the run: re-apply the profile saved at its start (a dry run, the digest compared,
+                                      then --yes), delete the test profile, release the lock. Exit 4, nothing changed, while the ini or
+                                      the Saves folder of a launch is not put back: it names the launch-hold command to run first
+  civ4-test repl install [--dry-run]  deploy AgentRepl into the mod with civ4-debug-tools' own installer (never creating ENABLE or
+                                      ENABLE_WRITE; exit 12 if it fails); `status` prints `AgentRepl: current|stale|too-old|missing|unknown`
+  civ4-test new-game --run-dir DIR [--map-script NAME] [--size WxH] [--map-option I=V]... [--world-size T] [--sea-level T]
+                     [--climate T] [--game-speed T] [--era T] [--handicap T] [--map-seed N] [--ini-set S.K=V]... [--menu-timeout S] [--dry-run]
+                                      start a single-player game with no operator, inside a profile run (harness/new_game.py): the ini guard
+                                      sets [CONFIG] quickstart=1 and the [GAME] keys for one launch; a size or an option places a run-scoped
+                                      wrapper of the map script (ledgered); the game is detected through the console (context: game, the
+                                      size checked), what it honours is read back into <run>/new-game-<stamp>.json, and it ends through
+                                      the automation module's quit (the operator's Exit Game block only as the fallback). Exit 0 started
+                                      and quit, 1 the size not honoured or a map script the game could not load (its log lines are quoted),
+                                      12 write mode off, 16 quickstart-not-honoured (a STOP, no fallback)
+  civ4-test map-census run --run-dir DIR [--seed N] [new-game's options] [--map-scripts-repo DIR] [--census-timeout S] [--dry-run]
+                                      new-game with the map script's own census (harness/map_census.py): the run-scoped wrapper carries
+                                      civ4-map-scripts' census module and its settings into the game (Flexible Space only), and the census
+                                      ends in <run>/census-<stamp>.json. --seed forces the map generator's seed. Exit codes of new-game, and
+                                      1 the seed not taken or a census that broke off, 6 no census, 8 the game ended before its census
+                                      (a Saves folder or an ini not put back is 5 whatever the census)
+  civ4-test map-census seed-check --run-dir DIR --seed N [--rng | --map] [--generators-dir DIR] [--exact] [the options of `run`]
+                                      a seed in the game against civ4-map-scripts' host harness, one launch per layer: --rng the draws of the
+                                      map generator (its --verify-rng), --map the whole map (its --compare); both by default, and the first
+                                      failure ends the command. For --map the host harness must run the generator (--generators-dir names copies
+                                      that run on Python 3) and follows one sea level and one climate only; both are checked before the first
+                                      launch, and the refusal names the option to give. Exit 0 every layer passed, 1 a layer differs, 2 a
+                                      setting the host cannot follow, 5 the host harness could not run
+  civ4-test replay run --save SAVE --commands FILE [--control planted|planted-project|reload] [--out-dir DIR] [--under-test NAME]...
+                         [--expect-projects] [profile apply's options]
+                                      the deterministic two-run replay (AUT-006; harness/replay.py): two clean launches of one save, each a
+                                      profile run of its own (applied and restored), the command list (`turns N`, `exec FILE`) played with
+                                      AI autoplay, per-turn digests of plots, units, cities and project table (digest-format 2: two lines a
+                                      project, its state and its type's numbers and contributions), the first difference shown with mapdiff. `--control planted` must report its planted plot, `--control planted-project` its planted project (one project
+                                      under construction changed in the second run; no other project may differ; a game with no such project, or without the framework,
+                                      ends it with exit 2), `--control reload` must be equal. Refused
+                                      (exit 4) until both digest forms of AUT-006 read accepted, and for a game that takes a new random seed on reload. No verdict (exit 2, and a line starting `replay: no verdict: `,
+                                      which a caller matches: exit 2 alone is also a usage error or an unfinished run)
+                                      when an --under-test module was not active in both passes (an unknown name is refused first), when a stage
+                                      manifest changed during a run or between the runs, when the project framework answered in one pass
+                                      only, or when --expect-projects meets equal digests and no project. Exit 0 equal, 1 differs, 2 unreadable or
+                                      incomplete, 12 write mode off, 19 a planted control did not behave, 70 an unexpected
+                                      error (no verdict), 130 interrupted. Single-player games
+                                      only; the list ends with `turns N`; the profile has --loader or a module. An `exec` whose only output is one
+                                      `answer=NAME:-2147483645` line (the loader refused its service call, which did not run) is sent again, 40
+                                      times at most, and named beside the verdict; a FILE prints to standard output any change it makes before such a call
+  civ4-test replay compare A B [--under-test NAME]... [--expect-projects]
+                                      compare two recordings again, offline (same exit codes 0, 1, 2). A recording of digest-format 1 is
+                                      read and compared with another of version 1; with one of version 2 (what `run` writes) no verdict
+  civ4-test auto status|menu|quit --run-dir DIR   the automation module over channel P (harness/auto.py): `status` reads AgentRepl's status (context,
+                                      game_epoch, the auto_taken receipt, the process's taint) and stages nothing; `menu` and `quit` stage the module's
+                                      command through one `#@ write` request and wait for AgentRepl's receipt and the module's loader-log lines
+                                      (matched by order, counts compared); `quit` goes through the hung-quit module only. Refused with `write-mode-off`
+                                      (exit 12) when ENABLE_WRITE is absent: the owner's switch, never created here
+  civ4-test auto load --run-dir DIR SAVE --expect MAPDUMP.json   load a save this run made, inside a running single-player game, by the console route
+                                      (AUT-002 Decision 2; harness/console_load.py): ONE fixed `#@ write` request that refuses not-in-game, gate-kind
+                                      and not-run-save before it calls CyInterface().exitingToMainMenu(<path>, False) (never True), then the load
+                                      verdict of `spike await-load` (30 s). `called` and auto_taken are never success. Never `automationStage('load')`.
+                                      Exit 0 loaded, 21 wrong-game, 22 not-loaded, 23 unverified, 4 refused (the word is printed), 12 console not ready
+  civ4-test spike make-save --run-dir DIR --name NAME [--start quickstart|operator] [--probe-size WxH | new-game's options]   a save a
+                                      launch loads (never overwrites), inside a profile run: new-game plus a console save (the sha256
+                                      recorded); --start operator keeps the operator's new game and Exit Game as the explicit fallback
+  civ4-test spike probe-load --run-dir DIR [--save FILE] [...]   validation launch inside a profile run: load a save, confirm the
+                                      mod, quit safely
+  civ4-test spike place-markers ...   FIX-001 marker saves on a loaded probe-size game (needs AgentRepl write mode)
+  civ4-test spike capture ...         PNG of the game window, outside every repository; exit 9 with "display not available" when the session
+                                      is locked (loginctl) or the window is unmapped
+  civ4-test spike uninstall --ledger FILE [--dry-run]   remove what a run's own placement ledger (the size probe's map script) still lists;
+                                      refuses while a mod-DLL swap is outstanding
+  civ4-test spike swap-dll ...        latitude session only (owner's standing approval 2026-12-03): swap the mod's CvGameCoreDLL .dll and .pdb,
+                                      hash-gated, after a verified backup under the work folder; --dry-run checks and prints
+  civ4-test spike swap-dll-back       restore the pair from that backup and verify
+  civ4-test attach [--target steam|gog] [--dry-run]   the go-ahead of a game a developer launched with the automation module enabled (CEF-005 item 19):
+                                      reads the game's pid (`status`'s detector), the loader's session header, the module's init line and
+                                      `enabled=true` in civ4ml.ini, and records `started-by=user` with them in the run folder (--work-dir);
+                                      without all four there is no go-ahead and it refuses, naming what is missing. Read only: it never starts, stops,
+                                      signals or debugs the game and installs nothing. One record per game: the first is <work>/attach-record.json; when
+                                      that game has ended, a later attach writes a new record under <work>/attach/<date>-pid<pid>-<start>/ and keeps the
+                                      old ones (it refuses while a recorded game is still running, while a profile run holds the run lock, or when an
+                                      earlier record cannot be read); `status` shows the newest record and whether its game is still running
+  civ4-test spike row-census ...      per-row latitude and climate census of the loaded game (read only; harness/row_census.py)
+  civ4-test spike row-compare A B     compare two row censuses: exit 0 equal, 1 diverged, 2 unreadable
+  civ4-test spike row-probe-log LOG --out FILE   a latitude-only row census from a PythonDbg.log of LatitudeRowsProbe
+  civ4-test spike mapdump --out FILE ...   whole-map dump of the loaded game to JSON (read only; harness/map_tools.py), with a timing sidecar
+  civ4-test spike maprender DUMP --out FILE.png [--k N] [--layers L] [--margin N]   draw a map dump as a PNG (same dump, same bytes)
+  civ4-test spike mapdiff A B [--out FILE.png] [--counts FILE.json]   two map dumps: a difference picture and per-field counts (exit 0 equal, 1 differs, 2 unreadable)
+  civ4-test spike mapshot selfcheck|capture|restore|stitch|seams ...   the engine's own rendering of the whole map, stitched from camera-driven window grabs (CEF-005 items 38 to 40;
+                                      harness/map_shot.py). selfcheck, stitch and seams are offline; selfcheck --live, capture and restore need a
+                                      go-ahead (`--attach-record` from `civ4-test attach`; without it, the one record under --work-dir whose game is
+                                      running; or `--run-dir DIR` for the run folder of a harness profile run) and AgentRepl write mode (the owner's), change the camera, interface,
+                                      reveal and fog, restore what has a getter and say what was left; exit 0 ok, 4 no go-ahead, 9 capture failed, 10 calibration
+                                      out of band, 12 console not ready / write mode off / not single player / hang. Capture takes the whole map in full
+                                      sight (the game's debug mode, put back at the end; --no-sight opts out); --quick is the fast far-out preset (about
+                                      64 px per plot; the zoom and the square pitch are searched at calibration, so it works on any map size); a mosaic
+                                      over --max-pixels (default 200 Mpx; 6 bytes of memory per pixel) is refused with the value that would allow it
+  civ4-test spike await-load --expect MAPDUMP.json [--since-epoch N] [--timeout 60] [--poll 0.5] [--dump-out FILE]   the load verdict (read only), decided from
+                                      AgentRepl's game_epoch, context and a fresh map dump compared with MAPDUMP; never from a command's result word.
+                                      Exit 0 loaded, 21 wrong-game (epoch rose, map differs), 22 not-loaded (no new game in time), 23 unverified (epoch rose,
+                                      check could not finish), 12 AgentRepl has no game_epoch (too old), 2 usage, 5 file error
+  civ4-test spike quick-slot backup --run-dir DIR [--profile-dir DIR]   hash-list and copy every file under the profile's Saves/single/quick/ into DIR (an empty
+                                      or absent slot is recorded as such); writes DIR/quick-slot-ledger.json; refuses while the game runs and on any symbolic link
+  civ4-test spike quick-slot restore --run-dir DIR [--profile-dir DIR]   remove only the files that appeared in the quick folder after the backup, put back the
+                                      ledgered files and verify every hash; refuses while the game runs. Exit 0 verified, 1 verification failed, 3 game running,
+                                      4 refused (link, no or damaged ledger, backup differs), 5 file error, 2 usage
+  civ4-test spike quick-slot place --run-dir DIR --save FILE [--name NAME] [--profile-dir DIR] [--work-dir DIR]   copy one save a run made and ledgered (make-save's
+                                      record, path and sha256 matching; a .CivBeyondSwordSave, no link) into the quick folder as NAME (one plain file name; default
+                                      CIV4_QUICK_SLOT_NAME or [quick_slot] name in local.ini, unknown until S5 step 2 observes it). Refuses without DIR's backup ledger;
+                                      game check again right before the write; ledgered in DIR/quick-slot-placed.json before the copy, hash-checked after;
+                                      `restore` removes or replaces it and reports it as placed. Exit codes as backup, 4 also for an unledgered source or a bad name
+  civ4-test spike pak-maps --run-dir DIR --label LABEL [--watch [--appear-timeout 900]]   read only: the pak archives the run's own game holds
+                                      mapped, its address space and the ini evidence, into DIR/pak-maps/ (harness/pak_trace.py;
+                                      docs/pak-mapping-trace-tooling-design.md section 2.1). --watch is started before launch-hold and samples from the
+                                      game's start until it has gone: when each view appears against the ini's rename and new write. Never
+                                      overwrites (a repeat takes a new label). Exit 0 written, 2 usage, 4 refused (`pak-maps: <word>: <reason>`), 5 read
+                                      or write failure
+  civ4-test spike pak-log --log FILE --maps LABEL.json --ini-path PATH --out FILE   offline: a compatibility-layer debug log against a pak-maps
+                                      snapshot: which ini was opened and whether the archives' views came before or after it (harness/pak_trace.py;
+                                      the design's section 2.2). Writes FILE once, outside every git work tree. Exit 0 complete, 1 incomplete (the
+                                      file is written), 2 usage, 5 file error
+  civ4-test spike api-survey --out FILE [--class CyName]...   read only: dir() of the exe-exported interface classes (CyEngine, CyGame,
+                                      CyInterface, CyGlobalContext, CyUserProfile, CyCamera) to JSON outside every repository; never a write
+  civ4-test spike device-reset (--run-dir DIR | --attach-record FILE --out-dir DIR) --via resolution|antialiasing [--view FILE | --rect X,Y,W,H]
+                               [--index N | --mode WxH | --aa N] [--ready-timeout S] [--window-timeout S] [--restore-walks N] [--dismiss-repeats N]
+                                      FIX-001 row 24 (harness/device_reset.py): the originals read once into a manifest, the module's
+                                      dismiss-popups (queue cleared, open start and advisor screens hidden, closed/cleared/left reported,
+                                      no choice ever answered) and reveal-map staged (--no-dismiss, --no-reveal), a wait for a screen with
+                                      no modal popup and left=0 (screen-not-ready, exit 4, otherwise), a capture before, CyUserProfile's
+                                      setResolution (or setAntiAliasing) to another value with a read-back AND the window's own size checked
+                                      (the setter is never re-applied with the same value; a restore whose window lags walks through another mode and back, --restore-walks), the original restored in a finally with the same two
+                                      checks, the window must be the size of the getter's mode before anything changes (start-window-mismatch, exit 4), a capture after (only at the original size), the minimap region compared (with no --view or --rect
+                                      the view is derived from the before capture and written as view-<stamp>.json), reset-verdict.json.
+                                      Exit 0 restored and identical (the tolerated blink and at most 4 pixels off by 1 level count as identical), window-lags when the window follows only the previous change, 1 differs, window not at the size, not restored or not comparable (the
+                                      outcome names which), 4 no go-ahead or the screen not ready, 9 capture failed or display not available
+                                      (session locked / window unmapped; checked before anything is changed), 12 write mode off / not in a
+                                      single-player game
+  civ4-test spike status             the same as `civ4-test status`
+  civ4-test repl status|on [--write]|off   the AgentRepl console switch (civ4-debug-tools' agentrepl_switch.py):
+                                      `on` is the owner's (a terminal and a typed confirmation); agents run status and off
+  civ4-test session latitude --plan FILE --sitting 1|2 [--resume] [--dry-run]   latitude session, guided: the script applies
+                                      its test profile, swaps, launches, saves and checks through the console; it asks the operator only for menu actions
+                                      (follow it with `tail -f`; answer with `civ4-test session ack [TEXT]`; `--help` explains both)
+  civ4-test launch-hold --run-dir DIR [--load-save SAVE --save-copy-dir DIR] [--no-mod] [--ini-set S.K=V]... ...
+                                      launch the game of a profile run through civ4ml-manager `launch --profile` and hold the ini until the
+                                      game has ended (harness/launch_hold.py): the run's profile must be applied with no drift; the whole
+                                      Saves folder is copied into the run folder first (no copy, no launch) and what the game removed or
+                                      changed is put back afterwards; --restore-saves [--yes] [--overwrite-changed | --keep-current] finishes
+                                      that for a run that did not finish; --load-save
+                                      passes the manager's --load-save with a verified copy of SAVE in DIR (its path needs a space);
+                                      --launch-anyway is passed on the manager's launch warnings only for a run whose first apply recorded it;
+                                      --profile-listing prints the profile hashes and stops; `--help` lists the rest.
+                                      Exit 0 ended with the loader's clean-exit line (or no loader log written since the launch), 18 the game
+                                      ended without a clean exit (a crash; the ini is restored all the same), 7 no game appeared, 4 refused, 3 a game runs
+  civ4-test pack-spikes [--only C,A,B,D] [--stock] [--idle-wait S] [--launch-anyway] [--dry-run] [--resume]   the remaining pack spikes (SP-1..SP-3), guided: the script places
+                                      and removes its stubs and the saves the game wrote (ledgered; no save is ever edited), sets the ini through the guard, launches the game and
+                                      reads the answers from the logs; the operator clicks the menus and exits the game (never signalled).
+                                      `--dry-run` prints every block and every file action; `--cleanup` collects the open launch's logs, removes what a stopped
+                                      run left and names any ini backup it left
+  civ4-test pack-phase5 [--only P2,..,P1] [--skip-c2c] [--start quickstart|operator] [--launch-anyway] [--dry-run] [--resume]   the in-game
+                                      validation of a map-generator pack (PACK-001 Verification Obligations), automation first, on the Steam copy:
+                                      one launch per phase, each on its own manager profile (civ4ml-manager places everything; the harness installs
+                                      nothing), in the order P2 P3 P4 P5 P6 P7 P1; new games by quickstart (not honoured: exit 16, no fallback), loads
+                                      at launch or through the console, listings from the start-up catalogue; the operator only in P1 (Play Game,
+                                      then Exit Game; 30 min each), an Exit Game after a failed module quit bounded at 10 min (a resumable STOP,
+                                      the game left running); a STOP or an interrupt stays resumable (--resume, or --cleanup to end it); results in results.md
+  civ4-test pack-phase5 --target gog --plan-only   the manager's pack install plan for the GOG copy, checked: no profile applied, no launch
+                                      (N/A when the copy's mod folder resolves to another install's: managed through that install only)
+  civ4-test fix001 provoke --run-dir DIR --what light|rebuild   FIX-001 row 15 (harness/fix001/provoke.py): one #@ write request
+                                      automationStage("fill-light"|"fill-rebuild"), the module's accepted and result= lines and the next
+                                      in-create=0 fill read from the loader log, then trace-shade and trace-direct on a log snapshot. Exit 0
+                                      pass, 1 fail, 3 no direct fill logged, 4 refused, 6 no answer, 12 write mode off, 14 routine not located
+  civ4-test session ack [TEXT]        answer the script's `>>> OPERATOR:` prompt (TEXT `not offered` for a menu path the game lacks)
+  civ4-test watch-prompts [--until-run-ends] [--from-start]   the way an orchestrator watches a live session: one line `PROMPT-WATCH event=open|answered|stop|fail|end|run run=ID step=S id=N text=...`
+                                      per operator prompt (the fixed ack-state.json) and per run end (session.log of runs/LATEST); read only. Exit 0 (end) or 3 (stop/fail) with --until-run-ends
+  civ4-test session first-launch      wait until the game's console answers, then print what it sees
+  civ4-test help | -h | --help        this text
+
+The harness neither asks for, records nor checks any approval (CEF-005 item 13; CEF-007). A run is one plan plus one run folder, with every launch, relaunch and --resume. One profile
+run at a time: its lock is <run root>/run.lock, and a lock left by a run that did not finish is not free (`civ4-test profile restore
+--run-dir DIR` ends that run). A launch is the run's own only while the run lock holds that run's id. A run stops at its start when AgentRepl
+write mode (ENABLE_WRITE) is off: the owner runs `civ4-test repl on --write`; starting a run never does.
+
+Configuration (an option, else the variable, else `[paths]` in harness/local.ini): CIV4_TEST_WORK (output folder),
+CIV4ML_MANAGER_BIN (civ4ml-manager), CIV4ML_REPO (civ4-mod-loader), CIV4DBG_REPO (civ4-debug-tools), CIV4_MOD_ROOT (installed mod),
+CIV4_HARNESS_INI (the config file). The FIX-001 saves session is `python3 -I harness/fix001/session_driver.py`.
+
+Exit codes are the tool's own, unchanged. Unknown command or option: 2.
+USAGE
+}
+
+die_usage() {
+    echo "civ4-test: $1" >&2
+    usage >&2
+    exit 2
+}
+
+rc=0
+run_py() {
+    rc=0
+    python3 -I "$@" || rc=$?
+}
+
+if [ "$#" -eq 0 ]; then
+    usage
+    exit 0
+fi
+command="$1"
+shift
+case "$command" in
+    help | -h | --help) usage ;;
+    status)
+        run_py "$spike_tool" status "$@"
+        exit "$rc"
+        ;;
+    spike)
+        [ "$#" -ge 1 ] || die_usage "spike needs make-save, probe-load, place-markers, capture, uninstall, swap-dll, swap-dll-back, row-census, row-compare, row-probe-log, mapdump, maprender, mapdiff, mapshot, await-load, quick-slot, api-survey, device-reset, pak-maps, pak-log or status"
+        case "$1" in
+            make-save | probe-load | place-markers | capture | uninstall | status | swap-dll | swap-dll-back | row-census | row-compare | row-probe-log | mapdump | maprender | mapdiff | mapshot | await-load | quick-slot | api-survey | device-reset | pak-maps | pak-log)
+                # The tool owns its own argument parsing (argparse); pass everything through unchanged.
+                run_py "$spike_tool" "$@"
+                ;;
+            *) die_usage "unknown spike command: $1" ;;
+        esac
+        exit "$rc"
+        ;;
+    attach)
+        # the go-ahead of a developer-launched game (CEF-005 item 19): read only, never starts, stops, signals or debugs the game
+        run_py "$spike_tool" attach "$@"
+        exit "$rc"
+        ;;
+    profile)
+        [ "$#" -ge 1 ] || die_usage "profile needs apply, plan, status or restore"
+        case "$1" in
+            # exec: a signal sent to this process reaches the harness, which ends or names the run (signal_hold.py)
+            apply | plan | status | restore) exec python3 -I "$here/profile_run.py" "$@" ;;
+            *) die_usage "unknown profile command: $1" ;;
+        esac
+        ;;
+    repl)
+        [ "$#" -ge 1 ] || die_usage "repl needs status, on, off or install"
+        case "$1" in
+            status | on | off | install) run_py "$spike_tool" repl "$@" ;;
+            *) die_usage "unknown repl command: $1" ;;
+        esac
+        exit "$rc"
+        ;;
+    session)
+        [ "$#" -ge 1 ] || die_usage "session needs latitude, ack or first-launch"
+        case "$1" in
+            latitude | ack | first-launch)
+                # latitude_session.py owns its argument parsing; `session NAME ...` is passed through as `NAME ...`.
+                run_py "$here/latitude_session.py" "$@"
+                ;;
+            *) die_usage "unknown session command: $1" ;;
+        esac
+        exit "$rc"
+        ;;
+    new-game)
+        # new_game.py owns its argument parsing (argparse); everything is passed through unchanged.
+        run_py "$here/new_game.py" "$@"
+        exit "$rc"
+        ;;
+    map-census)
+        [ "$#" -ge 1 ] || die_usage "map-census needs run or seed-check"
+        case "$1" in
+            run | seed-check) run_py "$here/map_census.py" "$@" ;;
+            *) die_usage "unknown map-census command: $1" ;;
+        esac
+        exit "$rc"
+        ;;
+    replay)
+        [ "$#" -ge 1 ] || die_usage "replay needs run or compare"
+        case "$1" in
+            run | compare) exec python3 -I "$here/replay.py" "$@" ;;   # exec: as for profile
+            *) die_usage "unknown replay command: $1" ;;
+        esac
+        ;;
+    auto)
+        [ "$#" -ge 1 ] || die_usage "auto needs status, menu, quit or load"
+        case "$1" in
+            status | menu | quit | load) run_py "$here/auto.py" "$@" ;;
+            *) die_usage "unknown auto command: $1" ;;
+        esac
+        exit "$rc"
+        ;;
+    fix001)
+        [ "$#" -ge 1 ] || die_usage "fix001 needs provoke"
+        case "$1" in
+            provoke)
+                shift
+                run_py "$here/fix001/provoke.py" "$@"
+                ;;
+            *) die_usage "unknown fix001 command: $1" ;;
+        esac
+        exit "$rc"
+        ;;
+    launch-hold)
+        # launch_hold.py owns its argument parsing (argparse); everything is passed through unchanged.
+        run_py "$here/launch_hold.py" "$@"
+        exit "$rc"
+        ;;
+    pack-spikes)
+        # pack_spikes.py owns its argument parsing (argparse); everything is passed through unchanged.
+        run_py "$here/pack_spikes.py" "$@"
+        exit "$rc"
+        ;;
+    watch-prompts)
+        # watch_prompts.py: one anchored line per operator prompt event (state file) and per run end (LATEST's session.log); read only
+        run_py "$here/watch_prompts.py" "$@"
+        exit "$rc"
+        ;;
+    pack-phase5)
+        # pack_phase5.py owns its argument parsing (argparse); everything is passed through unchanged.
+        run_py "$here/pack_phase5.py" "$@"
+        exit "$rc"
+        ;;
+    *) die_usage "unknown command: $command" ;;
+esac

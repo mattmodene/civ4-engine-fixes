@@ -1,0 +1,101 @@
+# tools/import-allowlist.txt
+#
+# Purpose: the only imports a built DLL may have (CML-003 items 6 and 7).
+#          Checked by tools/check-imports.py on every DLL the build produces.
+# Authors: Matt Modene (@mattmodene)
+#
+# Format: `dllname functionname`, one pair per line. No wildcards.
+#
+# Rules for adding a line:
+#   - The DLL is a system DLL every supported Windows has, and not a C runtime
+#     (no msvcrt, no api-ms-win-crt-*, no vcruntime, no libstdc++).
+#   - The function exists in Windows 10; nothing newer (CML-003 item 7).
+#   - The change names the DLL that needs it. An entry nothing uses is removed.
+
+# Placeholder DLL (tests/gates/placeholder.cpp) proves the gate accepts a real import; the shims log the process id on attach.
+kernel32.dll GetCurrentProcessId
+
+# Shared logger (support/log.cpp): one append-only line per call.
+kernel32.dll CreateFileW             # open the log file beside the module, FILE_APPEND_DATA
+kernel32.dll WriteFile               # write the line
+kernel32.dll ReadFile                # read a small config or signature file (support/fileio.cpp)
+kernel32.dll CloseHandle             # close it again
+kernel32.dll GetSystemTime           # UTC timestamp
+kernel32.dll GetCurrentThreadId      # thread id on each line
+kernel32.dll GetModuleFileNameW      # the module's own directory (log location) and the host exe's name
+
+# Shims (shim/): kill switch, process judgement, lazy forwarding. version.dll and d3d9.dll.
+kernel32.dll GetEnvironmentVariableW # CIV4ML_DISABLE kill switch
+kernel32.dll GetSystemDirectoryW     # the system library to forward to, by full path (never the app directory)
+kernel32.dll LoadLibraryW            # load the forward target on the first forwarded call, never in DllMain
+kernel32.dll FreeLibrary             # drop the reference when a target resolves to the shim itself
+kernel32.dll GetProcAddress          # resolve the forwarded exports
+kernel32.dll SwitchToThread          # the config's spin wait yields after a short spin (shim/config.cpp)
+kernel32.dll MultiByteToWideChar     # the `chain.d3d9` config value (UTF-8) to the wide path LoadLibraryW takes (shim/config.cpp)
+
+# Log and ledger location (support/datadir_win.cpp, support/fileio.cpp, support/log.cpp, shim/session.cpp): the
+# `civ4ml\` folder or the per-user fallback, session-log retention, the redaction roots, the start ledger.
+kernel32.dll CreateDirectoryW        # create the civ4ml folder (one level) when it is absent
+kernel32.dll FindFirstFileW          # list the session logs of this shim to keep the last five
+kernel32.dll FindNextFileW
+kernel32.dll FindClose
+kernel32.dll OpenProcess            # the start ledger asks whether a recorded game process is still running (support/datadir_win.cpp)
+kernel32.dll GetProcessTimes        # its creation time, so a reused process id is not taken for the old owner
+kernel32.dll GetExitCodeProcess     # a process object that is still held but has ended
+kernel32.dll SetFilePointer         # the ledger's held handle: read from the start, write at a fixed offset
+kernel32.dll SetEndOfFile           # cut a replaced ledger at the new end
+kernel32.dll GetFileInformationByHandle # refuse a link (a reparse point) where the log or the ledger should be
+kernel32.dll DeleteFileW             # remove a session log beyond the last five (a name the pattern proves is ours)
+kernel32.dll WideCharToMultiByte     # the environment's paths and the mod DLL's path as UTF-8 for redaction (HOST-004 item 7)
+kernel32.dll OutputDebugStringA      # every log line is mirrored for a debugger the user attaches (HOST-004 item 5)
+
+# The active mod (core/core_host_win.cpp, support/modarg.cpp; SDK-001 11.8 `mod_folder`): the game's own `mod=` argument.
+kernel32.dll GetCommandLineW         # the process's command line, read once at host start (never the mod DLL's path)
+
+# Import-slot hooks and the first safe point (shim/lifecycle.cpp): version.dll and d3d9.dll.
+kernel32.dll GetModuleHandleW        # the exe's own module, to find its import table (headers only)
+kernel32.dll VirtualProtect          # make one import slot writable for the pointer write, then put the protection back
+kernel32.dll VirtualQuery            # check an argument the exe passed is readable before copying it for the log;
+                                     # core.dll: the page a data claim or data write names (support/sys_win.cpp; SDK-001 11.8)
+kernel32.dll GetLastError            # a hook saves the exe's last-error value ...
+kernel32.dll SetLastError            # ... and restores it before forwarding, so logging cannot change what the exe reads
+
+# DLL-load notification (shim/loadnotify.cpp): registered in DllMain, the callback is context B. Documented on Microsoft Learn ("DLL load notification").
+ntdll.dll LdrRegisterDllNotification
+ntdll.dll LdrUnregisterDllNotification
+
+kernel32.dll FlushInstructionCache   # after every code write, so the processor sees it (support/vwrite_win.cpp)
+kernel32.dll GetCurrentProcess       # the pseudo-handle FlushInstructionCache wants
+
+# Detour platform layer (support/detour_win.cpp), core.dll: stop and resume the process's other
+# threads around an entry write at a safe point, read or move their instruction pointers, and the
+# engine's own executable pool. All in kernel32 on Windows 10 (Microsoft Learn).
+kernel32.dll CreateToolhelp32Snapshot # one snapshot of the process's threads, taken before any is stopped
+kernel32.dll Thread32First            # walk the snapshot
+kernel32.dll Thread32Next
+kernel32.dll OpenThread               # a handle with suspend/resume and context rights
+kernel32.dll SuspendThread            # stop each other thread
+kernel32.dll WaitForSingleObject     # zero-timeout: tells a thread that exited between its open and its suspend (skipped, not a failure) from a live one; the exit code cannot (core.dll)
+kernel32.dll ResumeThread             # and start it again on every path
+kernel32.dll GetThreadContext         # its instruction pointer (and: the suspension has taken effect)
+kernel32.dll SetThreadContext         # move a thread out of the bytes being replaced
+kernel32.dll VirtualAlloc             # the pool: reserve once, commit one read-write page per trampoline; and core.dll's blocks from HostEnv::alloc_block (CML-006, CML-003 items 6 and 7: each one commit, zero-filled, never freed, sized by a counting pass): the module tables, the module-file names, the content listing (HOST-008 item 2), the pack table (SDK-003 item 5), the capability table's blocks and id storage and the Python text scratch (SDK-003), and the arming table's 16-entry blocks (HOST-003); and, in support/fileio.cpp, the one block a whole-file read takes (the configuration text, the sidecars and the maps); and, from 2026-12-18 (CML-006, O5 Tier 3), the same never-freed zero-filled blocks for the block pool (support/blockpool: claims, plan items and bytes, registrations, PDB map cache and maps, scan cache, hook-table chunks, one block per chunk or shared 64 KiB block), the detour pool's chained blocks and multi-page runs, the thread table grown before a suspension, the vwrite saved-protection list, the ledger work block and its grown slots, the redaction rules' growth, a longer folder path or module path, and a map file read whole
+
+# The minimap module of civ4-engine-fixes (minimap.dll, FIX-001): it takes its lightmap cache as one block from
+# the system with VirtualAlloc (listed above, with the detour pool) and gives it back with VirtualFree when the
+# module shuts down (CML-003 items 6 and 7: a Windows 10 kernel32 function; the change names the DLL that
+# needs it). The spike target's own extra list (the vectored exception handler pair, tools/import-allowlist-spike.txt)
+# was deleted with the spike target on 2026-12-02: one list now holds every DLL of the build.
+kernel32.dll VirtualFree              # release the minimap module's cache block (civ4-engine-fixes modules/minimap)
+
+# Timing for the minimap module (civ4-engine-fixes modules/minimap/engine_glue.cpp: the regeneration time and the
+# counter interval). No DLL built here imports them since the S12 prototype was deleted (2026-12-02); the list is
+# vendored by that repository, so they stay.
+kernel32.dll QueryPerformanceCounter
+kernel32.dll QueryPerformanceFrequency
+kernel32.dll GetTickCount            # the heartbeat pacer's clock in the shim: a cheap millisecond tick read on every heartbeat poll (support/heartbeat.h); also the clock of the timed request in the patch test module civml-revert.dll (tests/smoke/patch_module.cpp)
+
+# The module host (core/core_host_win.cpp, support/fence_win.cpp), core.dll: the fence around module code and the
+# mod DLL's file size of the identity tuple (HOST-003 item 5). Both in kernel32 on Windows 10 (Microsoft Learn).
+kernel32.dll RtlUnwind               # the fence unwinds the frames of a faulted module call before it returns (CML-004 item 1)
+kernel32.dll GetFileAttributesExW    # the mod DLL's file size at gamedll-ready (CivmlModDllIdentity.file_size; no handle opened)

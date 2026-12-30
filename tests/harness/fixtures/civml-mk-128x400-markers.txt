@@ -1,0 +1,12 @@
+# FIX-001 overlay-alignment marker list, made by civ4-test spike place-markers
+# baseline save: civml-mk-128x400-baseline
+# marker save:   civml-mk-128x400-markers
+# plots used are the snapped ones; the formula plots are in the comments
+grid 128 400
+scale 5
+block 1
+marker m1 2 2  # formula (2, 2)
+marker m2 125 100  # formula (125, 100)
+marker m3 64 397  # formula (64, 397)
+marker m4 96 300  # formula (96, 300)
+marker m5 25 200  # formula (25, 200)

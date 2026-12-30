@@ -1,0 +1,79 @@
+{
+  "alias": "impl-cef-minimap-shell",
+  "edges": [],
+  "id": "40ed78c2-63a6-5951-80d5-727e9be72f17",
+  "kind": "Implementation",
+  "nodes": [
+    {
+      "alias": "impl.minimap-shell",
+      "id": "ad1cd3b8-fb4b-5e87-ac60-29c356f66bd1",
+      "kind": "Implementation",
+      "locations": [
+        {
+          "path": "modules/minimap/module.cpp"
+        },
+        {
+          "path": "modules/minimap/module.mk"
+        },
+        {
+          "path": "modules/minimap/minimap.ini"
+        },
+        {
+          "path": "modules/minimap/test/minimap.module.ini"
+        },
+        {
+          "path": "modules/minimap/core/shell.h"
+        },
+        {
+          "path": "modules/minimap/core/shell.cpp"
+        },
+        {
+          "path": "tests/minimap/test_shell.cpp"
+        },
+        {
+          "path": "tests/minimap/test_module.cpp"
+        }
+      ],
+      "summary": "The minimap fix's DLL, built by add_dll from modules/minimap/module.mk. It exports only the four loader entry points, owns its default configuration section (minimap.ini) and keeps the portable decision logic in core/shell. It loads and reports through the loader's module ABI, requiring ABI 1.7 (the claimed data write; it announces the map-rows/1 capability through capability_set and capability_withdraw), and composes the units of the minimap implementation layer: the per-build gate, the takeover (which registers the two detours through the loader's primitive), the lightmap core and, in test builds only, the oracle and the probe. The detours, the drawing and the engine calls are those units', not the shell's. Layout of the two builds (CEF-006): the release DLL is build/minimap.dll with the release sidecar modules/minimap/minimap.module.ini; the test build (make build TEST_BUILD=1, the define CIV4CEF_TEST_BUILD) is build/test/minimap.dll, a different file beside it, staged only by make stage-test as a kind=test stage with the test sidecar modules/minimap/test/minimap.module.ini (the same descriptor, plus the hidden test-only option probe-scan) and the module's own minimap.ini.",
+      "title": "Minimap module shell (modules/minimap)"
+    },
+    {
+      "alias": "impl.fixkit",
+      "id": "f8f12b38-d4c5-58ab-9d2e-31352ab64bc2",
+      "kind": "Implementation",
+      "locations": [
+        {
+          "path": "vendor/loader/lib/fixkit"
+        },
+        {
+          "path": "vendor/loader/lib/fixkit/mod_gate.h"
+        },
+        {
+          "path": "vendor/loader/mk/fixkit.mk"
+        },
+        {
+          "path": "vendor/loader/tests/fixkit"
+        }
+      ],
+      "summary": "Code that more than one fix needs, linked into every module DLL, is the loader's fix kit (the fix-kit role of CEF-001 item 6 and CML-005), vendored under vendor/loader/lib/fixkit/ with vendor/loader/mk/fixkit.mk and never edited here; a change is made in the loader and re-vendored. It holds the log-line builder, the all-or-nothing self_disable, the single-precision maths and byte helpers, the DLL entry point, the typed way a module calls an engine function (engine_call.h, with a seam for register-argument calls and the i686 register-call shim regcall), the header-only .text finder (pe_text.h, shared by the minimap's Steam probe and the automation module), the window scan (window_scan.h) and the header-only mod gate (mod_gate.h: fail closed on an unknown or unreadable mod_folder report, a listed name base matching only the unmodded game, one WARN line with reason mod-not-supported and a disable request), shared by both latitude adapters, which therefore ask ABI 1.1. The minimap and both latitude adapters link it, and include its headers by their vendored path. Its own native tests (under ASan and UBSan against a fake host, among them test-engine-call, test-fmath and the .text finder's bounds) and the register-call test under Wine run only in the loader. Here, tests/fixkit/ holds the one local file the kit does not carry, fakehost.h, the fake HostApi that more than one native test of this repository includes (not a kit file, not pinned: a known gap of CEF-001 item 6), and the modules' own native tests exercise the kit through their use of it.",
+      "title": "Shared fix library (fixkit), the loader's, vendored"
+    }
+  ],
+  "rank": 20,
+  "references": [
+    {
+      "from": "ad1cd3b8-fb4b-5e87-ac60-29c356f66bd1",
+      "id": "229542b6-958f-5c99-b639-b9db67262d19",
+      "kind": "Implements",
+      "to": "ccce7c2f-75e0-5095-bf6c-42b4df0aecbb"
+    },
+    {
+      "from": "f8f12b38-d4c5-58ab-9d2e-31352ab64bc2",
+      "id": "552f2ee4-2a17-5362-abbd-a016efb0f0ca",
+      "kind": "Implements",
+      "to": "ccce7c2f-75e0-5095-bf6c-42b4df0aecbb"
+    }
+  ],
+  "schemaVersion": 1,
+  "title": "Implementation: the shared fix library and the minimap module shell"
+}

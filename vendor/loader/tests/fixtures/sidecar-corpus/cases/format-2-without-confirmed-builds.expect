@@ -1,0 +1,15 @@
+verdict=ok
+module.format=2
+module.name=mini
+module.file=format-2-without-confirmed-builds.dll
+module.version=0.1.0
+module.abi_required=1.0
+module.title=Mini
+module.source=civ4-engine-fixes
+module.target_kind=exe
+module.effect=presentation
+module.state=none
+module.needs=python-ready
+module.mod_scope=any
+module.exe_builds=any
+module.capabilities=none

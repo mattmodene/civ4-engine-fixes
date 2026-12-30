@@ -1,0 +1,28 @@
+# Copy to harness/local.ini (git-ignored) and fill in. Every path is optional: an option or an environment
+# variable beats this file. A relative path is relative to the folder holding this file.
+
+[paths]
+# Output root: ledger, runs, records, captures. Never inside a git work tree. Default: $XDG_STATE_HOME/civ4-test
+# work = ~/.local/state/civ4-test
+# loader_repo = ../../civ4-mod-loader
+# debug_tools = ../../civ4-debug-tools
+# mod_root = /path/to/the/installed/mod
+# save_copy_dir = /path/to/a/folder/for/saves
+# heroic_module = /path/to/an/optional/heroic/reader.py
+# the civ4ml-manager command line (default: civ4ml-manager on PATH)
+# manager_bin = /path/to/civ4ml-manager
+# pack-spikes: its ledger, run folders and captures (never inside a git work tree)
+# spikes_dir = /path/to/a/folder/for/the/spike/runs
+
+[mod]
+# c2c (default) or bts: the mod targets of mods.py
+# target = c2c
+
+[quick_slot]
+# The quick-save file's name inside Saves/single/quick/ (one plain file name, no path), once S5 step 2 has observed it.
+# `civ4-test spike quick-slot place` needs --name until this is set (or CIV4_QUICK_SLOT_NAME).
+# name = <observed name>
+
+[protected]
+# Folders no test file is ever installed into (the installed mod's own folder is always protected)
+# root = /path/to/the/owner/mod

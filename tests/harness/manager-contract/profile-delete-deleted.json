@@ -1,0 +1,1 @@
+{"case":"profile-delete-deleted","args":["profile","delete","test-r1","--json"],"exit":0,"stdout":{"format":1,"outcome":"deleted","name":"test-r1"},"stderr":null}

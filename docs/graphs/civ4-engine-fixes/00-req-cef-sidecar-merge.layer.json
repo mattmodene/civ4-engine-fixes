@@ -1,0 +1,208 @@
+{
+  "alias": "req-cef-sidecar-merge",
+  "edges": [],
+  "id": "fb9cb26e-d90e-5b75-81b4-72bfd6caa949",
+  "kind": "Requirement",
+  "nodes": [
+    {
+      "alias": "cef-004.b6",
+      "id": "188ad64f-82d7-5e0f-8365-3db183d89526",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "Decision B, item 6",
+          "unit": "docs/architecture/adrs/cef/CEF-004-module-sidecar-agreement-check-and-default-configuration-merge.md"
+        }
+      ],
+      "strength": "MUST",
+      "summary": "CEF-004 Decision B, item 6. make stage-play writes a modules-only stage (civ4ml/modules/<stem>.dll and .module.ini, civ4ml/civ4ml.ini as default-configuration input, never a shim, core, loader-set.ini or test module) and the marker stage.ini (format=1, kind=for-play, producer=civ4-engine-fixes, producer_version read from the committed ENGINE_FIXES_VERSION file, a single SemVer line), listed in MANIFEST.sha256 and never installed; make selftest-stage-play plants marker and layout faults and requires the loader's stage checker to refuse each. The record holds the wording; this node is its commitment as a traceable element.",
+      "title": "CEF-004 B6: The for-play stage is a modules-only stage of HOST-007's shape with the stage.ini marker, its producer_version read from the one ENGINE_FIXES_VERSION file"
+    },
+    {
+      "alias": "cef-004.a7",
+      "id": "44466194-c4ef-5096-ad7a-a795d8f5a016",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "Decision A, item 7",
+          "unit": "docs/architecture/adrs/cef/CEF-004-module-sidecar-agreement-check-and-default-configuration-merge.md"
+        }
+      ],
+      "strength": "MUST",
+      "summary": "CEF-004 Decision A, item 7. The descriptor is the single source in code; the committed sidecar is a second statement of it and the item 5 check keeps the two from drifting; generating the sidecar from the built descriptor was weighed and not taken (Alternative 1). The record holds the wording; this node is its commitment as a traceable element.",
+      "title": "CEF-004 A7: The descriptor constants stay the one place the facts are written in code; the sidecar is a checked second statement, not generated"
+    },
+    {
+      "alias": "cef-004.a3",
+      "id": "525e4054-040f-5538-b505-450ebb249db0",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "Decision A, item 3",
+          "unit": "docs/architecture/adrs/cef/CEF-004-module-sidecar-agreement-check-and-default-configuration-merge.md"
+        }
+      ],
+      "strength": "MUST",
+      "summary": "CEF-004 Decision A, item 3. tools/stage-manifest.txt has a sidecar line per module; make stage-play is the for-play stage target (DLLs, sidecars, merged civ4ml.ini, stage.ini, MANIFEST.sha256; installs nothing), stage-automation and stage-test follow the same construction; a DLL with no sidecar line, a sidecar line with no DLL and any path outside HOST-007's layout fail before anything is created (exit 2); each target refreshes its stage in place at a fixed path, built in a hidden sibling directory, the previous stage staying on failure. The record holds the wording; this node is its commitment as a traceable element.",
+      "title": "CEF-004 A3: A sidecar manifest line per module and one stage target per stage kind, each refreshed in place at a fixed path"
+    },
+    {
+      "alias": "cef-004.b3",
+      "id": "5a497143-5c90-582a-9c56-d2f9c004f0a6",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "Decision B, item 3",
+          "unit": "docs/architecture/adrs/cef/CEF-004-module-sidecar-agreement-check-and-default-configuration-merge.md"
+        }
+      ],
+      "strength": "MUST",
+      "summary": "CEF-004 Decision B, item 3. A section named twice (compared without regard to case), a source with no section or more than one, a section not named for its file and DLL, a section naming no staged module, a NUL byte, a reserved section name and a merged text the loader's parser rejects (including the HOST-004 size and 256-option limits) each fail make stage-play and make stage-test with nothing written; none wins and no key is unioned; the failures are those of make selftest-stage. The record holds the wording; this node is its commitment as a traceable element.",
+      "title": "CEF-004 B3: Two modules claiming one section, and every other malformed section, is a hard failure that writes nothing"
+    },
+    {
+      "alias": "cef-004.a1",
+      "id": "60282cb5-eaa2-5a76-bcc1-5ec179a89adb",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "Decision A, item 1",
+          "unit": "docs/architecture/adrs/cef/CEF-004-module-sidecar-agreement-check-and-default-configuration-merge.md"
+        }
+      ],
+      "strength": "MUST",
+      "summary": "CEF-004 Decision A, item 1. Each module or adapter has a committed <stem>.module.ini beside its <stem>.ini, in the SDK-004 form, staged as civ4ml/modules/<stem>.module.ini next to the DLL and listed in MANIFEST.sha256; the stem equals the descriptor name. The record holds the wording; this node is its commitment as a traceable element.",
+      "title": "CEF-004 A1: One metadata sidecar per module DLL, produced here, its stem equal to the descriptor name"
+    },
+    {
+      "alias": "cef-004.a6",
+      "id": "6801d96e-fe21-5820-a726-6c926a3d512e",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "Decision A, item 6",
+          "unit": "docs/architecture/adrs/cef/CEF-004-module-sidecar-agreement-check-and-default-configuration-merge.md"
+        }
+      ],
+      "strength": "MUST",
+      "summary": "CEF-004 Decision A, item 6 (owner decision). A module with a preferred place states default_order (0 to 65535) once, in its sidecar; a module with no preference writes none (no module writes one today). The staged civ4ml.ini section never sets order (the loader's reserved key, refused as an option). default_order names no descriptor field, so check-sidecars checks its range only. The record holds the wording; this node is its commitment as a traceable element.",
+      "title": "CEF-004 A6: A module's recommended default order is its sidecar's default_order, and the staged default section never sets order"
+    },
+    {
+      "alias": "cef-004.b4",
+      "id": "68fe5a85-78bb-5666-845f-e05075d7bbb1",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "Decision B, item 4",
+          "unit": "docs/architecture/adrs/cef/CEF-004-module-sidecar-agreement-check-and-default-configuration-merge.md"
+        }
+      ],
+      "strength": "MUST",
+      "summary": "CEF-004 Decision B, item 4. The merged file states each module's defaults, enabled=true included, with the module's documentation comments; the sidecar default of an option equals the value in the section (part A, item 5), so the manager sees one value per option; the merged file is default-configuration input and is never installed. The record holds the wording; this node is its commitment as a traceable element.",
+      "title": "CEF-004 B4: Defaults are exactly the section as written, enabled=true included, and the sidecar's option defaults agree with it"
+    },
+    {
+      "alias": "cef-004.a4",
+      "id": "9a54a9a1-99a4-5eeb-85a6-9244c2e21437",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "Decision A, item 4",
+          "unit": "docs/architecture/adrs/cef/CEF-004-module-sidecar-agreement-check-and-default-configuration-merge.md"
+        }
+      ],
+      "strength": "MUST",
+      "summary": "CEF-004 Decision A, item 4. The sidecar's reader and check are the loader's build kit's (item 8c of CML-005 in civ4-mod-loader), vendored and pinned under vendor/loader/ and checked against the SDK-004 corpus by the kit's corpus runner; the loader's own reference reader and corpus are the standard it follows. The loader's own stage-check command (tools/civml-stage-check.cpp, compiled in place from the loader checkout) judges the finished stage; no second reader is written here. The record holds the wording; this node is its commitment as a traceable element.",
+      "title": "CEF-004 A4: The sidecar is read by the loader build kit's reader, and the stage is checked by the loader's own stage checker"
+    },
+    {
+      "alias": "cef-004.a5",
+      "id": "b6e0c78e-5aa8-5327-ae78-bc1b726a0633",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "Decision A, item 5",
+          "unit": "docs/architecture/adrs/cef/CEF-004-module-sidecar-agreement-check-and-default-configuration-merge.md"
+        }
+      ],
+      "strength": "MUST",
+      "summary": "CEF-004 Decision A, item 5, every check of the item except the options direction (cef-004.a5-options). The loader's own module host reads each descriptor back and check-sidecars (the loader build kit's tool, vendored) compares it field for field with the sidecar (name, file stem, version byte for byte, abi_required, target_kind, effect, state, needs, mod_scope, identities in both directions; the mod-adapter rule); exe_builds equals the build labels of the module's signature-image set; capabilities equal the ids the module announces, read from its sources; every key of the default section except enabled is a declared option with an equal default and every non-hidden option appears; the requires and mods grammars. The kit's selftest-sidecars proves the reader and the check generically; this repository's selftest-sidecars-repo (tests/tools/test_repo_sidecars.py) plants each fault over the real sidecars and descriptors; make stage-play depends on the check. The record holds the wording; this node is its commitment as a traceable element.",
+      "title": "CEF-004 A5: check-sidecars compares every sidecar with its module on every make check (descriptor, version, builds, capabilities, default section, value grammars) and has a selftest"
+    },
+    {
+      "alias": "cef-004.b2",
+      "id": "beaaeec3-3c94-53ff-aebb-46275ed1aa55",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "Decision B, item 2",
+          "unit": "docs/architecture/adrs/cef/CEF-004-module-sidecar-agreement-check-and-default-configuration-merge.md"
+        }
+      ],
+      "strength": "MUST",
+      "summary": "CEF-004 Decision B, item 2. A key belongs to its section only; the same key name in two sections is two options of two modules, not a conflict. The record holds the wording; this node is its commitment as a traceable element.",
+      "title": "CEF-004 B2: There is no key-level merge, no precedence and no last-wins"
+    },
+    {
+      "alias": "cef-004.b1",
+      "id": "cfeda0bb-75ac-5bbf-97e0-c8802e80df2b",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "Decision B, item 1",
+          "unit": "docs/architecture/adrs/cef/CEF-004-module-sidecar-agreement-check-and-default-configuration-merge.md"
+        }
+      ],
+      "strength": "MUST",
+      "summary": "CEF-004 Decision B, item 1. Each module's default configuration is one source file <name>.ini holding exactly one section named for the descriptor name; the staged civ4ml/civ4ml.ini is those sections concatenated in byte order of their names under a fixed header comment, and the loader's own parser (tools/ini-check.cpp) must accept it and find as many module sections as there are sources. The record holds the wording; this node is its commitment as a traceable element.",
+      "title": "CEF-004 B1: The unit of merge is the section; each module owns exactly one, [<name>] in its <name>.ini, concatenated in byte order of the names"
+    },
+    {
+      "alias": "cef-004.a5-options",
+      "id": "d8303b62-61eb-59c0-b4e7-72fb069a077b",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "Decision A, item 5 (options against the module's reads)",
+          "unit": "docs/architecture/adrs/cef/CEF-004-module-sidecar-agreement-check-and-default-configuration-merge.md"
+        }
+      ],
+      "strength": "MUST",
+      "summary": "CEF-004 Decision A, item 5, the bullet Options against the module's reads. A hosted run records every key the module asks option_get for; each must be a declared [option.<key>] and each declared option must be read in at least one test path, with its value grammar exercised in range, out of range and malformed. Built (2026-12-20): make check-option-reads on the for-play configuration (the test build excluded, because it reads the undeclared test-only option probe-scan), with selftest-option-reads and selftest-option-reads-repo planting each fault (Verification Obligations, last item: Met).",
+      "title": "CEF-004 A5 (options): the keys a module reads through option_get are exactly its declared options, each declared option read in a test path with its grammar exercised"
+    },
+    {
+      "alias": "cef-004.b5",
+      "id": "dc24c0dc-e8dc-574b-b765-59436f7684de",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "Decision B, item 5",
+          "unit": "docs/architecture/adrs/cef/CEF-004-module-sidecar-agreement-check-and-default-configuration-merge.md"
+        }
+      ],
+      "strength": "MUST",
+      "summary": "CEF-004 Decision B, item 5. Combining this stage's civ4ml.ini with another producer's is the consumer's step under the manager's records (a section named twice across stages is a refusal naming both, never a silent choice); this record decides only what the producer guarantees: every section is unique, named for a staged module, and nothing else. The consumer's behaviour is civ4ml-manager's, not built here. The record holds the wording; this node is its commitment as a traceable element.",
+      "title": "CEF-004 B5: This repository merges only its own modules and guarantees unique, staged-module-named sections; combining producers' stages is the consumer's step"
+    },
+    {
+      "alias": "cef-004.a2",
+      "id": "f155d24b-e322-5d64-870f-d3b793057fe2",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "Decision A, item 2",
+          "unit": "docs/architecture/adrs/cef/CEF-004-module-sidecar-agreement-check-and-default-configuration-merge.md"
+        }
+      ],
+      "strength": "MUST",
+      "summary": "CEF-004 Decision A, item 2 (owner decision). Sidecars are installed beside their DLLs, ledgered and hashed, by the manager, the one installer of module files; the agent test harness installs nothing; stage.ini, MANIFEST.sha256 and civ4ml/civ4ml.ini are never installed. What this repository controls is listing the sidecar in the stage. The record holds the wording; this node is its commitment as a traceable element.",
+      "title": "CEF-004 A2: The sidecar is installed with its DLL by civ4ml-manager; this repository lists it in the stage"
+    }
+  ],
+  "rank": 0,
+  "references": [],
+  "schemaVersion": 1,
+  "title": "Requirements: the per-module metadata sidecar, its agreement check and the one-section-per-module default configuration merge (CEF-004)"
+}

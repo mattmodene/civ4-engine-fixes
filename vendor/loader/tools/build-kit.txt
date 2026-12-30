@@ -1,0 +1,98 @@
+# tools/build-kit.txt
+#
+# Purpose: the build kit (CML-005): the one list of the files a consumer repository vendors from this repository,
+#          each with its loader-relative path and its role. The first non-comment line is the kit version, an
+#          integer that starts at 1; it is raised in the same change that alters a listed file's meaning, adds a
+#          file or removes one, and it is not reset at a release. A file's role names the consumer step that
+#          uses it (CML-005 item 2): sdk (headers a module includes), build (the toolchain pin, make fragments and
+#          the runtime every DLL links), gate (a tool the consumer's `make check` runs), gate-fixture (an input or
+#          a self-test of a gate), signature-tool (what makes or reads hashed signatures and the generated table,
+#          lib/sigtable and mk/sigtable.mk included), fix-kit (sources linked into a fix module), test-kit (headers
+#          a consumer's native tests include), stage-lib (the staging shell library), pin-tool (what verifies the
+#          vendored copy, this list included). A gate's self-test is listed only when it runs from the listed files
+#          alone: `make selftest-build-kit` runs every listed tests/tools/test_*.py in a tree that holds the kit alone.
+#          `make build-kit` prints the list as the pin lines a consumer pastes into vendor/loader/pins.txt;
+#          `make check-build-kit` (part of `make check`) fails on a missing or untracked file, a duplicate, an
+#          unknown role or a listed source that reaches a file not listed here (tools/check-build-kit.py).
+#          The kit holds no signature or map (CML-005 item 6); the budget and allow-list files of a consumer
+#          stay its own (tools/size-budget.txt, tools/nobytes-digests.txt).
+# Authors: Matt Modene (@mattmodene)
+#
+# Line format: <loader-relative path>  <role>
+
+build-kit-version: 8
+
+sdk/civml_sdk.h  sdk
+sdk/civml_thiscall.h  sdk
+sdk/civml_hotpath.h  sdk
+sdk/civml_field.h  sdk
+
+toolchain.lock  build
+tools/toolchain.sh  build
+mk/common.mk  build
+mk/native-test-core.mk  build
+mk/sidecars.mk  build
+support/minicrt.cpp  build
+
+tools/check-imports.py  gate
+tools/pereader.py  gate
+tools/import-allowlist.txt  gate
+tools/check-size.sh  gate
+tools/check-no-ctors.py  gate
+tools/check-no-stl.py  gate
+tools/check-nobytes.py  gate
+tools/check-signatures.py  gate
+tools/check-pdb-requests.py  gate
+tools/check-memory.py  gate
+tools/check-sidecars.py  gate
+tools/sidecar-describe.cpp  gate
+tools/check-option-reads.py  gate
+tools/option-reads.cpp  gate
+tools/selftest-gates.sh  gate
+tests/sdk/check_exports.py  gate
+
+tests/gates/static_ctor.cpp  gate-fixture
+tests/gates/no_stl_bad.cpp  gate-fixture
+tests/gates/no_stl_good.cpp  gate-fixture
+tests/gates/placeholder.cpp  gate-fixture
+tests/tools/test_check_no_stl.py  gate-fixture
+tests/tools/test_check_imports.py  gate-fixture
+tests/tools/test_check_nobytes.py  gate-fixture
+tests/tools/test_check_signatures.py  gate-fixture
+tests/tools/test_check_memory.py  gate-fixture
+tests/tools/test_check_sidecars.py  gate-fixture
+tests/tools/test_check_option_reads.py  gate-fixture
+tests/tools/test_sidecar_corpus.py  gate-fixture
+tests/tools/sidecar-corpus-findings.txt  gate-fixture
+
+mk/fixkit.mk  fix-kit
+lib/fixkit/text.h  fix-kit
+lib/fixkit/fmath.h  fix-kit
+lib/fixkit/bytes.h  fix-kit
+lib/fixkit/mod_gate.h  fix-kit
+lib/fixkit/disable.h  fix-kit
+lib/fixkit/disable.cpp  fix-kit
+lib/fixkit/engine_call.h  fix-kit
+lib/fixkit/regcall.h  fix-kit
+lib/fixkit/regcall.cpp  fix-kit
+lib/fixkit/pe_text.h  fix-kit
+lib/fixkit/window_scan.h  fix-kit
+lib/fixkit/dllmain.cpp  fix-kit
+lib/maptable/maptable.h  fix-kit
+
+tools/hash-signature.py  signature-tool
+tools/gen-sigtable.py  signature-tool
+mk/sigtable.mk  signature-tool
+lib/sigtable/sigtable.h  signature-tool
+lib/sigtable/sigtable.cpp  signature-tool
+
+tests/native/testkit.h  test-kit
+tests/native/hotbudget.h  test-kit
+tests/fixkit/fakehost.h  test-kit
+
+tools/lib-stage.sh  stage-lib
+tools/lib-stage-atomic.sh  stage-lib
+tools/lib-safepath.sh  stage-lib
+
+tools/check-vendor.py  pin-tool
+tools/build-kit.txt  pin-tool

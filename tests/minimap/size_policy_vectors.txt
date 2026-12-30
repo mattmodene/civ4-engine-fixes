@@ -1,0 +1,42 @@
+# tests/minimap/size_policy_vectors.txt
+#
+# Purpose: the single source of the size plan (FIX-001 item 5) for tools that must state it without running the
+#          C++: a test driver outside this repository reads this file instead of keeping a copy of the policy. The C++ policy (modules/minimap/core/size_policy.cpp) is the authority: the minimap core
+#          suite (tests/minimap/test_size_policy.cpp) recomputes every line below with plan_texture and fails on any
+#          difference, so a change to the policy that is not followed here fails `make test`. Data only, no code.
+# Device:  the stock path's: an engine scale of 10, the device maximum 2048 by 2048, powers of two only.
+# Format:  one grid per line, eight whole numbers separated by spaces:
+#            grid_w grid_h scale block image_w image_h tex_w tex_h
+#          Blank lines and lines starting with # are ignored. A new grid is added by running the policy and
+#          writing the answer; never by computing it elsewhere.
+#
+# Stock sizes of Beyond the Sword (Duel to Huge) and the owner's 132x88 game
+40 24 10 1 400 240 512 256
+60 38 10 1 600 380 1024 512
+80 48 10 1 800 480 1024 512
+104 64 10 1 1040 640 2048 1024
+128 80 10 1 1280 800 2048 1024
+168 104 10 1 1680 1040 2048 2048
+132 88 10 1 1320 880 2048 1024
+# Tall, 204-row and 52,000-plot cases. FIX-001's five overlay-alignment marker sizes are 132x88 (above), 256x204 (below),
+# 400x128, 232x224 and 128x400 (the worked examples further down). The 232-wide 208, 300 and 400-row grids and 128x204 are policy
+# vectors for the tall and 204-row cases; 232x300 and 232x400 are over the 65,280-plot size known to fail in memory, so no save is made at them.
+232 208 8 1 1856 1664 2048 2048
+232 300 6 1 1392 1800 2048 2048
+232 400 5 1 1160 2000 2048 2048
+128 204 10 1 1280 2040 2048 2048
+256 204 8 1 2048 1632 2048 2048
+# The worked examples of FIX-001 item 5 (232x224 gets 8, 128x400 gets 5) and the wide mirror
+232 224 8 1 1856 1792 2048 2048
+128 400 5 1 640 2000 1024 2048
+400 128 5 1 2000 640 2048 1024
+# Around the stock cap (204 rows at scale 10) and the exact 2048 square
+232 204 8 1 1856 1632 2048 2048
+200 204 10 1 2000 2040 2048 2048
+200 208 9 1 1800 1872 2048 2048
+204 204 10 1 2040 2040 2048 2048
+256 256 8 1 2048 2048 2048 2048
+# The oracle-run save (208 wide, a multiple of 4 as the size probe needs: over 2048 at the engine's scale, and its oracle estimate stays under the 256 MiB bound)
+208 128 9 1 1872 1152 2048 2048
+# Block sampling: one texel per block of plots, scale 1 (beyond what one texel per plot fits in 2048)
+4096 100 1 2 2048 50 2048 64

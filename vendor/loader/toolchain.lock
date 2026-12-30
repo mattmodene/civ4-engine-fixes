@@ -1,0 +1,34 @@
+# toolchain.lock
+#
+# Purpose: the pinned build toolchain (CML-003 item 5). Data, not code: one
+#          `key=value` per line, one `[component]` block per pinned component,
+#          no variable expansion. Read by tools/toolchain.sh, which downloads
+#          the artifact from `url` into the ignored .toolchain/ directory and
+#          refuses to extract it unless its sha256 equals `sha256`.
+# Authors: Matt Modene (@mattmodene)
+#
+# A bump is its own change: edit the block, run `make toolchain`, run
+# `make check`, and record the old and new versions and the reason.
+#
+# Fields
+#   version       exact upstream release tag, never a floating channel
+#   host          the machine the artifact runs on (the build host, not the target)
+#   target        the triple the compiler is used for (CML-003 item 5)
+#   url           exact download location (GitHub releases of the upstream project only)
+#   release_date  date the upstream published the release (UTC)
+#   sha256        sha256 of the artifact as this project reviewed it
+#   hash_origin   computed-by-project: we hashed the downloaded file and found it
+#                 equal to the digest GitHub shows for the asset on the release
+#   source        the upstream release page the version was learned from
+#   archive_root  the single top-level directory inside the archive
+
+[llvm-mingw]
+version=20261117
+host=linux-x86_64
+target=i686-w64-mingw32
+url=https://github.com/mstorsjo/llvm-mingw/releases/download/20261117/llvm-mingw-20261117-ucrt-ubuntu-22.04-x86_64.tar.xz
+release_date=2026-11-18
+sha256=e7a15a49a2ea95e9f3d8a9d0cfabe5052a4b10fb4777cc54de5a8c27b64bb701
+hash_origin=computed-by-project
+source=https://github.com/mstorsjo/llvm-mingw/releases/tag/20261117
+archive_root=llvm-mingw-20261117-ucrt-ubuntu-22.04-x86_64

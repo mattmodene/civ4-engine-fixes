@@ -1,0 +1,10 @@
+# tools/import-allowlist-automation.txt
+#
+# Purpose: the imports the agent-automation DLL may have: NONE. It is checked by `make build-automation` instead of the loader's
+#          list (vendor/loader/tools/import-allowlist.txt), which includes GetProcAddress, GetModuleHandleW and LoadLibraryW, and
+#          with those a name built at run time could reach any exit call that tools/check-automation-no-exit.py cannot see in the
+#          source (CEF-005 item 14). The module reaches the loader through the HostApi and the system through nothing. An import
+#          added here is a reviewed change that says what needs it.
+# Authors: Matt Modene (@mattmodene)
+#
+# Format: `dllname functionname`, one pair per line (the loader's tools/check-imports.py). This file lists none.

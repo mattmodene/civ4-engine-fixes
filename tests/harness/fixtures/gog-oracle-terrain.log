@@ -1,0 +1,10 @@
+seq=0000000008 2026-12-02T06:24:18.806Z tid=328 INFO version config: found=1 enabled=1 errors=0 unknown_keys=0
+seq=0000000014 2026-12-02T06:24:18.811Z tid=328 INFO core mod: level=info module=minimap code-ready build=gog-4a0c27e6 sites=2 verified optional=9/9
+seq=0000000017 2026-12-02T06:24:18.811Z tid=328 INFO version lifecycle: phase=code-ready probe=caller-in-text
+seq=0000000024 2026-12-02T06:24:43.166Z tid=328 INFO core mod: level=info module=minimap create takes over grid=208x128 scale=9 engine-scale=10 texture=2048x2048 route=direct n=1
+seq=0000000025 2026-12-02T06:24:43.256Z tid=328 INFO core mod: level=info module=minimap fill drawn path=rendered image=1872x1152 rect=0,0-1872,1152
+seq=0000000026 2026-12-02T06:24:43.256Z tid=328 INFO core mod: level=info module=minimap CIV4CEF-TEST-FILL n=1 path=rendered rect=1872x1152 us=69903
+seq=0000000027 2026-12-02T06:24:43.491Z tid=328 INFO core mod: level=info module=minimap CIV4CEF-TEST-ORACLE oracle: stride=24 rows=48/48 samples=3744 failed=0 normal-samples=3744 max-normal-diff-micro=0 normal-mismatch=0 max-byte-diff=0 worst-x=0 worst-y=0 nonflat=733 h-min=0 h-max=147
+seq=0000000028 2026-12-02T06:24:48.299Z tid=328 INFO core mod: level=info module=minimap create takes over grid=208x128 scale=9 engine-scale=10 texture=2048x2048 route=direct n=2
+seq=0000000029 2026-12-02T06:24:48.320Z tid=328 INFO core mod: level=info module=minimap fill drawn path=partial image=1872x1152 rect=0,0-1872,1152
+seq=0000000030 2026-12-02T06:24:48.320Z tid=328 INFO core mod: level=info module=minimap CIV4CEF-TEST-FILL n=2 path=partial rect=1872x1152 us=18037

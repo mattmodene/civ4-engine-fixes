@@ -1,0 +1,54 @@
+# Build outputs
+build/
+stage/
+out/
+dist/
+*.o
+*.obj
+*.a
+*.lib
+*.dll
+*.exe
+*.map
+*.map.tmp-[0-9]*-[0-9]*
+.cache/
+__pycache__/
+
+# Never committed: game or mod binaries, dumps, decrypted code, PDB maps and raw signatures
+*.dmp
+*.mdmp
+*.pdb
+*.bin
+*.hex
+*.pdbmap
+*.symmap
+# Raw signatures stay ignored. Committed hashed signatures use the extension .sighash
+*.sig
+!*.sighash
+*.rawsig
+signatures.local/
+*.local
+.local/
+work/
+
+# Disassembly, text dumps, analysis databases, logs and backups of binaries
+*.asm
+*.lst
+*.disasm
+*.objdump
+*.hexdump
+*.idb
+*.i64
+*.til
+*.log
+*.orig
+*.bak
+
+# Fetched toolchain (vendor/loader/toolchain.lock; never committed)
+.toolchain/
+
+# Test fixtures that are logs of our own loader and module (text); the rule above is for run output.
+!tests/harness/fixtures/*.log
+
+# The agent test driver's own settings (paths of one machine); harness/local.ini.example is the committed template
+harness/local.ini

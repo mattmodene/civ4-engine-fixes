@@ -1,0 +1,16 @@
+verdict=ok
+module.format=1
+module.name=mini
+module.file=ok-default-order-65535.dll
+module.version=0.1.0
+module.abi_required=1.0
+module.title=Mini
+module.source=civ4-engine-fixes
+module.target_kind=exe
+module.effect=presentation
+module.state=none
+module.needs=python-ready
+module.mod_scope=any
+module.exe_builds=any
+module.capabilities=none
+module.default_order=65535

@@ -1,0 +1,15 @@
+verdict=ok
+module.format=1
+module.name=mini
+module.file=ok-capabilities-nine.dll
+module.version=0.1.0
+module.abi_required=1.0
+module.title=Mini
+module.source=civ4-engine-fixes
+module.target_kind=exe
+module.effect=presentation
+module.state=none
+module.needs=python-ready
+module.mod_scope=any
+module.exe_builds=any
+module.capabilities=cap-01/1,cap-02/1,cap-03/1,cap-04/1,cap-05/1,cap-06/1,cap-07/1,cap-08/1,cap-09/1

@@ -1,0 +1,230 @@
+# tests/harness/game-api.txt
+#
+# The game's Python names the harness's in-game scripts use: names, argument counts and returned classes only, no source. The offline tests hold
+# every script to this list (tests/harness/test_game_api.py); tools/check-game-api.py holds the list to the mod's published source and is run by
+# hand when a name is added or the mod is updated. Last held to: Caveman2Cosmos dab4823fe466 (2026-12-01).
+#
+#   CLASS METHOD ARGUMENTS [RETURNS]   ARGUMENTS: a count, or the fewest-most where defaults may be left out; RETURNS: the class of the object, or
+#                                      A,B for a tuple; nothing, or - in a tuple, for a plain value (a number, a string, a list of them)
+#   enum NAME VALUE...
+#   function NAME ARGUMENTS            bound by the AgentRepl console itself, not by the game
+#   module MODULE FUNCTION ARGUMENTS   a function of a Python module of a mod or package outside the game
+#   engine NAME...                     classes and constants of the game's executable: no source shows them, only the mod's own use of them
+#   live CLASS.METHOD...               engine names the mod does not use either: the running game listed each on its class (2026-12-16)
+# Authors: Matt Modene (@mattmodene)
+
+engine CyCamera CyDiplomacy CyEngine CyInterface CyPopup CyPopupInfo CyPythonMgr CyUserProfile InterfaceVisibility
+live CyCamera.GetBasePitch CyCamera.GetBaseTurn CyCamera.SetBasePitch CyCamera.SetBaseTurn CyCamera.isMoving CyCamera.setOrthoCamera
+live CyEngine.setFogOfWar CyInterface.exitingToMainMenu CyInterface.isYieldVisibleMode CyInterface.selectUnit CyInterface.setShowInterface
+live CyInterface.isScreenUp CyInterface.toggleYieldVisibleMode
+
+function automationStage 1
+# the project framework's functions that the replay asks (civ4-great-projects civgp_c2c_replaytext); not the game's, so no source check reads it
+module civgp_c2c_replaytext project_lines 0
+module civgp_c2c_replaytext project_detail_lines 0
+# the framework's own functions the replay's planted project control calls (replay_dump.PLANT_PROJECT)
+module civgp_c2c_storage live_session 0
+module civgp_core_progress work_needed 1
+module civgp_core_progress add_work 6
+function clock 0
+
+CvBonusInfo getType 0
+
+CvClimateInfo getType 0
+
+CvEraInfo getType 0
+
+CvFeatureInfo getType 0
+
+CvGameSpeedInfo getType 0
+
+CvHandicapInfo getType 0
+
+CvImprovementInfo getType 0
+
+CvRouteInfo getType 0
+
+CvSeaLevelInfo getType 0
+
+CvTechInfo getFirstFreeTechs 0
+CvTechInfo getType 0
+
+CvTerrainInfo getType 0
+
+CvWorldInfo getType 0
+
+CyCamera GetBasePitch 0
+CyCamera GetBaseTurn 0
+CyCamera GetZoom 0
+CyCamera JustLookAt 1
+CyCamera SetBasePitch 1
+CyCamera SetBaseTurn 1
+CyCamera SetZoom 1
+CyCamera isMoving 0
+CyCamera setOrthoCamera 1
+
+CyCity getID 0
+CyCity getName 0
+CyCity getOrderQueueLength 0
+CyCity getOwner 0
+CyCity getPopulation 0
+CyCity getProductionProgress 0
+CyCity getX 0
+CyCity getY 0
+CyCity isProductionAutomated 0
+CyCity setProductionAutomated 1
+
+CyEngine isGlobeviewUp 0
+CyEngine setFogOfWar 1
+
+CyGame canRegenerateMap 0
+CyGame countCivPlayersEverAlive 0
+CyGame getAIAutoPlay 1
+CyGame getActivePlayer 0
+CyGame getActiveTeam 0
+CyGame getGameSpeedType 0
+CyGame getGameTurn 0
+CyGame getHandicapType 0
+CyGame getStartEra 0
+CyGame isDebugMode 0
+CyGame isHotSeat 0
+CyGame isNetworkMultiPlayer 0
+CyGame isOption 1
+CyGame isPbem 0
+CyGame regenerateMap 0
+CyGame saveGame 1
+CyGame setAIAutoPlay 2
+CyGame setOption 2
+CyGame toggleDebugMode 0
+
+CyGlobalContext getBonusInfo 1 CvBonusInfo
+CyGlobalContext getClimateInfo 1 CvClimateInfo
+CyGlobalContext getEraInfo 1 CvEraInfo
+CyGlobalContext getFeatureInfo 1 CvFeatureInfo
+CyGlobalContext getGame 0 CyGame
+CyGlobalContext getGameSpeedInfo 1 CvGameSpeedInfo
+CyGlobalContext getHandicapInfo 1 CvHandicapInfo
+CyGlobalContext getImprovementInfo 1 CvImprovementInfo
+CyGlobalContext getInfoTypeForString 1-2
+CyGlobalContext getMAX_PLAYERS 0
+CyGlobalContext getMap 0 CyMap
+CyGlobalContext getNumBonusInfos 0
+CyGlobalContext getNumBuildingInfos 0
+CyGlobalContext getNumFeatureInfos 0
+CyGlobalContext getNumImprovementInfos 0
+CyGlobalContext getNumRouteInfos 0
+CyGlobalContext getNumTechInfos 0
+CyGlobalContext getNumTerrainInfos 0
+CyGlobalContext getPlayer 1 CyPlayer
+CyGlobalContext getRouteInfo 1 CvRouteInfo
+CyGlobalContext getSeaLevelInfo 1 CvSeaLevelInfo
+CyGlobalContext getTeam 1 CyTeam
+CyGlobalContext getTechInfo 1 CvTechInfo
+CyGlobalContext getTerrainInfo 1 CvTerrainInfo
+CyGlobalContext getWorldInfo 1 CvWorldInfo
+
+CyInterface clearSelectionList 0
+CyInterface exitingToMainMenu 2
+CyInterface getHeadSelectedUnit 0 CyUnit
+CyInterface getLengthSelectionList 0
+CyInterface getShowInterface 0
+CyInterface isInMainMenu 0
+CyInterface isScreenUp 1
+CyInterface isYieldVisibleMode 0
+CyInterface selectUnit 4
+CyInterface setShowInterface 1
+CyInterface toggleYieldVisibleMode 0
+
+CyMap getClimate 0
+CyMap getCustomMapOption 1
+CyMap getGridHeight 0
+CyMap getGridWidth 0
+CyMap getMapScriptName 0
+CyMap getNumCustomMapOptions 0
+CyMap getSeaLevel 0
+CyMap getWorldSize 0
+CyMap isWrapX 0
+CyMap isWrapY 0
+CyMap numPlots 0
+CyMap plot 2 CyPlot
+CyMap plotByIndex 1 CyPlot
+
+CyPlayer canResearch 3
+CyPlayer firstCity 1 CyCity,-
+CyPlayer firstUnit 1 CyUnit,-
+CyPlayer getCapitalCity 0 CyCity
+CyPlayer getCurrentResearch 0
+CyPlayer getID 0
+CyPlayer getNumCities 0
+CyPlayer getNumUnits 0
+CyPlayer getTeam 0
+CyPlayer getUnit 1 CyUnit
+CyPlayer initUnit 5 CyUnit
+CyPlayer isAlive 0
+CyPlayer isEverAlive 0
+CyPlayer isHuman 0
+CyPlayer isMinorCiv 0
+CyPlayer isNPC 0
+CyPlayer nextCity 2 CyCity,-
+CyPlayer nextUnit 2 CyUnit,-
+CyPlayer pushResearch 2
+
+CyPlot getBonusType 1
+CyPlot getFeatureType 0
+CyPlot getImprovementType 0
+CyPlot getLatitude 0
+CyPlot getNumUnits 0
+CyPlot getOwner 0
+CyPlot getPlotType 0
+CyPlot getPoint 0
+CyPlot getRouteType 0
+CyPlot getTerrainType 0
+CyPlot isNOfRiver 0
+CyPlot isPeak 0
+CyPlot isRevealed 2
+CyPlot isStartingPlot 0
+CyPlot isVisible 2
+CyPlot isWOfRiver 0
+CyPlot isWater 0
+CyPlot setRevealed 4
+CyPlot setTerrainType 3
+
+CyPythonMgr allowDefaultImpl 0
+
+CySelectionGroup canStartMission 5
+CySelectionGroup getActivityType 0
+CySelectionGroup getLengthMissionQueue 0
+CySelectionGroup getNumUnits 0
+CySelectionGroup pushMission 9
+CySelectionGroup setActivityType 1
+
+CyTeam getResearchCost 1
+
+CyUnit getDamage 0
+CyUnit getFortifyTurns 0
+CyUnit getGroup 0 CySelectionGroup
+CyUnit getID 0
+CyUnit getMoves 0
+CyUnit getOwner 0
+CyUnit getUnitType 0
+CyUnit getX 0
+CyUnit getY 0
+CyUnit isFound 0
+CyUnit plot 0 CyPlot
+
+CyUserProfile getAntiAliasing 0
+CyUserProfile getAntiAliasingMaxMultiSamples 0
+CyUserProfile getResolution 0
+CyUserProfile getResolutionMaxModes 0
+CyUserProfile getResolutionString 1
+CyUserProfile setAntiAliasing 1
+CyUserProfile setResolution 1
+
+enum ActivityTypes ACTIVITY_AWAKE ACTIVITY_SLEEP
+enum DirectionTypes DIRECTION_SOUTH
+enum GameOptionTypes GAMEOPTION_NO_CITY_RAZING GAMEOPTION_NO_EVENTS
+enum InterfaceVisibility INTERFACE_HIDE_ALL
+enum MissionAITypes NO_MISSIONAI
+enum MissionTypes MISSION_FORTIFY MISSION_SLEEP
+enum PlotTypes PLOT_HILLS PLOT_LAND PLOT_OCEAN PLOT_PEAK
+enum UnitAITypes NO_UNITAI

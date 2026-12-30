@@ -1,0 +1,9 @@
+# adapters/c2c/latitude/c2c-latitude.pdb-requests.txt
+#
+# The names the Caveman2Cosmos latitude adapter looks up in the user's PDB map (HOOK-004 in civ4-mod-loader): the plot's
+# signed-minutes function, by its decorated name, and the plot's row member. Names only, never an address or an offset.
+# `make stage-play` stages this file as tools/pdb-requests/c2c-latitude.txt, where civ4ml-manager reads it; it is never
+# installed into a game folder.
+# Authors: Matt Modene (@mattmodene)
+?getLatitudeMinutes@CvPlot@@QBEHXZ
+field CvPlot::m_iY

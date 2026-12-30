@@ -1,0 +1,3 @@
+verdict=reject
+reason=bad-target-kind
+line=9

@@ -1,0 +1,30 @@
+{
+  "alias": "civ4-engine-fixes",
+  "base": "../../..",
+  "decisionRecords": [
+    "docs/architecture/adrs"
+  ],
+  "id": "fcbda3c5-ca18-49ce-96af-b028b9827858",
+  "layers": [
+    "00-req-cef-adapters.layer.json",
+    "00-req-cef-automation.layer.json",
+    "00-req-cef-harness.layer.json",
+    "00-req-cef-module-layout.layer.json",
+    "00-req-cef-sidecar-merge.layer.json",
+    "00-req-cef-state.layer.json",
+    "00-req-cef-test-stage.layer.json",
+    "00-req-fix-latitude.layer.json",
+    "00-req-fix-minimap.layer.json",
+    "00-req-fix-pak.layer.json",
+    "10-decisions.layer.json",
+    "10-design-cef-framework.layer.json",
+    "10-design-fixes.layer.json",
+    "20-impl-cef-build.layer.json",
+    "20-impl-cef-minimap-shell.layer.json",
+    "20-impl-fix-latitude.layer.json",
+    "20-impl-fix-minimap.layer.json",
+    "20-impl-fix-pak.layer.json"
+  ],
+  "schemaVersion": 1,
+  "title": "civ4-engine-fixes: decisions, requirements and design"
+}

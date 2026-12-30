@@ -1,0 +1,16 @@
+verdict=ok
+module.format=2
+module.name=mini
+module.file=confirmed-builds-several-in-order.dll
+module.version=0.1.0
+module.abi_required=1.0
+module.title=Mini
+module.source=civ4-engine-fixes
+module.target_kind=mod-dll
+module.effect=presentation
+module.state=none
+module.needs=python-ready
+module.mod_scope=any
+module.exe_builds=any
+module.capabilities=none
+module.confirmed_builds=0123abcd-4567-89ab-cdef-0123456789ab-0,0123abcd-4567-89ab-cdef-0123456789ab-1,0123abcd-4567-89ab-cdef-0123456789ab-10,0123abcd-4567-89ab-cdef-0123456789ab-2,0123abcd-4567-89ab-cdef-0123456789ac-1

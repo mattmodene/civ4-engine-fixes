@@ -1,0 +1,472 @@
+{
+  "alias": "impl-fix-minimap",
+  "edges": [],
+  "id": "e80d3b7b-f224-5976-bd33-6c2b85952c5a",
+  "kind": "Implementation",
+  "nodes": [
+    {
+      "alias": "impl.minimap-fill-trace",
+      "id": "073a152c-f0e2-58ca-88d8-f680722cf2c2",
+      "kind": "Implementation",
+      "locations": [
+        {
+          "path": "modules/minimap/core/fill_trace.h"
+        },
+        {
+          "path": "modules/minimap/core/fill_trace.cpp"
+        },
+        {
+          "path": "tests/minimap/test_fill_trace.cpp"
+        }
+      ],
+      "provenance": [
+        {
+          "ref": "The direct fill callers and the renderer reset, for automation (2026-12-14)",
+          "unit": "docs/minimap-engine-findings.md"
+        }
+      ],
+      "summary": "Logs every call of the engine's fill (the caller's return RVA, whether the engine's create is on the stack, the raw shade word, the raw rectangle and the terrain's vertex counts) and the state of the device texture behind the minimap texture (renderer data, device texture pointer, device size, fallback flag) after each create and at each fill, with a re-log when the device pointer changes or after a long gap. Every read is guarded and a failed one logs unreadable. Compiled only under the test-build define; the release gate fails any DLL holding the CIV4CEF-TEST-TRACE marker (tools/stagelib.py ORACLE_NEEDLES). The device-reset trace was part of this node until it was moved out of the minimap test build into its own test-only module (impl.reset-trace-module), so the minimap test build holds the oracle and the fill trace only.",
+      "title": "Minimap fill and texture traces, test builds only (FIX-001 ledger row 15)"
+    },
+    {
+      "alias": "impl.minimap-oracle",
+      "id": "21d70d17-a065-52dc-9dbf-1dfe4346826c",
+      "kind": "Implementation",
+      "locations": [
+        {
+          "path": "modules/minimap/core/oracle.h"
+        },
+        {
+          "path": "modules/minimap/core/oracle.cpp"
+        },
+        {
+          "path": "modules/minimap/core/oracle_engine.h"
+        },
+        {
+          "path": "modules/minimap/core/oracle_engine.cpp"
+        },
+        {
+          "path": "tools/check-no-oracle.py"
+        },
+        {
+          "path": "mk/oracle.mk"
+        },
+        {
+          "path": "modules/minimap/module.mk"
+        },
+        {
+          "path": "tests/gates_oracle_fixture.cpp"
+        },
+        {
+          "path": "tests/minimap/test_oracle.cpp"
+        }
+      ],
+      "summary": "A strided comparison of two texel sources reporting the largest difference before quantisation (normal components, in millionths) and after it (bytes), plus how many normals were compared, how many differ by more than a fixed tolerance, how many engine normals are not straight up, the range of the height array, and the stride and phase coverage of the walk. Unit-tested with fake sources. The engine side calls the engine's own terrain sampler through a verified window and its normal-cache builder through the register-call shim, then releases the cache; the module's own side is the lightmap core's texel_normal, computed from the height bytes alone, so the two stay independent. The stride is raised from the configured one until the whole grid fits a fixed sample cap, so the walk always spans the image, and, when the terrain's vertex-cell counts are known, is raised to one coprime to the reduced denominator of cells over image width, so the sampled columns and rows reach the whole range of positions inside a vertex cell (the phase-x and phase-y report, in sixteenths) and the bilinear blend is exercised. Compiled only under the test-build define, which a release never sets; a gate in make gates fails any built DLL holding its marker or log strings, proved on a deliberately oracle-bearing DLL. It writes nothing into the engine beyond the cache it builds and frees.",
+      "title": "Minimap test-build-only oracle and its release gate (FIX-001 Recommended Design part 6)"
+    },
+    {
+      "alias": "impl.minimap-build-gates",
+      "id": "367876e1-14a8-530b-aa36-067d1179eb34",
+      "kind": "Implementation",
+      "locations": [
+        {
+          "path": "modules/minimap/core/build_gates.h"
+        },
+        {
+          "path": "modules/minimap/core/build_gates.cpp"
+        },
+        {
+          "path": "modules/minimap/core/shell.h"
+        },
+        {
+          "path": "modules/minimap/core/shell.cpp"
+        },
+        {
+          "path": "modules/minimap/minimap.ini"
+        },
+        {
+          "path": "tests/minimap/test_build_gates.cpp"
+        },
+        {
+          "path": "vendor/loader/tests/fixkit/fakehost.h"
+        }
+      ],
+      "summary": "The gate of each build lives in one recorded table with four slots per build: the create and fill detours (mandatory) and two optional groups, the direct create and the oracle. The module enables only where create and fill are both lifted, and otherwise places no detour and disables whole with one logged reason: gate-unmet, unknown-build or explicit-setting. Both the GOG and the Steam build have all four slots lifted, so Steam is enabled by default; each optional group is all or none per build and a miss there is the scale route or no oracle, never a disable. The player key allow-unconfirmed-build only enables a build whose entry needs it and never lifts a gate. Table-driven native tests over every combination.",
+      "title": "Minimap per-build gate: one recorded table, all-or-nothing enable (FIX-001 Recommended Design opening; CML-004, HOOK-002)"
+    },
+    {
+      "alias": "impl.minimap-size-policy",
+      "id": "6641e658-428b-5aaa-9f72-1aba8f76bcba",
+      "kind": "Implementation",
+      "locations": [
+        {
+          "path": "modules/minimap/core/size_policy.h"
+        },
+        {
+          "path": "modules/minimap/core/size_policy.cpp"
+        },
+        {
+          "path": "tests/minimap/test_size_policy.cpp"
+        },
+        {
+          "path": "tests/minimap/size_policy_vectors.txt"
+        }
+      ],
+      "summary": "Portable code with no platform header. It picks the largest whole number of texels per plot, no more than the engine's own, for which the power-of-two-rounded texture stays within the budget, including the hard memory ceiling of 64 MiB (FIX-001 item 5). Tested natively under ASan and UBSan.",
+      "title": "Minimap texture size policy (FIX-001 item 5)"
+    },
+    {
+      "alias": "impl.overlay-alignment-tool",
+      "id": "6c3164f8-e82f-5395-86c7-739637ed7c43",
+      "kind": "Implementation",
+      "locations": [
+        {
+          "path": "tools/check-overlay-alignment.py"
+        },
+        {
+          "path": "tests/tools/test_check_overlay_alignment.py"
+        },
+        {
+          "path": "mk/overlay-test.mk"
+        }
+      ],
+      "summary": "Offline analysis for FIX-001's deterministic overlay-alignment test. It reads the marker list (which carries the geometry), the map and the placement, then decides whether the minimap overlay lines up with the drawn grid, and reports clutter as inconclusive rather than as a pass. It reads files only, attaches to no process and runs under make test-overlay.",
+      "title": "Overlay-alignment analysis tool (FIX-001 deterministic overlay-alignment test)"
+    },
+    {
+      "alias": "impl.minimap-takeover",
+      "id": "7c931139-8945-5418-b19d-8afccab4aa34",
+      "kind": "Implementation",
+      "locations": [
+        {
+          "path": "modules/minimap/core/takeover.h"
+        },
+        {
+          "path": "modules/minimap/core/takeover.cpp"
+        },
+        {
+          "path": "modules/minimap/core/pixel_buffer.h"
+        },
+        {
+          "path": "modules/minimap/core/pixel_buffer.cpp"
+        },
+        {
+          "path": "modules/minimap/core/mod_exports.h"
+        },
+        {
+          "path": "modules/minimap/core/mod_exports.cpp"
+        },
+        {
+          "path": "modules/minimap/engine_glue.h"
+        },
+        {
+          "path": "modules/minimap/engine_glue.cpp"
+        },
+        {
+          "path": "modules/minimap/module.cpp"
+        },
+        {
+          "path": "modules/minimap/module.mk"
+        },
+        {
+          "path": "tools/size-budget.txt"
+        },
+        {
+          "path": "tests/minimap/test_takeover.cpp"
+        },
+        {
+          "path": "tests/minimap/test_pixel_buffer.cpp"
+        },
+        {
+          "path": "tests/minimap/fake_buffer.h"
+        },
+        {
+          "path": "tests/minimap/fake_data.h"
+        },
+        {
+          "path": "tests/minimap/host_glue.cpp"
+        },
+        {
+          "path": "tests/minimap/host_glue.h"
+        },
+        {
+          "path": "tests/minimap/test_module.cpp"
+        },
+        {
+          "path": "tests/loader-hosted/test_loader_hosted.cpp"
+        }
+      ],
+      "summary": "The two function-entry replacements, registered through the loader's detour primitive and claimed by its claim table (no hooking code of the module's own). Create: a grid that fits the stock texture passes through unchanged; a larger grid takes one of two routes. On a build whose direct window group verified, the direct route makes the planned texture itself (impl.minimap-direct-create), up to a fixed 4096 limit; otherwise the scale route writes the planned whole scale into the engine's scale global by compare-and-swap before the engine's own create runs, and restores it when a later grid fits and at shutdown. A failure before that write, or a plan beyond what the chosen route can make, takes the stock path with one logged line. Each create line names the route and a running count. Fill: the engine's pixel buffer is checked to be exactly the planned one (one level and layer, 3 or 4 bytes a texel, the allocator's layout, writable) and the lightmap is written through the cache into the rectangle, RGB order, byte 3 untouched, one revision bump per completed fill; the shade flag draws with no shadow and logs once; any failure is blank-safe and logged and the stock fill is never the fallback. Per-fill log lines are a sample of the first few fills, with one line announcing the cap. The grid size is read through four exported accessors of the mod DLL, resolved at gamedll-ready. Engine words are read through the shared read_engine_word of the engine-inputs unit. The real memory view, allocator and timer are the system calls of engine_glue.cpp. Test builds add a per-fill timing line. Tested natively against a fake engine and, for the loader-hosted path, against the loader's own core.",
+      "title": "Minimap create and fill takeover, pixel-buffer check and mod-export grid reader (FIX-001 items 4, 5 and 8)"
+    },
+    {
+      "alias": "impl.minimap-direct-create",
+      "id": "7d5c93d6-19e1-5b6e-8b91-195cf903fd63",
+      "kind": "Implementation",
+      "locations": [
+        {
+          "path": "modules/minimap/core/direct_create.h"
+        },
+        {
+          "path": "modules/minimap/core/direct_create.cpp"
+        },
+        {
+          "path": "tests/minimap/test_direct_create.cpp"
+        },
+        {
+          "path": "tests/minimap/fake_direct.h"
+        }
+      ],
+      "summary": "Portable unit that makes the planned texture itself with the engine's own routines instead of running the engine's create at a changed scale. follow_direct reads the operands the direct create needs from the live bytes of the verified create-tail, texture-wrap and texture-manager windows (never a hard-coded address) and cross-checks every call target and the terrain global against the windows verified for the callees; an operand that is not a wildcard of its window, lies outside the exe image or disagrees with a verified callee is a named refusal and the direct path stays unbound. direct_make is the engine's create tail with the wrap split into its three calls, so a null from the texture factory is a refusal and not a crash; every refusal releases what it made and leaves the holder as found. All engine memory goes through injected views and every engine call through an injected call table, so the unit has no platform header and no hooking code. The path is optional per build: the direct window group enables only if all its windows verify, otherwise the scale route runs. Tested natively against a fake engine.",
+      "title": "Minimap direct texture create (FIX-001 items 4, 5 and 11)"
+    },
+    {
+      "alias": "impl.minimap-engine-inputs",
+      "id": "93efe8cc-5ed1-55ad-a408-35710fb9e9a3",
+      "kind": "Implementation",
+      "locations": [
+        {
+          "path": "modules/minimap/core/engine_inputs.h"
+        },
+        {
+          "path": "modules/minimap/core/engine_inputs.cpp"
+        },
+        {
+          "path": "modules/minimap/core/lightmap_checks.cpp"
+        },
+        {
+          "path": "modules/minimap/core/shell.h"
+        },
+        {
+          "path": "modules/minimap/core/shell.cpp"
+        },
+        {
+          "path": "tests/minimap/test_engine_inputs.cpp"
+        },
+        {
+          "path": "tests/minimap/fake_engine.h"
+        },
+        {
+          "path": "vendor/loader/tests/fixkit/fakehost.h"
+        }
+      ],
+      "summary": "Finds the terrain-graphics global and the scale global from the two operands the published fill window already masks, read from the bytes of the window the loader matched (never a hard-coded address), then reads the terrain geometry, the three sun vectors and the height array through a view of engine memory (a page query in the module, a fake image in tests). Every structural check is its own logged refusal word; a refusal gives one ERROR line and no partial output. Reads only. Called by the takeover at each create (the globals and the scale) and fill (the inputs). It also provides read_engine_word, the one checked read of a 32-bit engine word that the pixel-buffer check, the takeover and the direct create share.",
+      "title": "Minimap engine inputs from the masked operands of the fill window (FIX-001 parts 1, 2 and 4)"
+    },
+    {
+      "alias": "impl.minimap-probe",
+      "id": "d02a0ea8-53e5-5c28-9998-47a9cbfbcff9",
+      "kind": "Implementation",
+      "locations": [
+        {
+          "path": "modules/minimap/core/probe.h"
+        },
+        {
+          "path": "modules/minimap/core/probe.cpp"
+        },
+        {
+          "path": "tests/minimap/test_probe.cpp"
+        },
+        {
+          "path": "tests/minimap/bench_probe_scan.cpp"
+        }
+      ],
+      "summary": "Finds where each published direct-create and oracle window lies in a build that has none recorded, from the running process, by the loader's own read-only hash match over the in-memory code section; counts the hits, keeps the first, then follows the call targets of the matched windows and reports whether each target is the address another window matched at. It logs only window names, addresses and counts, writes nothing, calls nothing in the engine and attaches to nothing. It runs only when the player's probe-scan option is true (a cheaper aligned or anchored scan) or full (every offset). Compiled only under the test-build define; the release gate fails any DLL holding its marker or log words.",
+      "title": "Minimap window probe, test builds only (FIX-001 items 12 and 13)"
+    },
+    {
+      "alias": "impl.minimap-lightmap-core",
+      "id": "da5578e3-97c4-5203-aced-98c081570945",
+      "kind": "Implementation",
+      "locations": [
+        {
+          "path": "modules/minimap/core/lightmap.h"
+        },
+        {
+          "path": "modules/minimap/core/lightmap.cpp"
+        },
+        {
+          "path": "modules/minimap/core/lightmap_checks.cpp"
+        },
+        {
+          "path": "modules/minimap/core/lightmap_cache.h"
+        },
+        {
+          "path": "modules/minimap/core/lightmap_cache.cpp"
+        },
+        {
+          "path": "vendor/loader/lib/fixkit/fmath.h"
+        },
+        {
+          "path": "vendor/loader/lib/fixkit/bytes.h"
+        },
+        {
+          "path": "tests/minimap/test_lightmap.cpp"
+        },
+        {
+          "path": "tests/minimap/lightmap_oracle.h"
+        },
+        {
+          "path": "tests/minimap/test_lightmap_cache.cpp"
+        },
+        {
+          "path": "tests/minimap/test_core_grids.cpp"
+        },
+        {
+          "path": "tests/minimap/test_core_suite.cpp"
+        },
+        {
+          "path": "tests/minimap/suite.h"
+        },
+        {
+          "path": "modules/minimap/module.mk"
+        },
+        {
+          "path": "mk/gates.mk"
+        },
+        {
+          "path": "vendor/loader/mk/fixkit.mk"
+        }
+      ],
+      "summary": "Portable code with no platform header: the engine's sun-lightmap maths over a height array, rendered in 256-column blocks with no normals array, bit-identical to the proven reference maths (pinned by golden image hashes), and a one-block cache that skips an unchanged fill through an injected allocator and draws a sub-rectangle of the image (a copy of only that rectangle). Built as the library minimap-lightmap, linked into minimap.dll and called by the takeover's fill, with the allocator being the system page allocator through engine_glue; released at shutdown. In test builds only, texel_normal gives the module's own interpolated normal for one texel from the height bytes alone, by the render's own steps, for the oracle. Tested under ASan and UBSan and, with no sanitizer, at -O2 and -Os.",
+      "title": "Minimap lightmap core and change-skipping cache (FIX-001 parts 3 and 5)"
+    },
+    {
+      "alias": "impl.reset-trace-module",
+      "id": "f569226b-3ab0-5d20-b5ae-b2a20033324a",
+      "kind": "Implementation",
+      "locations": [
+        {
+          "path": "modules/reset-trace/module.cpp"
+        },
+        {
+          "path": "modules/reset-trace/module.mk"
+        },
+        {
+          "path": "modules/reset-trace/reset-trace.ini"
+        },
+        {
+          "path": "modules/reset-trace/test/reset-trace.module.ini"
+        },
+        {
+          "path": "modules/reset-trace/core/reset_trace.h"
+        },
+        {
+          "path": "modules/reset-trace/core/reset_trace.cpp"
+        },
+        {
+          "path": "vendor/loader/lib/fixkit/window_scan.h"
+        },
+        {
+          "path": "mk/reset-trace-sigtable.mk"
+        },
+        {
+          "path": "signatures/exe-gog-4a0c27e6/testbuild-trace-recreate.sighash"
+        },
+        {
+          "path": "tools/stage-manifest-test.txt"
+        },
+        {
+          "path": "tests/reset-trace/test_reset_trace.cpp"
+        },
+        {
+          "path": "tests/reset-trace/test_module.cpp"
+        },
+        {
+          "path": "tests/loader-hosted/test_reset_trace.cpp"
+        }
+      ],
+      "provenance": [
+        {
+          "ref": "The direct fill callers and the renderer reset, for automation (2026-12-14)",
+          "unit": "docs/minimap-engine-findings.md"
+        }
+      ],
+      "summary": "A test-only module (modules/reset-trace, DLL reset-trace.dll) that detours the entry of the renderer's Recreate (thiscall, no stack argument, bool result; the address is in docs/minimap-engine-findings.md [binary: GOG exe]; window testbuild-trace-recreate) through the loader's detour primitive and logs CIV4CEF-TEST-TRACE reset n=N at=enter|exit around each call. Built only by make build TEST_BUILD=1, staged only by make stage-test in the kind=test stage and listed only by a purpose=test profile (CEF-006); the release tooling refuses it (the ORACLE_NEEDLES ' reset n=', 'CIV4CEF-TEST-TRACE' and 'testbuild-', with selftest-oracle-gate plants). It has its own exe plan, so a refused detour or a missing window affects this module only and never the minimap fix. It locates Recreate by its own one-window compile-in table on GOG (verified at its RVA) and by a run-time hashed-window scan of the exe .text on Steam, through the kit's vendor/loader/lib/fixkit/window_scan.h, the scan the automation module shares. A detour is registered in module_init and the exe verifies only from code-ready, so the module declares needs=after-code-ready (the loader's needs bit 0x40 of ABI 1.2, so abi_required=1.2; owner decision 2026-12-14): the loader holds it until code-ready and starts it there, with or without a mod DLL, where the scan precedes the registration and the loader applies the exe plan at once. It is no adapter: it has no mod-DLL write permission (a mod-DLL scan verify or window detour is CIVML_ERR_NOT_PERMITTED) and does not depend on a mod DLL loading. check-sidecars refuses after-code-ready beside mod-adapter or identities and below ABI 1.2. A missing or ambiguous window, or a refused registration, is one WARN line and the module idles. Tested natively, against the loader's own module host (test-loader-hosted-reset-trace: held then started with no mod DLL, refused mod-DLL writes), and in the test stage checks (selftest-stage-test, check-test-stage). [inferred] that Steam's function entries are 16-aligned; the Steam match is a live observation.",
+      "title": "Reset-trace test module: device-reset trace with its own exe plan, test builds only (FIX-001 ledger row 24)"
+    }
+  ],
+  "rank": 20,
+  "references": [
+    {
+      "from": "6641e658-428b-5aaa-9f72-1aba8f76bcba",
+      "id": "00dae2ff-56e1-5c75-b08d-52ae4c4e0c91",
+      "kind": "Implements",
+      "to": "4be4de13-cbf0-5d39-aaf4-3b1db8796d12"
+    },
+    {
+      "from": "073a152c-f0e2-58ca-88d8-f680722cf2c2",
+      "id": "17824807-2f30-5556-94c3-2ce9336a7801",
+      "kind": "Implements",
+      "to": "a51b7632-8fee-5063-9deb-b041e69e177c"
+    },
+    {
+      "from": "93efe8cc-5ed1-55ad-a408-35710fb9e9a3",
+      "id": "4b23112f-3f74-5f9d-a282-c30fd22f2530",
+      "kind": "Implements",
+      "to": "4be4de13-cbf0-5d39-aaf4-3b1db8796d12"
+    },
+    {
+      "from": "7c931139-8945-5418-b19d-8afccab4aa34",
+      "id": "6acb8a24-9041-5b24-a70b-63a510abee51",
+      "kind": "Implements",
+      "to": "4be4de13-cbf0-5d39-aaf4-3b1db8796d12"
+    },
+    {
+      "from": "7c931139-8945-5418-b19d-8afccab4aa34",
+      "id": "73bfd68c-7bb1-5fa6-9c78-43641102fa90",
+      "kind": "Implements",
+      "to": "a51b7632-8fee-5063-9deb-b041e69e177c"
+    },
+    {
+      "from": "f569226b-3ab0-5d20-b5ae-b2a20033324a",
+      "id": "7bcc0ece-a31c-57a4-93a0-fde783338d2c",
+      "kind": "Implements",
+      "to": "a51b7632-8fee-5063-9deb-b041e69e177c"
+    },
+    {
+      "from": "21d70d17-a065-52dc-9dbf-1dfe4346826c",
+      "id": "a8bab798-52d9-50d9-b0a5-0f31ee599a6f",
+      "kind": "Implements",
+      "to": "4be4de13-cbf0-5d39-aaf4-3b1db8796d12"
+    },
+    {
+      "from": "367876e1-14a8-530b-aa36-067d1179eb34",
+      "id": "ad5b08d5-4bba-5ab5-b6c5-632935641c75",
+      "kind": "Implements",
+      "to": "a51b7632-8fee-5063-9deb-b041e69e177c"
+    },
+    {
+      "from": "7d5c93d6-19e1-5b6e-8b91-195cf903fd63",
+      "id": "b3ca2eb5-b5dd-5d52-b8cb-9deae601b268",
+      "kind": "Implements",
+      "to": "4be4de13-cbf0-5d39-aaf4-3b1db8796d12"
+    },
+    {
+      "from": "d02a0ea8-53e5-5c28-9998-47a9cbfbcff9",
+      "id": "bce52a31-cee2-5577-b3a0-be75f040b9f9",
+      "kind": "Implements",
+      "to": "a51b7632-8fee-5063-9deb-b041e69e177c"
+    },
+    {
+      "from": "f569226b-3ab0-5d20-b5ae-b2a20033324a",
+      "id": "c173ca2f-fc5c-5e6d-94a2-8a8aa1a17309",
+      "kind": "Implements",
+      "to": "00191794-e646-50f0-b658-c5e1716c089a"
+    },
+    {
+      "from": "da5578e3-97c4-5203-aced-98c081570945",
+      "id": "ca301e43-1bcc-5668-8dfe-046d8e4d8fbc",
+      "kind": "Implements",
+      "to": "4be4de13-cbf0-5d39-aaf4-3b1db8796d12"
+    },
+    {
+      "from": "6c3164f8-e82f-5395-86c7-739637ed7c43",
+      "id": "e95feb88-66d4-544c-9c97-d33c0e8b538f",
+      "kind": "Implements",
+      "to": "ff6f11f4-ea85-57a7-8a64-c573cc354752"
+    }
+  ],
+  "schemaVersion": 1,
+  "title": "Implementation: the minimap fix's portable core and its overlay-alignment analysis tool"
+}

@@ -1,0 +1,77 @@
+{
+  "alias": "req-cef-state",
+  "edges": [],
+  "id": "0ab4ae7e-0548-5568-bc17-2ea8804748de",
+  "kind": "Requirement",
+  "nodes": [
+    {
+      "alias": "cef-002.5",
+      "id": "2fc3552a-ad13-54e7-b8e4-7fdb72bfa717",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "Decision 5",
+          "unit": "docs/architecture/adrs/cef/CEF-002-module-state-classification-and-multiplayer-policy.md"
+        }
+      ],
+      "summary": "CEF-002 Decision 5. The record holds the wording; this node is its commitment as a traceable element.",
+      "title": "CEF-002 5: Initial classifications"
+    },
+    {
+      "alias": "cef-002.2",
+      "id": "3cfcead3-aaf4-5045-b3cd-0ce3ac9a3d7c",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "Decision 2",
+          "unit": "docs/architecture/adrs/cef/CEF-002-module-state-classification-and-multiplayer-policy.md"
+        }
+      ],
+      "summary": "CEF-002 Decision 2. The record holds the wording; this node is its commitment as a traceable element.",
+      "title": "CEF-002 2: presentation only if no value any game rule reads changes; doubt means gamestate"
+    },
+    {
+      "alias": "cef-002.1",
+      "id": "6740f496-f400-559e-97d1-2b80a2956cb4",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "Decision 1",
+          "unit": "docs/architecture/adrs/cef/CEF-002-module-state-classification-and-multiplayer-policy.md"
+        }
+      ],
+      "summary": "CEF-002 Decision 1. The record holds the wording; this node is its commitment as a traceable element.",
+      "title": "CEF-002 1: Every module declares effect and state in its descriptor"
+    },
+    {
+      "alias": "cef-002.4",
+      "id": "7b1c37c6-59fd-58c3-b53a-ed4decc114b4",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "Decision 4",
+          "unit": "docs/architecture/adrs/cef/CEF-002-module-state-classification-and-multiplayer-policy.md"
+        }
+      ],
+      "summary": "CEF-002 Decision 4. The record holds the wording; this node is its commitment as a traceable element.",
+      "title": "CEF-002 4: Every fix records its classification and reason in its own documentation"
+    },
+    {
+      "alias": "cef-002.3",
+      "id": "d8811b78-b7c9-574c-9dad-eb54d510832f",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "Decision 3",
+          "unit": "docs/architecture/adrs/cef/CEF-002-module-state-classification-and-multiplayer-policy.md"
+        }
+      ],
+      "summary": "CEF-002 Decision 3. The record holds the wording; this node is its commitment as a traceable element.",
+      "title": "CEF-002 3: A gamestate module prefers derived to sidecar, and a none or derived one honours the loader's per-game session gate"
+    }
+  ],
+  "rank": 0,
+  "references": [],
+  "schemaVersion": 1,
+  "title": "Requirements: state classification of every module against the multiplayer policy (CEF-002)"
+}

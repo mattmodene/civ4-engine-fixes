@@ -1,0 +1,18 @@
+# civ4-mod-loader module-sidecar conformance corpus: the pin (SDK-004 items 2 to 7).
+#
+# The corpus is this loader repository's tests/fixtures/sidecar-corpus/ (INDEX.md, README.md, LICENSE, CASES.md,
+# cases/*.module.ini and cases/*.expect). A consumer vendors it byte for byte and holds this PIN.txt unchanged.
+#
+# corpus-sha256 is the SHA-256 of the text made of one line per file (every file but PIN.txt, in byte order of its
+# path): the file's own SHA-256 as 64 lower-case hex digits, two spaces, the path, one LF (the format of sha256sum).
+# `python3 -I -B tools/gen-sidecar-corpus.py --verify-pin DIR` computes it in the loader. A change to any file changes the
+# pin, and a consumer re-pins in the same change as it vendors a new copy.
+#
+# The lines `loader-repository` and `licence` are for a consumer's notices; the loader commit that holds the corpus is not
+# recorded here (a commit id would be a 40-digit hex string, which the no-bytes gate refuses without an allow-list line):
+# it is the loader commit at which tests/fixtures/sidecar-corpus/ has this pin.
+format: 1
+loader-repository: civ4-mod-loader
+licence: MIT (file LICENSE)
+files: 844
+corpus-sha256: 5d28c32b5c5ffc6716bd5682c6592681b7dccc29d841525c5c89defea3ee74af

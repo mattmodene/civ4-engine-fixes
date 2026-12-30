@@ -1,0 +1,1 @@
+{"case":"refusal-profile-protected","args":["profile","new","none","--purpose","play","--json"],"exit":1,"stdout":null,"stderr":{"format":1,"outcome":"refused","reason":"profile-protected","message":"profile-protected: none is the built-in empty profile, the unmodded game: it has no file and is never created, replaced, edited, confirmed or deleted"}}

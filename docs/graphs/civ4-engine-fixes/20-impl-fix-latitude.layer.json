@@ -1,0 +1,606 @@
+{
+  "alias": "impl-fix-latitude",
+  "edges": [
+    {
+      "id": "122ac7c0-c8fd-526a-a87a-442134cb852d",
+      "kind": "Relates",
+      "label": "verifies in game",
+      "source": "e2584de1-58da-575a-bd2f-f8cc150c5354",
+      "target": "117e62cd-51f9-5bc9-9c01-1a468bb3624f"
+    },
+    {
+      "id": "56dcc574-f9e6-5c3b-a37c-e35a5cc835ec",
+      "kind": "Contains",
+      "source": "a98329d8-e123-5507-8354-4f091e5d8c8d",
+      "target": "437413c0-f03c-585a-8237-61c07e2892e1"
+    },
+    {
+      "id": "5eb14f95-812f-53f2-a732-0c8ed89df7fa",
+      "kind": "DependsOn",
+      "source": "37d319a5-6b64-5a14-93ab-daf241752b7b",
+      "target": "a98329d8-e123-5507-8354-4f091e5d8c8d"
+    },
+    {
+      "id": "66a3b105-348f-5b74-9317-03d1dbb14ef9",
+      "kind": "Relates",
+      "label": "verifies in game",
+      "source": "e2584de1-58da-575a-bd2f-f8cc150c5354",
+      "target": "37d319a5-6b64-5a14-93ab-daf241752b7b"
+    },
+    {
+      "id": "7b08772c-94c8-5f81-a34b-7c1fcca89073",
+      "kind": "DependsOn",
+      "source": "437e9d38-7f84-5d0b-8ba4-0761f9332579",
+      "target": "a98329d8-e123-5507-8354-4f091e5d8c8d"
+    },
+    {
+      "id": "e5fc2002-53c3-5102-ae75-1bfd0e1c82ed",
+      "kind": "DependsOn",
+      "source": "117e62cd-51f9-5bc9-9c01-1a468bb3624f",
+      "target": "a98329d8-e123-5507-8354-4f091e5d8c8d"
+    }
+  ],
+  "id": "882ec392-d5a8-5eac-a318-b535e3fb28ee",
+  "kind": "Implementation",
+  "nodes": [
+    {
+      "alias": "impl.bts-latitude-adapter",
+      "id": "117e62cd-51f9-5bc9-9c01-1a468bb3624f",
+      "kind": "Implementation",
+      "locations": [
+        {
+          "path": "adapters/bts/latitude"
+        },
+        {
+          "path": "adapters/bts/latitude/module.cpp"
+        },
+        {
+          "path": "adapters/bts/latitude/builds.cpp"
+        },
+        {
+          "path": "adapters/bts/latitude/builds_table.inc"
+        },
+        {
+          "path": "adapters/bts/latitude/replacement.h"
+        },
+        {
+          "path": "adapters/bts/latitude/bts-latitude.ini"
+        },
+        {
+          "path": "adapters/bts/latitude/bts-latitude.module.ini"
+        },
+        {
+          "path": "adapters/bts/latitude/module.mk"
+        },
+        {
+          "path": "vendor/loader/lib/fixkit/mod_gate.h"
+        },
+        {
+          "path": "signatures/dll-bts-gog-4a0c246c"
+        },
+        {
+          "path": "signatures/dll-bts-steam-53674f83"
+        },
+        {
+          "path": "tests/bts-latitude"
+        },
+        {
+          "path": "tests/loader-hosted/test_bts_latitude.cpp"
+        },
+        {
+          "path": "tests/loader-hosted/map_slots.h"
+        },
+        {
+          "path": "lib/identity/identity.h"
+        },
+        {
+          "path": "tests/identity"
+        }
+      ],
+      "provenance": [
+        {
+          "unit": "docs/architecture/adrs/fix/FIX-002-latitude-delivery.md"
+        },
+        {
+          "unit": "docs/architecture/adrs/cef/CEF-003-adapter-layout-and-identity.md"
+        },
+        {
+          "unit": "docs/latitude-stock-bts.md"
+        },
+        {
+          "unit": "adapters/bts/latitude/AUTHORISATION.md"
+        }
+      ],
+      "summary": "The latitude adapter DLL for the unmodded Beyond the Sword game DLL (GOG and Steam builds): the thin per-DLL part of the latitude fix. It requires ABI 1.3, for the latitude core's map-watch registration (2026-12-15); its first act, before the identity is read, is to read the active mod from the host (mod_folder, through the kit's vendor/loader/lib/fixkit/mod_gate.h): the sidecar says mods=base, and on any mod and on an unknown or unreadable report it applies nothing and asks to be disabled with the reason mod-not-supported (one WARN line naming what was read; the loader then logs its own disable of the request), fail closed. It declares an identity set of two builds, each with the byte offset of the plot's row field, places the one detour on the plot's latitude function by a hashed window (the stock DLL ships no PDB), supplies the percent-degrees formula kind and the replacement that reads the plot's row, and links the latitude core, which registers with the loader's map watch in module_init (a refusal disables the module, map-watch-refused) and announces latitude-rows/1 at gamedll-ready only while the watch is on (else withheld with one WARN line, rows passing through). Through the core, a watch the loader withdraws later, or a map event it could not deliver, turns its lookups back to stock (map-watch=word after=announce, missed-event; FIX-002 item 4). Classified gamestate and derived, declares the session-gate need, disables itself with one log line on any mismatch. Its authorisation document names the permission it rests on and its date. Built and tested off-game (native, including the unmodded game, another mod, an unknown and an unreadable report, and through the loader's module host, which checks the loader's disable line). Observed in game on the stock game: a new map and a load both read the declared band (rows 0 to 63 on a 96 by 136 grid); what a real launch's command line gives the host is a gap until a run reads it. Size budget 11776 bytes (raised 2026-12-15 for the watch check, tools/size-budget.txt).",
+      "title": "Stock game latitude adapter (adapters/bts/latitude)"
+    },
+    {
+      "alias": "impl.c2c-latitude-adapter",
+      "description": "Kept as history. The adapter now uses the PDB route (FIX-002 and CEF-003).",
+      "id": "37d319a5-6b64-5a14-93ab-daf241752b7b",
+      "kind": "Implementation",
+      "locations": [
+        {
+          "path": "adapters/c2c/latitude"
+        },
+        {
+          "path": "adapters/c2c/latitude/module.cpp"
+        },
+        {
+          "path": "adapters/c2c/latitude/builds.cpp"
+        },
+        {
+          "path": "adapters/c2c/latitude/builds.h"
+        },
+        {
+          "path": "adapters/c2c/latitude/c2c-latitude.ini"
+        },
+        {
+          "path": "adapters/c2c/latitude/c2c-latitude.module.ini"
+        },
+        {
+          "path": "adapters/c2c/latitude/module.mk"
+        },
+        {
+          "path": "vendor/loader/lib/fixkit/mod_gate.h"
+        },
+        {
+          "path": "signatures/dll-c2c-r11687-6af40fb9"
+        },
+        {
+          "path": "tests/c2c-latitude"
+        },
+        {
+          "path": "tests/loader-hosted/test_c2c_latitude.cpp"
+        },
+        {
+          "path": "tests/loader-hosted/c2c_test_builds.inc"
+        },
+        {
+          "path": "tests/loader-hosted/map_slots.h"
+        }
+      ],
+      "provenance": [
+        {
+          "unit": "docs/architecture/adrs/fix/FIX-002-latitude-delivery.md"
+        },
+        {
+          "unit": "docs/architecture/adrs/cef/CEF-003-adapter-layout-and-identity.md"
+        },
+        {
+          "unit": "docs/architecture/adrs/cef/CEF-004-module-sidecar-agreement-check-and-default-configuration-merge.md"
+        },
+        {
+          "unit": "docs/latitude-coverage-c2c.md"
+        },
+        {
+          "unit": "adapters/c2c/latitude/AUTHORISATION.md"
+        }
+      ],
+      "summary": "Superseded on 2026-12-22 by impl.c2c-latitude-pdb-route, which holds the adapter in adapters/c2c/latitude as it is now. This node described the scan-located adapter: one hashed window with a row offset, placed through a scan site, with no PDB map. The scan route is no longer in the tree. The hashed window still is: it is the PDB site's verification window, checked at the symbol's address. The scan route was run in game once on C2C r11689 with no PDB map (one match, applied, no refusal). That run is evidence for the scan route only, not for the PDB route.",
+      "title": "C2C latitude adapter, scan-located (superseded)"
+    },
+    {
+      "alias": "impl.latitude-load-trigger",
+      "id": "437413c0-f03c-585a-8237-61c07e2892e1",
+      "kind": "Implementation",
+      "locations": [
+        {
+          "path": "lib/latitude/core.cpp"
+        },
+        {
+          "path": "lib/latitude/host.cpp"
+        },
+        {
+          "path": "lib/latitude/latitude.h"
+        },
+        {
+          "path": "tests/latitude/test_core.cpp"
+        },
+        {
+          "path": "tests/latitude/test_install.cpp"
+        },
+        {
+          "path": "tests/latitude/fake_bridge.h"
+        }
+      ],
+      "provenance": [
+        {
+          "ref": "Decision 4",
+          "unit": "docs/architecture/adrs/fix/FIX-002-latitude-delivery.md"
+        },
+        {
+          "unit": "lib/latitude/INDEX.md"
+        },
+        {
+          "unit": "docs/latitude-spikes-l1-l2.md"
+        }
+      ],
+      "summary": "The state machine inside the latitude core that decides when the rows are cleared, read and checked, driven by the loader's map events (reset, init-begin, init-end, and ready with the loader's origin; FIX-002 item 4, revised 2026-12-15). Its phases are Idle (no map known: process start and after an exe reset), AwaitInitPost (an init with no init data; the generation read is due), AwaitCheck (the generation read succeeded; the check is due at the next setupGraphical), AwaitSetup (a new map was decided without a read, so its own setupGraphical is consumed there) and Done (the reads of this map are over). An exe reset is a teardown and clears to Idle. A ready event of origin load is a load, a cold load included, whatever the phase: it clears the earlier rows if the phase was not Idle, asks the session gate, reads the rows if the verdict is active and goes to Done. Every inert gate decision logs one INFO line, latitude-rows inert origin=new-map|load pending-lookups=n, after a WARN line when the gate failed or was not offered; the count of detour lookups made while a read was pending is kept in Idle and AwaitInitPost and zeroed by the line. A ready of origin new-map met in Idle or Done (an init the core did not see) is whole grid for that map, with the WARN line latitude-rows missed-start origin=new-map treated=whole-grid. When a delivered event, or the lookup path's map_state check, shows the loader's missed count above the value last seen (note_missed), the core first clears to Idle with one WARN line, latitude-rows missed-event missed=n seen=m treated=whole-grid, so a lost init-end leaves that map whole grid and a lost load ready drops the earlier game's band and verdict at the first lookup that would apply it. Regeneration runs inside the game DLL and fires no trigger. Tested natively with a scripted bridge, including a cold load, a load after a teardown, a network load, the inert line, a lost init-end and a lost load ready, and observed in game on the cold load and the network load with the core's earlier interpositions; the map-watch events are tested natively and through the loader's real watch, not yet in game.",
+      "title": "Latitude trigger phases, the load trigger and the inert log line (lib/latitude)"
+    },
+    {
+      "alias": "impl.c2c-latitude-pdb-route",
+      "id": "437e9d38-7f84-5d0b-8ba4-0761f9332579",
+      "kind": "Implementation",
+      "locations": [
+        {
+          "path": "adapters/c2c/latitude"
+        },
+        {
+          "path": "adapters/c2c/latitude/module.cpp"
+        },
+        {
+          "path": "adapters/c2c/latitude/builds.cpp"
+        },
+        {
+          "path": "adapters/c2c/latitude/builds.h"
+        },
+        {
+          "path": "adapters/c2c/latitude/c2c-latitude.pdb-requests.txt"
+        },
+        {
+          "path": "adapters/c2c/latitude/c2c-latitude.module.ini"
+        },
+        {
+          "path": "adapters/c2c/latitude/module.mk"
+        },
+        {
+          "path": "lib/pdbgate/pdbgate.h"
+        },
+        {
+          "path": "tools/stage.sh"
+        },
+        {
+          "path": "tests/c2c-latitude"
+        },
+        {
+          "path": "tests/loader-hosted/test_c2c_latitude.cpp"
+        },
+        {
+          "path": "lib/identity/identity.h"
+        },
+        {
+          "path": "tests/identity"
+        }
+      ],
+      "provenance": [
+        {
+          "ref": "Decisions 1 to 3",
+          "unit": "docs/architecture/adrs/fix/FIX-002-latitude-delivery.md"
+        },
+        {
+          "ref": "Decisions 2 and 4",
+          "unit": "docs/architecture/adrs/cef/CEF-003-adapter-layout-and-identity.md"
+        }
+      ],
+      "summary": "The Caveman2Cosmos latitude adapter DLL as built on 2026-12-22, the first PDB-located adapter (FIX-002 items 1 to 3 and CEF-003 items 2 and 4). It reads the active mod first (mods=Caveman2Cosmos), places its one detour through a PDB symbol site, binds the plot's row member through field_info, declares the pdb-map need with a committed request list (staged as tools/pdb-requests/c2c-latitude.txt), and applies only when the site verifies and the field's type matches. A missing or mismatched map, entry, field or site makes it stand down with a logged reason and notice=fix-not-applied, leaving stock latitudes. The shared verified-plan steps are lib/pdbgate. It requires ABI 1.6 (field_info). It links the shared latitude core, which is unchanged. Built and tested off-game (native, staging and through the loader's module host with a synthetic map). Run in game on 2026-12-22 on the installed C2C build: with the map the plan applied and the rows showed the band; without it the module stood down with no-pdb-map and the latitudes were stock; in the owner's play session that day, on a play profile, the band was read on a load of an existing save. The other stand-down reasons, climate parity, another build and a second mod have not been run.",
+      "title": "C2C latitude adapter on the PDB route (adapters/c2c/latitude)"
+    },
+    {
+      "alias": "impl.latitude-core",
+      "id": "a98329d8-e123-5507-8354-4f091e5d8c8d",
+      "kind": "Implementation",
+      "locations": [
+        {
+          "path": "lib/latitude"
+        },
+        {
+          "path": "lib/latitude/latitude.h"
+        },
+        {
+          "path": "lib/latitude/core.cpp"
+        },
+        {
+          "path": "lib/latitude/host.cpp"
+        },
+        {
+          "path": "lib/latitude/rows.cpp"
+        },
+        {
+          "path": "mk/latitude.mk"
+        },
+        {
+          "path": "tests/latitude"
+        }
+      ],
+      "provenance": [
+        {
+          "unit": "docs/architecture/adrs/fix/FIX-002-latitude-delivery.md"
+        },
+        {
+          "unit": "lib/latitude/INDEX.md"
+        },
+        {
+          "unit": "docs/latitude-spikes-l1-l2.md"
+        }
+      ],
+      "summary": "The mod-agnostic core of the latitude fix, built as the latitude target library and linked into each adapter DLL. It holds the row validation, the band mapping for the two formula kinds (signed minutes and percent degrees), the per-map cache, the handler of the loader's map watch (map_watch, ABI 1.3: the loader interposes the exe's calls into the map's init, reset and setupGraphical once for every watcher and hands the core the events reset, init-begin, init-end and ready with its origin; the core interposes nothing), the read of the map script's row functions, the grid, the wrap flags and the band ends through the loader's Python bridge, the per-game session gate (asked once per game; inert leaves the whole grid so the detour passes through), and the latitude-rows/1 capability. install() registers the handler (a refused registration disables the adapter, map-watch-refused); both adapters announce the capability by announce() at gamedll-ready, once the loader has committed the plan and armed the watch, and only while map_state says the watch is on: a pending or unavailable watch withholds it with one WARN line, latitude-rows map-watch=word capability=withheld treated=pass-through, the module staying loaded with every row passing through; a refused announcement disables the adapter. Its trigger state machine has five phases, Idle, AwaitInitPost, AwaitCheck, AwaitSetup and Done: an exe reset is a teardown to Idle, and a ready event of origin load is a load (a cold load included), which asks the gate and reads; a ready of origin new-map for a map whose init the core did not see is whole grid, with a missed-start WARN line. It logs one INFO line, latitude-rows inert origin=new-map|load pending-lookups=n, on every inert gate decision. Owner decision 2026-12-15: a lookup that would apply a band first asks the loader's map_state (in memory, any thread, any context; about 5 to 7 ns natively against the loader's real host, a band lookup about 9 to 13 ns against 3 ns before; not rate-limited, because a stale band on one plot of a network game breaks CEF-002 item 3); a lookup that passes through anyway asks nothing. A watch withdrawn after the announcement (slot-foreign, mod-dll-unloaded) marks the core dead with one WARN line, latitude-rows map-watch=word after=announce treated=pass-through, and every row passes through; the capability stays announced until the module stops (the detour cannot withdraw it). A missed count that rose since the last event seen (a lost init-end, init-begin, reset or load ready) clears the core to whole grid (Idle) with one WARN line, latitude-rows missed-event missed=n seen=m treated=whole-grid, at that lookup or at the next delivered event, which then steps it as usual. It names no mod and is written in the restricted C++ subset. Tested natively against a scripted bridge under ASan and UBSan, and observed in game on the Caveman2Cosmos DLL and the stock game DLL (parity, cold load, saves, the multiplayer policy). The move from its own interpositions to the loader's map watch (2026-12-15) is tested natively and through the loader's real watch over the synthetic exe's slots; it ran in game on 2026-12-15 (gate verdict=active kind=single; latitude-rows read origin=load outcome=band after a menu load and an in-game quick-load, origin=new-map after a new game; no WARN or ERROR line), with withdrawal after the announce, the capability staying announced and loads with no reset serving the earlier band during the save read still unobserved; the watch check and the missed repair are tested natively (a lost init-end and a lost load ready) and through the loader's real host (a held slot withholds the capability; a foreign slot and an unloaded mod DLL turn the lookups to pass-through), not in game.",
+      "title": "Latitude core library (lib/latitude)"
+    },
+    {
+      "alias": "impl.latitude-session-tools",
+      "id": "e2584de1-58da-575a-bd2f-f8cc150c5354",
+      "kind": "Implementation",
+      "locations": [
+        {
+          "path": "harness/latitude_session.py"
+        },
+        {
+          "path": "harness/latitude_checks.py"
+        },
+        {
+          "path": "harness/latitude_phases.py"
+        },
+        {
+          "path": "harness/latitude_plan.example.json"
+        },
+        {
+          "path": "harness/row_census.py"
+        },
+        {
+          "path": "harness/compare_captures.py"
+        },
+        {
+          "path": "harness/guided"
+        },
+        {
+          "path": "harness/probe/LatitudeRowsProbe.py"
+        },
+        {
+          "path": "harness/probe/multi_maps.py"
+        },
+        {
+          "path": "tests/harness/test_latitude_session.py"
+        },
+        {
+          "path": "tests/harness/test_latitude_rerun.py"
+        },
+        {
+          "path": "tests/harness/test_row_census.py"
+        },
+        {
+          "path": "tests/harness/test_spike_row_wiring.py"
+        },
+        {
+          "path": "tests/harness/probe/test_latitude_rows_probe.py"
+        }
+      ],
+      "provenance": [
+        {
+          "ref": "Spike and Verification Obligations",
+          "unit": "docs/architecture/adrs/fix/FIX-002-latitude-delivery.md"
+        },
+        {
+          "unit": "harness/INDEX.md"
+        },
+        {
+          "unit": "harness/guided/INDEX.md"
+        }
+      ],
+      "summary": "The agent test driver's pieces that verify the latitude fix in game, none of them shipped or staged. A monitored session runs a plan of launches and steps (latitude_session.py, latitude_phases.py, the guided library: runner, re-run scoping, prompts to the owner, verdict store, log-signature watching for a game with no console), grades each check from the loader's own log lines (latitude_checks.py: parity, cold load, saves, the three-module cases, the multiplayer checks, with a gap recorded for a check that has no steps) and records every attempt in a verdicts table. A session is one profile run (CEF-007): it stops at its start, before anything is applied, when AgentRepl write mode (ENABLE_WRITE) is off; the session has no approval option and neither asks for, records nor checks any approval (whether and when an agent may start it is outside this repository); each launch applies the session's test profile (the plan's stages, modules and module options as a profile SPEC, the plan's ini overlay translated into module keys; a test profile carries no PDB map) through civ4-test profile apply, launches through launch_hold with the run folder as --run-dir (launch_hold's start_game checks the run lock holds that run's id), and the session ends with civ4-test profile restore; a phase that reconfigures replaces the test profile by a later apply on the same run folder. row_census.py and compare_captures.py capture and compare per-row latitude, terrain, feature and plot census between the oracle and the adapter. The Python 2.4 probe (LatitudeRowsProbe.py, multi_maps.py) is a map script's stand-in that reads the rows, the capability and the gate's answer from inside the game, placed under its own placement ledger. The driver installs nothing into the game itself, swaps the mod DLL only through its ledgered commands (swap-dll takes no approval option and its plan carries no approval key) with a swap-back, and never attaches to, kills or signals the game. Tested by pytest under make test-harness over the fake manager; the probe is checked by the Python 2.4 syntax lint.",
+      "title": "In-game latitude session driver, row census and rows probe (harness)"
+    }
+  ],
+  "rank": 20,
+  "references": [
+    {
+      "from": "117e62cd-51f9-5bc9-9c01-1a468bb3624f",
+      "id": "1495b3b1-60a2-5e19-8947-4be7b87ef09b",
+      "kind": "Implements",
+      "to": "e0e0d9e9-3519-5770-bc76-50cc9d686259"
+    },
+    {
+      "from": "437413c0-f03c-585a-8237-61c07e2892e1",
+      "id": "1ea42bb1-9b02-5183-b3e4-1983a17303c6",
+      "kind": "Implements",
+      "to": "ba67a610-9f85-5313-9ab1-7caed57354fb"
+    },
+    {
+      "from": "a98329d8-e123-5507-8354-4f091e5d8c8d",
+      "id": "2cb589d3-265f-5cc1-b050-023a800cb35b",
+      "kind": "Implements",
+      "to": "748c6e2d-f726-52f4-95a0-c378b26e94c3"
+    },
+    {
+      "from": "117e62cd-51f9-5bc9-9c01-1a468bb3624f",
+      "id": "2df73382-395d-5f7e-b2d1-e82ccbe0c49d",
+      "kind": "Implements",
+      "to": "9df32afc-523b-5db0-b970-ea625dd7bab1"
+    },
+    {
+      "from": "437e9d38-7f84-5d0b-8ba4-0761f9332579",
+      "id": "385151e1-fe7e-528f-83a3-e6a2291ffd63",
+      "kind": "Implements",
+      "to": "129a319b-3c4c-5894-9c76-64f836aa2c37"
+    },
+    {
+      "from": "437e9d38-7f84-5d0b-8ba4-0761f9332579",
+      "id": "39d16ff6-f5ea-522a-b10a-747ec7a18815",
+      "kind": "Implements",
+      "to": "0590cbb7-ef91-5df9-9d64-1d777c5451da"
+    },
+    {
+      "from": "437413c0-f03c-585a-8237-61c07e2892e1",
+      "id": "3b647882-509d-5571-be13-1fb71cba6ed9",
+      "kind": "Implements",
+      "to": "748c6e2d-f726-52f4-95a0-c378b26e94c3"
+    },
+    {
+      "from": "37d319a5-6b64-5a14-93ab-daf241752b7b",
+      "id": "3c8d305f-9ad5-5540-88bb-c1761e428003",
+      "kind": "Implements",
+      "to": "e0e0d9e9-3519-5770-bc76-50cc9d686259"
+    },
+    {
+      "from": "a98329d8-e123-5507-8354-4f091e5d8c8d",
+      "id": "473ff7ed-6ec3-5e77-a79b-ec07b1719b0d",
+      "kind": "Implements",
+      "to": "129a319b-3c4c-5894-9c76-64f836aa2c37"
+    },
+    {
+      "from": "437e9d38-7f84-5d0b-8ba4-0761f9332579",
+      "id": "59e41db7-d166-5dce-a9fb-166db8023ad9",
+      "kind": "Implements",
+      "to": "e0e0d9e9-3519-5770-bc76-50cc9d686259"
+    },
+    {
+      "from": "437e9d38-7f84-5d0b-8ba4-0761f9332579",
+      "id": "5bba64fb-8600-5e70-ae0c-c8dcbcc41e04",
+      "kind": "Implements",
+      "to": "ba67a610-9f85-5313-9ab1-7caed57354fb"
+    },
+    {
+      "from": "37d319a5-6b64-5a14-93ab-daf241752b7b",
+      "id": "5d8c4bd6-a9fd-5cf4-a372-77bd5939d749",
+      "kind": "Implements",
+      "to": "713ef774-bded-5d97-919b-6fabdaff40dd"
+    },
+    {
+      "from": "437e9d38-7f84-5d0b-8ba4-0761f9332579",
+      "id": "676ca37b-977c-523a-9c63-5845b82d9d37",
+      "kind": "Implements",
+      "to": "b0acce0b-1b11-5614-ab21-6cf9f552b1b7"
+    },
+    {
+      "from": "117e62cd-51f9-5bc9-9c01-1a468bb3624f",
+      "id": "69638ad2-3f22-5964-8793-699de5b8a333",
+      "kind": "Implements",
+      "to": "ba67a610-9f85-5313-9ab1-7caed57354fb"
+    },
+    {
+      "from": "a98329d8-e123-5507-8354-4f091e5d8c8d",
+      "id": "699ee182-a781-54ad-a4c9-6bbfed0ec588",
+      "kind": "Implements",
+      "to": "817e61ea-923f-5c05-a617-3be47d160d47"
+    },
+    {
+      "from": "37d319a5-6b64-5a14-93ab-daf241752b7b",
+      "id": "6fb3ccfd-224e-5f80-9f5e-bd7ec09eef7e",
+      "kind": "Implements",
+      "to": "ba67a610-9f85-5313-9ab1-7caed57354fb"
+    },
+    {
+      "from": "117e62cd-51f9-5bc9-9c01-1a468bb3624f",
+      "id": "717141b7-b27d-5c0f-ab85-c1c6e7186c77",
+      "kind": "Implements",
+      "to": "0590cbb7-ef91-5df9-9d64-1d777c5451da"
+    },
+    {
+      "from": "37d319a5-6b64-5a14-93ab-daf241752b7b",
+      "id": "834cbd42-1cc7-5351-ac70-a2b480df1c14",
+      "kind": "Implements",
+      "to": "817e61ea-923f-5c05-a617-3be47d160d47"
+    },
+    {
+      "from": "a98329d8-e123-5507-8354-4f091e5d8c8d",
+      "id": "87fb02df-3312-5b3b-a0ee-7bb1196075df",
+      "kind": "Implements",
+      "to": "313b6db2-cc8e-5a91-beb1-efc8daebe3c8"
+    },
+    {
+      "from": "437e9d38-7f84-5d0b-8ba4-0761f9332579",
+      "id": "8daed485-7eea-550d-bc45-a509fea868d1",
+      "kind": "Implements",
+      "to": "817e61ea-923f-5c05-a617-3be47d160d47"
+    },
+    {
+      "from": "437e9d38-7f84-5d0b-8ba4-0761f9332579",
+      "id": "8eee3eaa-1036-5cfd-9f96-a91ca6a8ca54",
+      "kind": "Implements",
+      "to": "9df32afc-523b-5db0-b970-ea625dd7bab1"
+    },
+    {
+      "from": "37d319a5-6b64-5a14-93ab-daf241752b7b",
+      "id": "9f07d4fd-953f-55bb-ade0-d568686bb0d8",
+      "kind": "Implements",
+      "to": "9df32afc-523b-5db0-b970-ea625dd7bab1"
+    },
+    {
+      "from": "117e62cd-51f9-5bc9-9c01-1a468bb3624f",
+      "id": "a2ed9399-6d57-5f8a-81b3-f79d31a1b257",
+      "kind": "Implements",
+      "to": "129a319b-3c4c-5894-9c76-64f836aa2c37"
+    },
+    {
+      "from": "a98329d8-e123-5507-8354-4f091e5d8c8d",
+      "id": "a5e4b73e-0b0f-5186-ac01-dd8df10b063b",
+      "kind": "Implements",
+      "to": "b0acce0b-1b11-5614-ab21-6cf9f552b1b7"
+    },
+    {
+      "from": "117e62cd-51f9-5bc9-9c01-1a468bb3624f",
+      "id": "a751bd5e-0f9f-58a0-8d5a-d2cd99c8310b",
+      "kind": "Implements",
+      "to": "b0acce0b-1b11-5614-ab21-6cf9f552b1b7"
+    },
+    {
+      "from": "117e62cd-51f9-5bc9-9c01-1a468bb3624f",
+      "id": "ab213611-39e0-5ff9-a914-1d1f5a6e9423",
+      "kind": "Implements",
+      "to": "713ef774-bded-5d97-919b-6fabdaff40dd"
+    },
+    {
+      "from": "437e9d38-7f84-5d0b-8ba4-0761f9332579",
+      "id": "ba6a0450-f4e8-5e25-902f-9ce54ed97619",
+      "kind": "Implements",
+      "to": "7c9c68cb-3e07-54c5-b8cc-8f5bcc9642bd"
+    },
+    {
+      "from": "117e62cd-51f9-5bc9-9c01-1a468bb3624f",
+      "id": "ccc43125-5302-57bf-ba6c-691ad0b5db68",
+      "kind": "Implements",
+      "to": "817e61ea-923f-5c05-a617-3be47d160d47"
+    },
+    {
+      "from": "437e9d38-7f84-5d0b-8ba4-0761f9332579",
+      "id": "d0af84de-de54-50ee-a441-8f1fb443117d",
+      "kind": "Implements",
+      "to": "868e6db0-07a6-5424-b3a5-c72e1b829c47"
+    },
+    {
+      "from": "37d319a5-6b64-5a14-93ab-daf241752b7b",
+      "id": "da632e0d-3d93-5b48-bc6b-bfa994730f13",
+      "kind": "Implements",
+      "to": "0590cbb7-ef91-5df9-9d64-1d777c5451da"
+    },
+    {
+      "from": "e2584de1-58da-575a-bd2f-f8cc150c5354",
+      "id": "de0aa7bd-17ac-572a-944c-1756c542bd35",
+      "kind": "Relates",
+      "to": "cd1d9577-1d30-5034-b0ea-02c4e1351800"
+    },
+    {
+      "from": "a98329d8-e123-5507-8354-4f091e5d8c8d",
+      "id": "e06be2f6-60fc-538a-83af-2d8b38657d95",
+      "kind": "Implements",
+      "to": "e0e0d9e9-3519-5770-bc76-50cc9d686259"
+    },
+    {
+      "from": "37d319a5-6b64-5a14-93ab-daf241752b7b",
+      "id": "e68a3729-f216-5e0b-b07c-3591e606d6c1",
+      "kind": "Implements",
+      "to": "b0acce0b-1b11-5614-ab21-6cf9f552b1b7"
+    },
+    {
+      "from": "437e9d38-7f84-5d0b-8ba4-0761f9332579",
+      "id": "ef046c04-ab15-5dc3-a924-224aa4cdd7c8",
+      "kind": "Implements",
+      "to": "713ef774-bded-5d97-919b-6fabdaff40dd"
+    },
+    {
+      "from": "37d319a5-6b64-5a14-93ab-daf241752b7b",
+      "id": "fc60639d-3acf-51fe-8deb-3a6371ab8405",
+      "kind": "Implements",
+      "to": "129a319b-3c4c-5894-9c76-64f836aa2c37"
+    },
+    {
+      "from": "a98329d8-e123-5507-8354-4f091e5d8c8d",
+      "id": "fffaff14-62e8-5c1f-aff5-3eda1450ba8f",
+      "kind": "Implements",
+      "to": "ba67a610-9f85-5313-9ab1-7caed57354fb"
+    }
+  ],
+  "schemaVersion": 1,
+  "title": "Implementation: the latitude core library and the two latitude adapters"
+}

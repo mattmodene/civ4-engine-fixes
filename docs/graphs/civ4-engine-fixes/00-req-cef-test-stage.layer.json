@@ -1,0 +1,67 @@
+{
+  "alias": "req-cef-test-stage",
+  "edges": [],
+  "id": "3886a8b7-ce20-576e-beb1-540d134f9f57",
+  "kind": "Requirement",
+  "nodes": [
+    {
+      "alias": "cef-006.a",
+      "id": "353366b4-415d-5f15-bd17-a5c64112bec1",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "Decision 1",
+          "unit": "docs/architecture/adrs/cef/CEF-006-test-artefacts-are-test-kind-stages.md"
+        }
+      ],
+      "strength": "MUST",
+      "summary": "CEF-006 Decision items 1 to 3. The release and test builds coexist and both are current. The record holds the wording; this node is its commitment as a traceable element.",
+      "title": "CEF-006 A: The test build is built into build/test/ and staged only as a kind=test stage by make stage-test (refreshed in place at stage/test), with a test sidecar and check-test-stage requiring the oracle marker"
+    },
+    {
+      "alias": "cef-006.b",
+      "id": "4d5529f1-ce44-5400-9287-373a9d8f3001",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "Decision 4",
+          "unit": "docs/architecture/adrs/cef/CEF-006-test-artefacts-are-test-kind-stages.md"
+        }
+      ],
+      "strength": "MUST",
+      "summary": "CEF-006 Decision item 4. A duplicate module name without a stage choice is ambiguous-module, never a precedence rule. The record holds the wording; this node is its commitment as a traceable element.",
+      "title": "CEF-006 B: Only a purpose=test profile may reference a kind=test stage; a test profile names the stage per module where the module name is also in a for-play stage"
+    },
+    {
+      "alias": "cef-006.c",
+      "id": "930ab30c-770e-5095-931d-a68814f133a5",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "Decision 5",
+          "unit": "docs/architecture/adrs/cef/CEF-006-test-artefacts-are-test-kind-stages.md"
+        }
+      ],
+      "strength": "MUST",
+      "summary": "CEF-006 Decision items 5 to 7; FIX-001 item 13 restated on this basis. The manager is bytes-blind, an accepted gap. The record holds the wording; this node is its commitment as a traceable element.",
+      "title": "CEF-006 C: No test-marked byte in a for-play stage, a developer stage or a release archive: the producer gates, the release tooling, the manager's stage-kind refusal and the replace-on-play-apply rule hold it in four layers"
+    },
+    {
+      "alias": "cef-006.amend-for-play-in-test-profile",
+      "id": "c07891b3-31aa-56df-ac14-bb74ed3b3372",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "Decision 4",
+          "unit": "docs/architecture/adrs/cef/CEF-006-test-artefacts-are-test-kind-stages.md"
+        }
+      ],
+      "summary": "Accepted 2026-12-20. A purpose=test profile may name a for-play stage per module, so a run (the two-run replay) can exercise the release bytes; listing it does not make it a test artefact. A map-only test stage places a PDB map for a for-play module (CMM-015 in civ4ml-manager). Producer side EXT-005 in civ4-engine-extensions. The harness writes such a profile and flags, without refusing, a module that needs a map when no map-only stage is listed. Used by the replay runs of 2026-12-24.",
+      "title": "CEF-006 4: a test profile may list a for-play stage, and a test stage may carry only a PDB map beside a for-play module"
+    }
+  ],
+  "rank": 0,
+  "references": [],
+  "schemaVersion": 1,
+  "title": "Requirements: test artefacts are kind=test stages, referenced only by a test profile (CEF-006)"
+}

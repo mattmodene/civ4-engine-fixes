@@ -1,0 +1,15 @@
+# tools/py24-files.txt
+#
+# The Python scripts the game itself runs (its embedded Python is 2.4), one path per line, relative to the
+# repository root; `#` starts a comment. `make check-py24` runs civ4-debug-tools' checker over
+# exactly these. The Python 3 driver tools beside them (harness/probe/make_landfull_probe.py,
+# harness/probe/multi_maps.py) run on the host and are not listed. A new script the game runs is added here.
+# Authors: Matt Modene (@mattmodene)
+harness/probe/LatitudeRowsProbe.py
+harness/probe/SizeProbe.py
+harness/probe/CmlSpikeStub.py
+harness/probe/MapScriptWrapper.py
+# the popup policy of a test run, sent to the game as one console request
+harness/popup_policy_ingame.py
+# AgentRepl runs inside the game (civ4-debug-tools, a sibling checkout); a test run of this repository installs it
+../civ4-debug-tools/ingame/AgentRepl.py

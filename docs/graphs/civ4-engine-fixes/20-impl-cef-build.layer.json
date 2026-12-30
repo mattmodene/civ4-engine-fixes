@@ -1,0 +1,990 @@
+{
+  "alias": "impl-cef-build",
+  "edges": [
+    {
+      "id": "e57c1887-cb02-502d-9239-264a420c8341",
+      "kind": "DependsOn",
+      "label": "runs inside a profile run: run lock, ini guard, manager launch, placement ledger, AgentRepl client, capture",
+      "source": "ff542ee0-dccb-5f8a-a12f-a49549f996fc",
+      "target": "cd1d9577-1d30-5034-b0ea-02c4e1351800"
+    },
+    {
+      "id": "e6b274c1-38bb-5c10-9bbd-59ce50a7ecff",
+      "kind": "DependsOn",
+      "label": "stages quit, fill-light and fill-rebuild and reads the module's accepted and result lines",
+      "source": "ff542ee0-dccb-5f8a-a12f-a49549f996fc",
+      "target": "52113c06-2231-527b-acca-d08606a2906d"
+    }
+  ],
+  "id": "5b5d8685-2fe9-5315-bc5d-e71e2176e9b5",
+  "kind": "Implementation",
+  "nodes": [
+    {
+      "alias": "impl.cef-build-gates",
+      "description": "Since 2026-12-22 the for-play stage also carries the PDB request list of each module whose sidecar needs pdb-map, as tools/pdb-requests/<name>.txt: tools/stage.sh derives the lists from the sidecars, lints them with the kit's check and fails on a missing list or a list without the need; make check-pdb-requests runs the same lint. Every stage goal (for-play, test and developer) first builds its DLLs a second time from nothing, with no variable but PATH (tools/fresh-build.sh), and stages nothing when the bytes differ, because make rebuilds by file time; make selftest-fresh-build proves it. The stage goals and release refuse a BUILD= override before anything is built, because the staging scripts take their DLLs from build/ by name.",
+      "id": "119f391f-5f65-5985-807b-68297bb8e049",
+      "kind": "Implementation",
+      "locations": [
+        {
+          "path": "Makefile"
+        },
+        {
+          "path": "mk/gates.mk"
+        },
+        {
+          "path": "mk/modules.mk"
+        },
+        {
+          "path": "mk/automation.mk"
+        },
+        {
+          "path": "mk/signatures.mk"
+        },
+        {
+          "path": "mk/nobytes.mk"
+        },
+        {
+          "path": "mk/stage.mk"
+        },
+        {
+          "path": "mk/oracle.mk"
+        },
+        {
+          "path": "mk/loader-hosted.mk"
+        },
+        {
+          "path": "mk/memory.mk"
+        },
+        {
+          "path": "vendor/loader/tools/check-signatures.py"
+        },
+        {
+          "path": "vendor/loader/tools/check-memory.py"
+        },
+        {
+          "path": "tools/check-no-automation.py"
+        },
+        {
+          "path": "tools/check-no-oracle.py"
+        },
+        {
+          "path": "tools/check-test-stage.py"
+        },
+        {
+          "path": "tools/stagelib.py"
+        },
+        {
+          "path": "modules/automation/marker.h"
+        },
+        {
+          "path": "tools/size-budget.txt"
+        },
+        {
+          "path": "tools/memory-budget.txt"
+        },
+        {
+          "path": "tools/stage.sh"
+        },
+        {
+          "path": "tools/ini-check.cpp"
+        },
+        {
+          "path": "tools/stage-manifest.txt"
+        },
+        {
+          "path": "tools/stage-manifest-test.txt"
+        },
+        {
+          "path": "tools/selftest-stage.sh"
+        },
+        {
+          "path": "tools/selftest-stage-play.sh"
+        },
+        {
+          "path": "tools/selftest-stage-test.sh"
+        },
+        {
+          "path": "tools/lib-selftest-refresh.sh"
+        },
+        {
+          "path": "tools/nobytes-digests.txt"
+        },
+        {
+          "path": "vendor/loader/tests/tools/test_check_signatures.py"
+        },
+        {
+          "path": "tests/tools/test_check_nobytes.py"
+        },
+        {
+          "path": "tools/check-no-automation-scan.sh"
+        },
+        {
+          "path": "tools/selftest-automation-scan.sh"
+        },
+        {
+          "path": "tools/fresh-build.sh"
+        },
+        {
+          "path": "tests/tools/test_fresh_build.py"
+        }
+      ],
+      "summary": "The Makefile is the single command surface. It includes the loader's vendored mk/common.mk (relocatable through LOADER_PREFIX and TOOLCHAIN_ARGS) and this repository's make fragments. A module DLL is added with add_dll in its own module.mk (mk/modules.mk includes each one) and needs a line in tools/size-budget.txt and tools/stage-manifest.txt. The gates: imports against the loader's allow-list, size budget, exactly the four loader entry points exported, no start-up or shutdown table sections, the header allow-list, signature window rules and cross-repository overlap, and the no-bytes gate run with the vendored tool against this repository's own digest allow-list. The memory-budget gate is the kit's check-memory (item 8b of CML-005 in civ4-mod-loader), wired by mk/memory.mk: it copies the sidecars named by the stage manifest into one folder under build/ and fails a built release DLL whose static memory plus its sidecar's arena_budget_bytes exceeds its line in tools/memory-budget.txt, a DLL with no line and a line that names no built DLL; selftest-memory is the kit's own test, and both are in make check (test-build DLLs are not measured). Test and release builds coexist (CEF-006 item 2): make build TEST_BUILD=1 overrides BUILD to build/test (to test/ under a BUILD= given on the command line) before the vendored macros are included, so the test build's objects, libraries and DLLs never share a path with the release build in build/. A BUILD= override must sit under build/ (BUILD=build/NAME) or be an absolute path outside the repository; a relative directory outside build/ is refused with an error at once, because the no-bytes gate scans every untracked file that .gitignore does not ignore and .gitignore ignores build/ only. Staging is tools/stage.sh in one of two kinds, always built in a hidden sibling directory (the vendored lib-stage-atomic.sh) and moved into place only after the loader's stage checker (the loader's own stage-check command, tools/civml-stage-check.cpp, compiled in place from the loader checkout with the sources and headers its mk/stagecheck-sources.mk lists, as build/tools/stage-check, and run with --accept for the kind's mask; nothing of it is copied here) and the sidecar check (the vendored kit tool, vendor/loader/tools/check-sidecars.py) pass: make stage-play writes the for-play stage (stage/play, tools/stage-manifest.txt) and make stage-test builds the test build and writes the kind=test stage (stage/test, tools/stage-manifest-test.txt; the DLL must hold the oracle marker, tools/check-no-oracle.py --require). Each refreshes its canonical path in place (HOST-007 item 4): a stage of this producer and kind is replaced atomically, any other occupant is refused untouched. make check-test-stage (tools/check-test-stage.py) requires kind=test, the exact file set, the oracle marker, agreeing sidecars, and the loader's checker accepting the stage under the test mask and refusing it under the for-play and developer masks. stage-play, stage-automation and release refuse TEST_BUILD=1 (refuse-test-build); tools/release.py refuses any kind=test stage and any oracle string in either archive. Selftests: selftest-stage (fake tree), selftest-stage-play, selftest-stage-test (including the content kind's mask word and its content-empty refusal), selftest-stage-automation-refresh (the refresh cases are tools/lib-selftest-refresh.sh's) and selftest-oracle-gate (including --require). Native test binaries run under a timeout, and the loader-hosted tests run the module against the loader's own core (mk/loader-hosted.mk), which reads the loader's source list from the loader checkout's own mk/portable.mk (PORTABLE_SOURCES) instead of keeping a copy, so a source the loader adds reaches this build with no edit here, and fails the build when the list cannot be read from a checkout that is present. make help lists every target make check runs, and the one target outside it that is built here (bench-probe-scan). The kit-derived checks (the fix kit's unit tests, the signature-table tests, the probe DLL rebuild, the native oracle comparison and the register-call test under Wine, test-regcall-wine) run only in the loader; here the vendoring wiring is tested by selftest-vendor and selftest-sigtable, and the kit's sidecar and memory-gate tests run here as well (selftest-sidecars, test-sidecar-corpus, selftest-memory), with selftest-sidecars-repo for the assertions only this repository can make. The module tests share the loader's vendored fake host (vendor/loader/tests/fixkit/fakehost.h).",
+      "title": "Module build, gates and staging"
+    },
+    {
+      "alias": "impl.cef-signature-table",
+      "id": "1af380e6-b3ce-5aa1-8963-99a5f527719c",
+      "kind": "Implementation",
+      "locations": [
+        {
+          "path": "signatures/exe-gog-4a0c27e6"
+        },
+        {
+          "path": "signatures/exe-steam-53869b61"
+        },
+        {
+          "path": "vendor/loader/lib/sigtable"
+        },
+        {
+          "path": "vendor/loader/mk/sigtable.mk"
+        },
+        {
+          "path": "mk/sigtable.mk"
+        },
+        {
+          "path": "mk/automation-sigtable.mk"
+        },
+        {
+          "path": "vendor/loader/tools/gen-sigtable.py"
+        },
+        {
+          "path": "tests/tools/test_module_sigtables.py"
+        },
+        {
+          "path": "tests/automation/test_direct_fill.cpp"
+        },
+        {
+          "path": "tests/loader-hosted/test_automation_fill.cpp"
+        }
+      ],
+      "summary": "This repository's hashed signature windows are kept per image under signatures/<image>/ and hold no image bytes. Each exe image holds the same eleven windows: the mandatory create and fill, the six direct-create windows (create tail, texture wrap, pixel-buffer constructor, texture from pixels, texture-manager getter, object kind-of) and the three test-build oracle windows. A Steam window carries the GOG mask and hash with its own relative address, because the bytes match. The GOG image also holds three GOG-only windows (2026-12-14): automation-fill-light and automation-fill-rebuild (the automation module's direct-fill routines, which Steam finds by a run-time scan for the same mask and hash, made from the module's code-ready phase handler since the live-run fix of 2026-12-14: the first build scanned from the tick, where the loader refuses site_verify, so its Steam matches=0 said nothing about the windows) and testbuild-trace-recreate (the reset-trace test module's window, matched on Steam by scan in that run; the address is in docs/minimap-engine-findings.md, not here). Every operand of the two automation windows that can differ between builds (the terrain-graphics global and the call targets) is a wildcard run [binary: GOG exe]; a test plants copies with every wildcarded byte changed and requires exactly one match through the real masks (tests/automation/test_direct_fill.cpp, and through the loader's real hash in tests/loader-hosted/test_automation_fill.cpp, which links the generated automation table for its masks). The generator, the lookup library and the make fragment are the loader's build kit, vendored (vendor/loader/tools/gen-sigtable.py, vendor/loader/lib/sigtable/, vendor/loader/mk/sigtable.mk; symbols civml_sig_find and civml_sig_table): the generator turns the windows into a generated source compiled into the sigtable library, with one mask array per distinct mask, and the kit's sigtable_set macro, called by this repository's mk/sigtable.mk (one set line each for the exe, c2c and bts images), gives each module a data library of only its own images' windows. The generator's --names and --exclude-names filters select windows by stem, so the minimap's exe table excludes automation-* and the automation module links its own table of only those (mk/automation-sigtable.mk, with the reset-trace module's mk/reset-trace-sigtable.mk, hand-rolled here and pointing at the vendored generator). A module links the lookup and its data library and includes vendor/loader/lib/sigtable/sigtable.h, so no module reads a file at run time. The table code's own tests (and the probe DLL rebuild test) are the loader's and run only there; here tests/tools/test_module_sigtables.py requires each built release DLL to hold the build labels of its own images and none of another module's, and the automation tests above cover the real masks.",
+      "title": "Committed hashed signatures and the compile-in signature table"
+    },
+    {
+      "alias": "impl.developer-package",
+      "id": "247bbb28-6292-53dc-a86b-482bf9a00e11",
+      "kind": "Implementation",
+      "locations": [
+        {
+          "path": "tools/stage-automation.sh"
+        },
+        {
+          "path": "tools/check-automation-package.py"
+        },
+        {
+          "path": "tools/check-automation-no-exit.py"
+        },
+        {
+          "path": "tools/check-automation-separate.sh"
+        },
+        {
+          "path": "tools/selftest-stage-automation.sh"
+        },
+        {
+          "path": "tools/selftest-stage-automation-refresh.sh"
+        },
+        {
+          "path": "tools/selftest-automation-separate.sh"
+        },
+        {
+          "path": "tools/release.py"
+        },
+        {
+          "path": "tests/tools/test_release.py"
+        },
+        {
+          "path": "mk/automation-package.mk"
+        },
+        {
+          "path": "mk/release.mk"
+        },
+        {
+          "path": "README-DEV.md"
+        },
+        {
+          "path": "SECURITY.md"
+        },
+        {
+          "path": "ENGINE_FIXES_VERSION"
+        }
+      ],
+      "provenance": [
+        {
+          "unit": "docs/architecture/adrs/cef/CEF-005-agent-automation-module-separate-developer-package.md"
+        }
+      ],
+      "summary": "The developer package of CEF-005, kept apart from the fixes bundle: stage-automation writes a kind=developer stage (the module, its sidecar, the default configuration, which is the module's section with enabled=true and no other key, and the two never-installed files, no loader file), built in a hidden sibling directory and refreshed in place (an existing developer stage of this producer is replaced atomically, any other occupant refused untouched; the loader's stage checker runs under the developer mask); check-automation-package, check-automation-no-exit and check-automation-separate (which reads both staging manifests) prove the stage's shape, that the module cannot exit the game and that neither archive holds the other's files; make release builds the two archives (the fixes bundle and the developer archive) from one commit and the ENGINE_FIXES_VERSION file with SHA-256 files and publishes nothing (a release is made public only by the owner), and tools/release.py refuses a kind=test stage and any of the test build's oracle strings in either archive, nested archives included; stage-automation and release refuse TEST_BUILD=1. README-DEV.md and the SECURITY.md section carry the developer text. Selftests plant each fault the checks must reject, and selftest-stage-automation-refresh covers the in-place refresh.",
+      "title": "Developer package: stage-automation, the package and separation checks, and make release"
+    },
+    {
+      "alias": "impl.cef-vendored-set",
+      "id": "2fbf5a0e-bcd2-5651-9129-ad5135411a2d",
+      "kind": "Implementation",
+      "locations": [
+        {
+          "path": "vendor/loader/pins.txt"
+        },
+        {
+          "path": "vendor/loader"
+        },
+        {
+          "path": "vendor/loader/tests/fixtures/sidecar-corpus"
+        },
+        {
+          "path": "signatures/loader"
+        },
+        {
+          "path": "mk/vendor.mk"
+        },
+        {
+          "path": "vendor/loader/tools/check-vendor.py"
+        },
+        {
+          "path": "vendor/loader/tools/build-kit.txt"
+        },
+        {
+          "path": "tests/tools/test_vendor_wiring.py"
+        }
+      ],
+      "summary": "Files from the loader are kept under vendor/loader/ at their loader-relative paths: the four SDK headers (sdk role) and the loader's build kit of CEF-001 item 6 and CML-005 (the kit version and the files with their roles are in vendor/loader/tools/build-kit.txt: toolchain pin and build macros, gates and gate fixtures, signature tools and the signature-table library, the fix kit under vendor/loader/lib/fixkit/ and the map-table helper, the native test kit, the staging library, the pin verifier, the memory-budget gate and the module-sidecar tooling with its corpus runner and findings file, item 8c of CML-005 and CEF-001 item 6). The loader's sidecar conformance corpus is vendored under vendor/loader/tests/fixtures/sidecar-corpus/ as role extra, byte for byte with its own PIN.txt, and is read by the kit's corpus runner. The loader's hashed signature windows are kept under signatures/loader/. vendor/loader/pins.txt has the header (loader, base-commit, tag, build-kit-version) and a line per file with its SHA-256, its source (base-commit, or working-tree for a file taken from the loader's uncommitted tree) and its role: kit, loader-windows or extra (the non-kit files: tools/game_process.py and the corpus). verify-vendor runs the loader's own vendored verifier (tools/check-vendor.py): it fails on a mismatch, a missing or unrecorded file, a symlink, an INDEX.md in a directory the record does not vendor into, or a disagreement with the kit list of the stated kit version, and every target that uses a vendored file runs it first. selftest-vendor is this repository's positive control of the wiring (tests/tools/test_vendor_wiring.py); the verifier's own tests and the kit's unit tests are the loader's, apart from the kit's sidecar and memory-gate tests, which run here too. check-sdk-headers compiles the headers as C11 and C++20. Nothing vendored is edited here; a fix is made in the loader and re-vendored.",
+      "title": "Vendored loader SDK headers, build kit and loader signature windows, hash-pinned"
+    },
+    {
+      "alias": "impl.automation-module",
+      "id": "52113c06-2231-527b-acca-d08606a2906d",
+      "kind": "Implementation",
+      "locations": [
+        {
+          "path": "modules/automation/module.cpp"
+        },
+        {
+          "path": "modules/automation/core/pump.cpp"
+        },
+        {
+          "path": "modules/automation/core/pump.h"
+        },
+        {
+          "path": "modules/automation/core/session_kind.h"
+        },
+        {
+          "path": "modules/automation/core/iface.h"
+        },
+        {
+          "path": "modules/automation/core/iface.cpp"
+        },
+        {
+          "path": "modules/automation/core/command.h"
+        },
+        {
+          "path": "modules/automation/core/command.cpp"
+        },
+        {
+          "path": "modules/automation/core/direct_fill.h"
+        },
+        {
+          "path": "modules/automation/core/direct_fill.cpp"
+        },
+        {
+          "path": "modules/automation/core/map_report.h"
+        },
+        {
+          "path": "modules/automation/core/map_report.cpp"
+        },
+        {
+          "path": "modules/automation/marker.h"
+        },
+        {
+          "path": "modules/automation/module.mk"
+        },
+        {
+          "path": "modules/automation/automation.ini"
+        },
+        {
+          "path": "modules/automation/automation.module.ini"
+        },
+        {
+          "path": "vendor/loader/lib/fixkit/pe_text.h"
+        },
+        {
+          "path": "vendor/loader/lib/fixkit/window_scan.h"
+        },
+        {
+          "path": "tests/automation/test_module.cpp"
+        },
+        {
+          "path": "tests/automation/test_pump.cpp"
+        },
+        {
+          "path": "tests/automation/test_iface.cpp"
+        },
+        {
+          "path": "tests/automation/test_command.cpp"
+        },
+        {
+          "path": "tests/automation/test_direct_fill.cpp"
+        },
+        {
+          "path": "tests/automation/test_map_report.cpp"
+        },
+        {
+          "path": "tests/automation/fake_iface.h"
+        },
+        {
+          "path": "tests/automation/fake_fill.h"
+        },
+        {
+          "path": "tests/loader-hosted/test_automation.cpp"
+        },
+        {
+          "path": "tests/loader-hosted/test_automation_fill.cpp"
+        },
+        {
+          "path": "mk/automation.mk"
+        },
+        {
+          "path": "mk/automation-build.mk"
+        },
+        {
+          "path": "mk/automation-sigtable.mk"
+        },
+        {
+          "path": "mk/automation-package.mk"
+        },
+        {
+          "path": "mk/loader-hosted.mk"
+        },
+        {
+          "path": "signatures/exe-gog-4a0c27e6/automation-fill-light.sighash"
+        },
+        {
+          "path": "signatures/exe-gog-4a0c27e6/automation-fill-rebuild.sighash"
+        },
+        {
+          "path": "tools/size-budget-automation.txt"
+        },
+        {
+          "path": "tools/import-allowlist-automation.txt"
+        }
+      ],
+      "provenance": [
+        {
+          "unit": "docs/architecture/adrs/cef/CEF-005-agent-automation-module-separate-developer-package.md"
+        },
+        {
+          "unit": "docs/architecture/adrs/cef/CEF-002-module-state-classification-and-multiplayer-policy.md"
+        },
+        {
+          "ref": "The direct fill callers and the renderer reset, for automation (2026-12-14)",
+          "unit": "docs/minimap-engine-findings.md"
+        }
+      ],
+      "summary": "The automation module DLL, built only by build-automation (never in the default bundle). It declares no option and reads none: whenever the loader starts it (its enabled key is the one switch; the default configuration is the module's section with enabled=true, CEF-005 item 8, and whether a developer has the module at all is decided by listing it in a profile), it runs every feature it is built with. Its descriptor's target is both images (the loader allows interpose only to a module whose target includes the mod DLL), minimum module ABI 1.3 (the loader's map watch), not an adapter and so not held; it imports nothing. Features: (1) the menu console pump (core/pump), which on each loader tick calls AgentRepl.onMenuTick through a bounded python_call; (2) the interface capture (core/iface, CEF-005 item 10): module_init interposes the game DLL's exported CvGlobals::setDLLIFace through the loader, keeps the exe's utility-interface pointer (one atomic word) and forwards to the export, and every call is refused unless the slot is below the interface's count, the vtable pointer is aligned with its words inside the exe's image, and the entry lies in the exe's .text, read once with the kit's vendor/loader/lib/fixkit/pe_text.h (refusal words interface-not-captured, text-unknown, slot-out-of-range, vtable-outside-image, vtable-outside-text, interface-null); slots 1, 115 (menu) and 86 (quit) are confirmed by effect, slot 151 (QuickLoad) was run by S5 (2026-12-15; AUT-002 Decision 7: it loads a game in a game and does nothing useful at the menu, where the module's load-quick leaves a stuck load under a corrupted menu), and the checks cannot catch a wrong slot that lands on another function of the exe; (3) channel P's module half and the commands (core/command, CEF-005 items 11 and 12): after each pump call that reached the console, python_call AgentRepl.automationNext; codes 1 menu (exitingToMainMenu), 2 quit (SetDone(true)), 4 load-quick (QuickLoad), each making only its own calls (these three read no game state; the fill commands of feature (4) do); code 3 (load) is retired by the load redesign (AUT-002): the module consumes it and refuses it with route-removed before the session-kind check, making no call; the code is reserved and never reused, and the module carries no staged-save name (no kStagedSave) and no load branch; (4) the direct-fill commands (core/direct_fill, owner decision 2026-12-14 that widens CEF-005 item 10; FIX-001 ledger row 15): codes 5 fill-light and 6 fill-rebuild call the exe's Rebuild Terrain Light and ReBuildTerrain routines once each, as void __cdecl f(void) [binary: GOG exe, docs/minimap-engine-findings.md, which holds their addresses]. Each routine is located once by its hashed window from the module's own compile-in table (mk/automation-sigtable.mk: the exe images' automation-* windows only, GOG today; the minimap's release table excludes them): this build's RVA through site_verify, else (Steam) a 16-aligned scan of the exe's .text for the GOG window through site_verify (vendor/loader/lib/fixkit/window_scan.h scan_window_checked); exactly one match inside .text or refused (window-missing, window-ambiguous, entry-outside-text), the answer kept. The locate runs from the module's code-ready phase handler (module_on_phase, any context-C phase from code-ready on while a routine is still unknown), never from the tick: the loader answers an exe site_verify only inside one of its callbacks and returns CIVML_ERR_PHASE from a tick, which is why the first build, which located lazily from the tick, logged matches=0 for both windows on the first Steam run (2026-12-14, about 3 ms; live-run fix). The scan now stops at the first answer that is neither a match nor a miss and logs it (refused=status), a miss logs stride=16 asked=n, and a command before any locate is window-missing with reason=not-scanned; counts and RVAs only, no exe byte. Before the call the global read from the window must lie in the image and the terrain chain [[G]+0x8c], its +4 and +0x18 and the holder's texture and pixel buffer must be plausible (not-in-game, no-create-fill); the plausibility checks are plain loads (the module's import list is empty, no VirtualQuery). Never nested, one call per command. An accepted command logs an accepted line naming it and the module's seq before its first call and a result line after, a refused one only the result line. The commands run in the loader's tick, on the Python thread (HOST-002); menu and quit were observed safe at that point of the frame, from a game and from the menu, and so were both fill commands on Steam (2026-12-14); the plausibility checks cannot see a chain being torn down by a menu, load or quit, so the harness hands a fill over only to a confirmed loaded game and never behind such a command (fix001 provoke refuses while a menu, load-quick or quit command has no result yet). The console itself checks ENABLE and ENABLE_WRITE; the module never reads, writes or emulates them. Classified gamestate and none. The session kind is the module's own check (AUT-001), one shared helper (core/session_kind.h): the pump calls only for single or hotseat, the commands act only in single player, every other kind is refused with gate-kind even when the loader's verdict is active, so multiplayer=on never lifts it. DllMain and describe are inert; the marker (marker.h) lets check-no-automation prove a release DLL never holds it; no source can end the process (check-automation-no-exit). The sidecar and default configuration (enabled=true and nothing else) are checked by impl.module-sidecar-check. Built and tested natively under the module fake host (test_module, whose fake loader answers site_verify only inside a phase delivery; test_pump, test_iface, test_command, test_direct_fill over fake_fill.h, including the real committed masks over a synthetic .text with every operand changed) and through the loader's real module host (tests/loader-hosted/test_automation.cpp with the real GOG windows, and test_automation_fill.cpp, where planted windows with every wildcarded operand changed are found by scan at code-ready through the real site_verify and hash). In game: the menu pump answered on the owner's persistent install, and the capture, channel P, menu and quit ran live (quit clean from a game and from the menu). On Steam, 2026-12-14 (a test profile run): both fill windows were found by the code-ready scan with one match each (the addresses are in docs/minimap-engine-findings.md; about 110 ms per scan), and each command made one direct fill with in-create=0 and shade 0 (FIX-001 ledger row 15). Run in game by S5 on 2026-12-15: load-quick, which loads in a game and not at the menu (its in-game rows were judged from the latitude adapter's origin=load log line, before the module's own load line existed). Not yet run in game: the fill commands on GOG (the table path). (5) The popup and map commands (core/command, AUT-003 decisions 7 to 10, owner decisions 2026-12-14 that no popup step depends on the owner and that dismiss-popups does what its name says): code 8 reveal-map makes one named python_call into the console (AgentRepl.automationRevealMap, every plot revealed for the active team through the game's published Python) and logs count=n. Code 7 dismiss-popups never takes a game decision and runs three steps: (a) the engine's own clearQueuedPopups() on the screen-interface object (core/iface, slot 27, counted from the published BTS SDK header CvDLLInterfaceIFaceBase.h line 58, the call the game DLL makes itself at the end of a turn), which drops every queued popup and answers none; (b) one console call, AgentRepl.automationDismissPopups, which hides the known full-screen start and advisor screens that are up (the Dawn of Man, the tech splash, the advisors; never the tech chooser or any other decision screen) by the hide paths the game's shipped Python carries; (c) a read of what is left: isPopupUp() and isPopupQueued() (slots 16 and 17, header lines 45 and 46) and the console's automationScreensLeft. The result line is result=called closed=n cleared=0|1 left=n|unknown, plus native=word when an engine step was refused (a refused step leaves the console's step running); a negative console result is python-error and a failed python_call is the pump's word. A modal engine popup such as a choice is reported in left, never closed. The slots are counted by the method that reproduces the confirmed menu slot 115 and the interface's 148 functions, and stay inferred until a run shows each by effect; the coverage table is AUT-003 decision 10. Single player only, like every command. Built and tested natively (test_command, test_iface over fake_iface.h) and through the loader's real tick and python_call (test_automation.cpp). Run in game on Steam, 2026-12-14 (run wpf-20261214e, staged by spike device-reset): dismiss-popups answered five times with no fault and closed the Dawn of Man screen on its second call (closed=1 cleared=1 left=1 twice, then closed=0 cleared=1 left=0); slots 16, 17 and 27 were called and answered and left followed the screen, while slot 27 dropping a queued popup by effect is unobserved; reveal-map answered count=51968. The size budget was raised to 15872 bytes on 2026-12-15 for the load line (the DLL measures 15360). The fog feature is not built. The run lifecycle of AUT-004 (the quit and relaunch, the hung-quit escalation) is harness code, not part of this DLL. The rendered whole-map capture is harness tooling (CEF-005 items 38 to 40), not part of this DLL. (6) The general load line (core/map_report, AUT-002 Decision 5, 2026-12-15): module_init registers a handler with the loader's map watch (map_watch, ABI 1.3; a refusal is one WARN line, automation: map-watch off reason=register-refused status=n, and the module runs on), and for every ready event the loader hands it the module writes one INFO line, automation: map-ready origin=new-map|load|none|unknown game=n new-maps=n loads=n resets=n missed=n, with the loader's process counters; its tick reads map_state and writes automation: map-watch state=on|pending|unavailable game=n loads=n missed=n (INFO when on or pending, since every normal start ticks before gamedll-ready arms the watch; WARN when unavailable or refused) on the first tick and on each change; missed is logged only when it changes, so a miss with no following map-ready line can surface one tick late. Receiving the event is not a game call (CEF-005 item 10): the handler calls the loader only. The harness's load verdict reads only this line. Tested natively (tests/automation/test_map_report.cpp, test_module.cpp); not yet run in game.",
+      "title": "Agent-automation module (modules/automation): the menu pump, the interface capture, channel P, the commands and the direct-fill commands, its sidecar and tests"
+    },
+    {
+      "alias": "impl.module-sidecar-check",
+      "id": "b14661be-2995-51cf-a9d8-feadbb96d2e2",
+      "kind": "Implementation",
+      "locations": [
+        {
+          "path": "vendor/loader/tools/check-sidecars.py"
+        },
+        {
+          "path": "vendor/loader/tools/sidecar-describe.cpp"
+        },
+        {
+          "path": "vendor/loader/tools/check-option-reads.py"
+        },
+        {
+          "path": "vendor/loader/tools/option-reads.cpp"
+        },
+        {
+          "path": "vendor/loader/mk/sidecars.mk"
+        },
+        {
+          "path": "vendor/loader/tests/tools/test_check_sidecars.py"
+        },
+        {
+          "path": "vendor/loader/tests/tools/test_check_option_reads.py"
+        },
+        {
+          "path": "vendor/loader/tests/tools/test_sidecar_corpus.py"
+        },
+        {
+          "path": "vendor/loader/tests/tools/sidecar-corpus-findings.txt"
+        },
+        {
+          "path": "tools/automation-describe.cpp"
+        },
+        {
+          "path": "tools/check-automation-package.py"
+        },
+        {
+          "path": "tools/check-test-stage.py"
+        },
+        {
+          "path": "tools/stage-manifest.txt"
+        },
+        {
+          "path": "tools/stage-manifest-test.txt"
+        },
+        {
+          "path": "mk/sidecars.mk"
+        },
+        {
+          "path": "tests/tools/test_repo_sidecars.py"
+        },
+        {
+          "path": "tests/tools/test_repo_option_reads.py"
+        },
+        {
+          "path": "adapters/c2c/latitude/c2c-latitude.module.ini"
+        },
+        {
+          "path": "adapters/bts/latitude/bts-latitude.module.ini"
+        },
+        {
+          "path": "modules/minimap/minimap.module.ini"
+        },
+        {
+          "path": "modules/minimap/test/minimap.module.ini"
+        },
+        {
+          "path": "modules/automation/automation.module.ini"
+        },
+        {
+          "path": "modules/automation/automation.ini"
+        }
+      ],
+      "provenance": [
+        {
+          "unit": "docs/architecture/adrs/cef/CEF-004-module-sidecar-agreement-check-and-default-configuration-merge.md"
+        },
+        {
+          "unit": "docs/architecture/adrs/cef/CEF-005-agent-automation-module-separate-developer-package.md"
+        }
+      ],
+      "summary": "The committed SDK-004 sidecar of each module (minimap, the two latitude adapters, the automation module), the sidecar lines of tools/stage-manifest.txt, and the sidecar tooling, which is the loader's build kit's (items 8c and 8d of CML-005 in civ4-mod-loader, kit version 8) and is vendored and pinned under vendor/loader/, never edited here: vendor/loader/tools/check-sidecars.py (the reader and the check, which compares a sidecar with the module's descriptor in both directions: version, builds, needs words, capabilities and the default configuration section), vendor/loader/tools/sidecar-describe.cpp (the module's own descriptor, printed by building the module against the host's recorded descriptor; it clamps its output buffer), the kit's mk/sidecars.mk and the kit's corpus runner (vendor/loader/tests/tools/test_sidecar_corpus.py) with its findings file. The option-reads check (CEF-004 item 5, options against the module's reads): the kit's recorder vendor/loader/tools/option-reads.cpp, built by the kit's fragment from the same sd_module line as the descriptor read-back (the module's for-play sources and the loader's module host compiled in place from LOADER_SRC, under ASan and UBSan), replaces the option_get entry of the CivmlHostApi table the host hands the module with a recorder that forwards to the host's own (no seam in the loader), drives the module through module_init and the phases the host delivers, one process per configuration case, and records that module_init ran; the kit's vendor/loader/tools/check-option-reads.py makes the cases from each sidecar's option schema and fails on an undeclared read, a declared option never read, a declared option not read under an in-range, an out-of-range and a malformed value of its grammar, and a run whose module_init never ran. It runs on the for-play manifest and sources only (make check-option-reads TEST_BUILD=1 is refused: the test build reads probe-scan, which the for-play sidecar leaves undeclared, CEF-004 item 1). The minimap reads exactly divider and allow-unconfirmed-build; each latitude adapter's module_init runs and reads no key, against no declared option. This repository keeps a thin mk/sidecars.mk that sets the manifests (SIDECAR_MANIFEST: the for-play manifest, or the test manifest under TEST_BUILD=1; OPTION_READS_MANIFEST: the for-play manifest, empty under TEST_BUILD=1) and the verify-vendor prerequisite, includes the kit's fragment, keeps the sd_module lines per module and runs the PDB request-list lint (make check-pdb-requests); tests/tools/test_repo_sidecars.py, which runs the vendored sidecar check over what only this repository can prove (the ABI minor the check derives for each module, including the map watch, the mod gate and field_info in a header of an included library, the identities of the two adapters, the capabilities each module announces, the default sections and the staged copies); and tests/tools/test_repo_option_reads.py, which runs the vendored option-reads check with the real recorders over scratch copies of the real sidecars and plants each fault. The needs words are the loader's, in order, with mod-adapter after session-gate: the check refuses mod-adapter beside mod_scope=identities or any [identity.*] section. The optional keys requires and mods (SDK-004 item 4) are read for their grammar only (bad-requires, bad-mods; not compared with the descriptor); names compare without regard to case and the reserved word base in mods matches in any letter case: c2c-latitude says mods=Caveman2Cosmos and bts-latitude mods=base, which civ4ml-manager evaluates before Play. The minimap also has a test sidecar (modules/minimap/test/minimap.module.ini, CEF-006 item 3): the release sidecar with its own title and summary and the hidden test-only option probe-scan, named by the sidecar line of tools/stage-manifest-test.txt; check-test-stage runs the check over the staged test copy, and selftest-stage-test requires the test sidecar to differ from the release one only in the test-only options, title and summary. Agreement with SDK-004 is the kit's test-sidecar-corpus plus the loader's differential gate; the proofs are the kit's selftest-sidecars and selftest-option-reads, this repository's selftest-sidecars-repo and selftest-option-reads-repo, check-option-reads, and the memory gate (the kit's check-memory over tools/memory-budget.txt, wired by mk/memory.mk), all in make check. The automation module's sidecar declares no option and check-automation-package fails any other key in its default configuration, which is the section with enabled=true (CEF-005 item 8).",
+      "title": "Module sidecars, the descriptor-agreement check and the option-reads check (the loader kit's check-sidecars, sidecar-describe, check-option-reads and option-reads, vendored)"
+    },
+    {
+      "alias": "impl.test-harness",
+      "id": "cd1d9577-1d30-5034-b0ea-02c4e1351800",
+      "kind": "Implementation",
+      "locations": [
+        {
+          "path": "harness"
+        },
+        {
+          "path": "harness/civ4-test"
+        },
+        {
+          "path": "harness/profile_run.py"
+        },
+        {
+          "path": "harness/install_record.py"
+        },
+        {
+          "path": "harness/manager.py"
+        },
+        {
+          "path": "harness/launch_hold.py"
+        },
+        {
+          "path": "harness/saves_guard.py"
+        },
+        {
+          "path": "harness/own_game.py"
+        },
+        {
+          "path": "harness/run_lock.py"
+        },
+        {
+          "path": "harness/run_record.py"
+        },
+        {
+          "path": "harness/save_runs.py"
+        },
+        {
+          "path": "harness/quick_slot.py"
+        },
+        {
+          "path": "harness/fix001"
+        },
+        {
+          "path": "harness/fix001/REGENERATE.md"
+        },
+        {
+          "path": "harness/probe/SizeProbe.py"
+        },
+        {
+          "path": "harness/map_dump.py"
+        },
+        {
+          "path": "harness/map_render.py"
+        },
+        {
+          "path": "harness/map_png.py"
+        },
+        {
+          "path": "harness/map_diff.py"
+        },
+        {
+          "path": "harness/map_tools.py"
+        },
+        {
+          "path": "mk/harness.mk"
+        },
+        {
+          "path": "tools/check-manager-contract.py"
+        },
+        {
+          "path": "tools/check-game-api.py"
+        },
+        {
+          "path": "tests/harness"
+        },
+        {
+          "path": "tests/harness/manager-contract"
+        },
+        {
+          "path": "tests/harness/fake_manager.py"
+        },
+        {
+          "path": "tests/harness/fake_proc.py"
+        },
+        {
+          "path": "tests/harness/conftest.py"
+        },
+        {
+          "path": "tests/harness/test_real_manager.py"
+        },
+        {
+          "path": "tests/harness/test_no_real_process_table.py"
+        },
+        {
+          "path": "tests/harness/test_no_go_ahead_ledger.py"
+        },
+        {
+          "path": "tests/harness/test_launch_hold.py"
+        },
+        {
+          "path": "tests/harness/test_saves_guard.py"
+        },
+        {
+          "path": "tests/harness/test_saves_guard_hardening.py"
+        },
+        {
+          "path": "tests/harness/test_saves_guard_origin.py"
+        },
+        {
+          "path": "tests/harness/test_own_game.py"
+        },
+        {
+          "path": "tests/harness/test_own_game_sessions.py"
+        },
+        {
+          "path": "tests/harness/test_run_game_record.py"
+        },
+        {
+          "path": "tests/harness/test_map_tools.py"
+        },
+        {
+          "path": "tests/harness/test_quick_slot.py"
+        },
+        {
+          "path": "tests/harness/test_profile_run.py"
+        },
+        {
+          "path": "tests/harness/test_manager_client.py"
+        },
+        {
+          "path": "harness/guided"
+        },
+        {
+          "path": "harness/guided/flow.py",
+          "symbol": "Flow.load_named"
+        },
+        {
+          "path": "harness/guided/game.py",
+          "symbol": "RealEnv.look"
+        },
+        {
+          "path": "harness/guided/loading.py"
+        },
+        {
+          "path": "harness/guided/logsig.py"
+        },
+        {
+          "path": "harness/console_load.py"
+        },
+        {
+          "path": "harness/auto.py"
+        },
+        {
+          "path": "harness/await_load.py"
+        },
+        {
+          "path": "harness/load_witness.py"
+        },
+        {
+          "path": "harness/loader_map_line.py"
+        },
+        {
+          "path": "tests/harness/test_console_load.py"
+        },
+        {
+          "path": "tests/harness/test_auto.py"
+        },
+        {
+          "path": "tests/harness/test_load_named.py"
+        },
+        {
+          "path": "tests/harness/test_await_load.py"
+        },
+        {
+          "path": "tests/harness/test_load_witness_loader_line.py"
+        },
+        {
+          "path": "tests/harness/test_run_lock.py"
+        },
+        {
+          "path": "harness/pack_phase5.py"
+        },
+        {
+          "path": "harness/pack_spikes.py"
+        },
+        {
+          "path": "tests/harness/test_pack_phase5.py"
+        },
+        {
+          "path": "tests/harness/test_pack_spikes.py"
+        },
+        {
+          "path": "harness/waits.py"
+        },
+        {
+          "path": "tests/harness/test_waits.py"
+        },
+        {
+          "path": "harness/watch_prompts.py"
+        },
+        {
+          "path": "tests/harness/test_prompt_channel.py"
+        }
+      ],
+      "summary": "The agent test harness under harness/ (command harness/civ4-test) with its tests in tests/harness/ (make test-harness, mk/harness.mk, part of make check, over a fake process table and a fake civ4ml-manager that plays back the manager's contract fixtures). It is the CEF-007 client of civ4ml-manager and installs nothing itself: profile runs with a run lock, restore and an independent restore check; a guarded launch that protects the ini and the Saves folder and touches only a game proven to be the run's own; save, load and spike tools; the load witness (AUT-002 Decision 5); measured waits (waits.py); the operator-prompt channel (AUT-004); the FIX-001 saves session (fix001/); the guided flow (guided/); the pack validation drivers (pack_spikes.py, pack_phase5.py), which have no node of their own; and the pak-mapping trace verbs (pak_trace.py). It checks and records no approval. The rules are in CEF-007, the AUT records, harness/INDEX.md and the sub-folder indexes; the pak trace tools are described in docs/pak-mapping-trace-tooling-design.md. The unattended tools and the latitude session tools are their own nodes. The Great Projects spike drivers live under work/spikes and are not described by this node.",
+      "title": "Agent test driver (civ4-test), the FIX-001 session driver and the size probe"
+    },
+    {
+      "alias": "impl.replay-harness",
+      "id": "d2bf9899-a547-5d60-93f1-885936c89b09",
+      "kind": "Implementation",
+      "locations": [
+        {
+          "path": "harness/replay.py"
+        },
+        {
+          "path": "harness/replay_digest.py"
+        },
+        {
+          "path": "harness/replay_dump.py"
+        },
+        {
+          "path": "harness/repl_client.py",
+          "symbol": "play_one_turn"
+        },
+        {
+          "path": "harness/profile_run.py",
+          "symbol": "spec_flags"
+        },
+        {
+          "path": "harness/module_state.py"
+        },
+        {
+          "path": "harness/recovery.py"
+        },
+        {
+          "path": "harness/signal_hold.py"
+        },
+        {
+          "path": "tests/harness/test_replay.py"
+        },
+        {
+          "path": "tests/harness/test_replay_digest.py"
+        },
+        {
+          "path": "tests/harness/test_profile_map_stage.py"
+        },
+        {
+          "path": "tests/harness/test_replay_safety.py"
+        },
+        {
+          "path": "tests/harness/test_replay_signals.py"
+        },
+        {
+          "path": "tests/harness/test_recovery.py"
+        },
+        {
+          "path": "tests/harness/test_signal_hold.py"
+        }
+      ],
+      "provenance": [
+        {
+          "unit": "docs/architecture/adrs/aut/AUT-006-deterministic-two-run-replay.md"
+        },
+        {
+          "unit": "docs/architecture/adrs/cef/CEF-006-test-artefacts-are-test-kind-stages.md"
+        }
+      ],
+      "summary": "`civ4-test replay run|compare` (harness/replay.py): two profile runs from one save and one command list (`turns N`, `exec FILE`), each applied, launched with the save, ended and restored; per-turn digests of digest-format 2 (harness/replay_digest.py; version 1 dumps are still read, a version 1 and a version 2 recording give no verdict) over state read through AgentRepl (harness/replay_dump.py: plots from the map dump, units and cities paged and checked against the game's counts, the project table from civ4-great-projects' `civgp_c2c_replaytext.project_lines()` and `project_detail_lines()`, two lines a project (pool, progress and state; then the type's numbers and the contributions), in one write-mode request, a framework without the second function making the run incomplete, empty and said not compared where the framework is absent, a framework that cannot give its table making the run incomplete, one that answered in one pass only giving no verdict; the SHA-256 of each listed stage's MANIFEST.sha256 recorded before the launch and read again after the recording); the first difference with mapdiff, or the first differing project with each differing part of its second line (mode, direction, holders, a contribution by player and source); the `planted`, `planted-project` and `reload` controls; offline compare. A planted control changes the second of two runs after its first turn and behaves only when the first difference is at that turn: `planted` changes one plot's terrain and needs a difference in `plots` with the planted terrain at that plot; `planted-project` gives the first project under construction that still needs work some work in its pool, through the framework's own `add_work` and `update` (the write request is in harness/replay_dump.py), and needs a difference in `projects` in that project and no other, with the lines the plant gave. A plant that cannot be made leaves the run incomplete (exit 2). Each module's state in both passes is read from the loader log (harness/module_state.py), read again after the game has ended so that a fault during the quit counts, printed beside the verdict and stored. No verdict (no EQUAL or DIFFERS line, no verdict file, exit 2) when a module named by `--under-test` was not active in both passes (a name outside the profile is refused before anything starts), when a stage's MANIFEST.sha256 changed during a run or between the two runs, or when `--expect-projects` meets equal digests and no project at the last turn. A game whose option takes a new random seed on reload is refused (exit 4) before its first turn. A step the loader refused with its phase error is sent again under a fixed limit and recorded in repeats.json. Signals are held while a run is applied or restored (harness/signal_hold.py), and a run that could not be put back names how to recover (harness/recovery.py): a run records the ini backups it makes and its recovery puts back only those, a run does not start beside another launch's backup, `--restore-ini` refuses while another run holds the run lock, `loader recover` is named before `profile restore` when the run's own apply was cut short, a damaged Saves backup folder is refused with the way out by hand, and launch-hold gives up without restoring anything when the process table stays unreadable. Exit codes 0 equal, 1 differs, 2 usage or an unreadable or incomplete run or no verdict, 3 a game is running, 4 refused, 5 a file error, 12 AgentRepl write mode off, 19 a planted control did not behave, 70 an unexpected error, 130 interrupted. It refuses to run or compare (exit 4) while either of AUT-006's two digest-form subsections (version 1, version 2) is not marked accepted. Turns are played by AI autoplay in single player only. The test profile writer (harness/profile_run.py, spec_flags) flags, without refusing, a module of a for-play stage whose sidecar needs a PDB map when the profile lists no map-only test stage.",
+      "title": "Two-run replay verb and the replay profile's map check"
+    },
+    {
+      "alias": "impl.unattended-test-tools",
+      "description": "Live-run fixes (2026-12-14, wpf run 2). A capture failure in spike device-reset is exit 9, never a traceback: Env.geometry, Env.read_png and Env.check_display turn capture.CaptureProblem into HarnessError(9); an unreadable after-picture ends with a reset-verdict.json (outcome capture-unreadable) after the restore. A read-only display pre-check (harness/capture.py display_check: loginctl LockedHint, then the window's presence) refuses with exit 9 in spike capture and in device-reset (after the gates, before the manifest is written or any mode is set). Amended 2026-12-15 (run s5-20261215): an X map state of IsUnMapped cannot tell a minimised window from one that is merely covered or on another workspace, so capture.window_presence asks the window manager (xprop WM_STATE and _NET_WM_STATE, read only): Iconic or hidden is MINIMISED, anything else not viewable is NOT_DRAWN (a missing or failing xprop gives NOT_DRAWN). spike capture refuses only a minimised window (\"window minimised\", exit 9) and tries a not-drawn one with a warning, ending in exit 9 \"the window is not drawn\" only if every method fails; device-reset still refuses a not-drawn window (\"window not drawn\"), because a mode change must not start unless the compare can be captured. Not verified on the real display (needs a live run). civ4-test launch-hold, after restoring the ini, reads the newest loader session log written since the launch (harness/loader_logs.py session_end); a log without \"ledger: clean-exit marked=1\" is \"game ended without a clean exit\" and exit 18 (a non-zero crash-ledger slot is supporting evidence only; no log since the launch is unknown and not flagged). Tests: tests/harness/test_device_reset.py, test_capture.py, test_launch_hold.py. Live-run fixes (2026-12-14, wpf run 4; run in game in wpf-20261214e): device-reset checks the WINDOW's own size, not only the getter, after each change (the new mode's size; the original size for anti-aliasing) and after the restore (originals.geometry), and captures for the compare only at the original size; the outcome labels are named by the deciding step (restore-failed only for a getter that does not read back; window-not-restored, change-window-mismatch, picture-size-mismatch, not-comparable, screen-not-ready, region-differs, change-not-applied, capture-unreadable, pass), the window ones with the expected and observed sizes. Before the before capture it stages the automation module's dismiss-popups and reveal-map commands through the console, with no operator (AUT-003 decisions 7 to 10; --no-dismiss, --no-reveal, --command-timeout): dismiss-popups clears the queued popups, hides the open start and advisor screens and reports closed, cleared and left (a choice popup is never answered and counts in left); reveal-map reveals every plot for the active team. It then waits for a screen with no modal popup and left 0 (compare_captures.popup_problem, a heuristic of the picture, plus the module's left; dismiss-popups is asked again each poll; a popup still up or left above 0 at the timeout is screen-not-ready; an unknown left does not block), and with neither --view nor --rect it derives the view file from the before capture (compare_captures.derive_view, written as view-STAMP.json) so the same-view check runs. A setting left changed by an interrupted run of either route is put back first. civ4-test new-game stages dismiss-popups after detection (--keep-popups skips it) and records closed, cleared and left as popups in the result. Phase F of harness/fix001/session_driver.py runs fix001 provoke and spike device-reset on both routes itself as auto steps (no operator action, no cheat code, no terminal), anti-aliasing first; the minimap's OFF is its DLL absent (CEF-002), so its unused off-profile constant is gone. Harness fixes after wpf run 5 (2026-12-14, built; run in game in run 6, wpf-20261214f, except new-game's repeat): the profile spec carries a pack's target filter (manager.PackSpec; --pack ID:target=mod:FOLDER is passed as --pack-target ID=TARGET, CMM-011 item 2; the session driver's test profile lists rapid_rotator filtered to Caveman2Cosmos like the owner's profile). device-reset models the window as following only the previous change of value (run 5: the same value again did nothing), so it no longer applies a setter again; a resolution restore whose window lags walks once through another mode and back (--restore-walks), each step's window recorded in the verdict's window_model; at least two checked steps all at the previous size give the outcome window-lags; before any change the window must be the size of the getter's mode (start-window-mismatch, exit 4), so the anti-aliasing route runs before the resolution route; the reset trace is read into the verdict whatever the restore did. compare_captures tolerates, after the blinking unit marker, at most FAINT_MAX_PIXELS (4) pixels each off by at most FAINT_MAX_DELTA (1) level (owner decision 2026-12-14; run 5's anti-aliasing compare was 1 of 37961 pixels, 1 level) and reports the raw count, the raw maximum and what was tolerated. dismiss-popups is asked again while left is above 0 (automation_log.repeat_dismiss; --dismiss-repeats, --dismiss-gap) in device-reset and new-game. AgentRepl's automationRevealMap also asks the game to redraw the minimap (CyMap.updateMinimapColor, the interface and engine minimap dirty bits; AUT-003 decision 8). Stability gate (built after wpf run 6, code only, to be run in game in run 7): before the before capture, device-reset captures the compare region every STABLE_INTERVAL (1 s) until STABLE_CONSECUTIVE (2) successive pairs are identical within the compare tolerance, for at most STABLE_TIMEOUT (30 s; --stable-timeout, --stable-interval, --stable-consecutive); a region that never settles is the outcome screen-not-stable (exit 4, nothing changed), and the before capture must equal the last stable one. The verdict carries stability (captures taken, seconds, last difference, every pair), ready_vs_before and, for a compare that still differs, reading: after a stable start the change came from the reset, which FIX-001 treats as a real finding and not a harness fault. automationRevealMap writes the number of redraw steps it ran to the console's audit.log.",
+      "id": "ff542ee0-dccb-5f8a-a12f-a49549f996fc",
+      "kind": "Implementation",
+      "locations": [
+        {
+          "path": "harness/new_game.py"
+        },
+        {
+          "path": "harness/map_census.py"
+        },
+        {
+          "path": "harness/guided/quickstart.py"
+        },
+        {
+          "path": "harness/guided/notify.py"
+        },
+        {
+          "path": "harness/mapscript_wrapper.py"
+        },
+        {
+          "path": "harness/probe/MapScriptWrapper.py"
+        },
+        {
+          "path": "harness/automation_log.py"
+        },
+        {
+          "path": "harness/hung_quit.py"
+        },
+        {
+          "path": "harness/guided/lifecycle.py"
+        },
+        {
+          "path": "harness/fix001/provoke.py"
+        },
+        {
+          "path": "harness/fix001/session_checks.py"
+        },
+        {
+          "path": "harness/device_reset.py"
+        },
+        {
+          "path": "harness/capture.py"
+        },
+        {
+          "path": "harness/compare_captures.py"
+        },
+        {
+          "path": "harness/api_survey.py"
+        },
+        {
+          "path": "harness/probe_size.py"
+        },
+        {
+          "path": "tests/harness/test_new_game.py"
+        },
+        {
+          "path": "tests/harness/test_map_census.py"
+        },
+        {
+          "path": "tests/harness/test_guided_signals.py"
+        },
+        {
+          "path": "tests/harness/test_mapscript_wrapper.py"
+        },
+        {
+          "path": "tests/harness/test_automation_log.py"
+        },
+        {
+          "path": "tests/harness/test_device_reset.py"
+        },
+        {
+          "path": "tests/harness/test_capture.py"
+        },
+        {
+          "path": "tests/harness/test_api_survey.py"
+        },
+        {
+          "path": "tests/harness/test_no_signal_in_new_tools.py"
+        },
+        {
+          "path": "tests/harness/test_hung_quit.py"
+        },
+        {
+          "path": "tests/harness/fix001/test_provoke.py"
+        },
+        {
+          "path": "tests/harness/fix001/test_trace_reset.py"
+        }
+      ],
+      "provenance": [
+        {
+          "unit": "docs/architecture/adrs/cef/CEF-005-agent-automation-module-separate-developer-package.md"
+        },
+        {
+          "unit": "docs/architecture/adrs/cef/CEF-007-harness-applies-manager-profiles-and-installs-nothing.md"
+        },
+        {
+          "unit": "docs/architecture/adrs/cef/CEF-006-test-artefacts-are-test-kind-stages.md"
+        }
+      ],
+      "summary": "The harness tools that drive a Civ4 test with no operator in the game UI (owner decisions G1 to G3 and the API survey, 2026-12-14). civ4-test new-game (harness/new_game.py) starts a single-player game in one launch of a profile run: [CONFIG] quickstart=1 and the [GAME] keys (Map, WorldSize, SeaLevel, Climate, GameSpeed, Era, QuickHandicap, gametype=singlePlayer, optional [CONFIG] maprandseed) under the ini guard, every key checked against the ini before anything changes; with a size or map options a run-scoped wrapper map script (harness/mapscript_wrapper.py over the Python 2.4 template harness/probe/MapScriptWrapper.py) is placed under the run's placement ledger, delegating every public callable to the installed mod's target and pinning getGridSize and getCustomMapOptionDefault only (no mod code copied). The wrapper holds an import statement for its target and gets it by name through the game's own importer, with the target's absolute path (Z:, links resolved) as the fallback; it derives nothing from __file__, which the game sets to assets/NAME.py [observed: the game's Python logs, Steam]. The game is detected by a new console session reaching context: game; a menu that lasts or no session is quickstart-not-honoured (exit 16, no automatic fallback); a map script the game could not load is map-script-failed (exit 1), found by mapscript_wrapper.GameLogs in what this session wrote to PythonErr.log and PythonDbg.log and quoted, because the game goes on with a map of its own; what the game honoured is read back read-only into new-game-STAMP.json; the game ends through the automation module's quit (staged with automationStage, accepted and result=called read from the loader log), else the operator's Exit Game block. make-save --start quickstart (the default) is new-game plus the console save (never over an existing save, the size checked first, sha256 recorded by exclusive create; when the logs show a failed map script only as the game ends, the save stays and its record is removed); --start operator keeps the menu flow. A Saves folder or an ini that could not be put back is exit 5 in every launching command, whatever error stopped the run (save_runs.hides_failed_restore; launch-hold has the same rule); a game that is still up, or changed files left beside a game that is not the run's, keep their own code. civ4-test map-census (harness/map_census.py, 2026-12-22) is new-game plus the census of the map it made, through new_game.run's after_game hook, with no launch path of its own: the wrapper map script also carries civ4-map-scripts' census module and the environment variables it reads, sets both up at its import before the target is loaded (the manager's launch hands no environment on and a pack stage never holds the module), and stays the one placed file; the module is made under a name with no dot, so that its own imports are absolute, because in a module with a dotted name whose package is not loaded even import os fails [observed: PythonDbg.log, Steam, 2026-12-22, and the game's python24.dll run by itself]; an import hook answers with it when the pack imports its full name, and it is the first entry of sys.meta_path, because the game's own hook takes every name and takes the last entry off while it retries one [binary: exe-gog-4a0c27e6, 2026-12-22, the import hook being plain text in the file]; the census is moved from the game's Logs folder to census-STAMP.json in the run folder, and a map script not built on cmlpack_flexible_space is refused before the launch. map-census seed-check compares one seed between the game and civ4-map-scripts' host harness, one launch per layer (the map generator's draws with --verify-rng, then the whole map with --compare); the first failure ends it. A census from before the start positions were placed is compared without them; a later one that holds none is compared as it is, and the output and the result file give the census's own reason. Its first real run (Steam, 2026-12-22) took no census: the wrapper, which had never run in the real game before, looked for its target beside its __file__ and made the census module under a dotted name whose package was not loaded, so neither loaded; the launch, the guards and the end worked [observed: run log, PythonDbg.log, PythonErr.log]. The corrected wrapper is tested with a stand-in for the game's importer (tests/harness/game_python.py, this repository's own code), was checked outside the game with the game's python24.dll and the GOG exe's import hook, and then passed in the real game the same day (Steam, Caveman2Cosmos): map-census run brought back the census of an 84x128 map with the forced seed, and seed-check --rng matched all 64 draws and the closing state; the target was imported by name, and the census was the second of the two the script writes, taken at normalizeAddExtras [observed: run logs, PythonDbg.log, the censuses]. Not run in the real game: the map layer (--map), Heroic, and the fallback path on Z:, which was not needed. harness/automation_log.py is the one parser of the module's accepted and result lines and their word categories, the log tail and the stage request. civ4-test fix001 provoke (harness/fix001/provoke.py) stages fill-light or fill-rebuild in a run's game, maps the module's result word to an exit code, waits for the next in-create=0 fill and runs session_checks trace-shade and trace-direct on a log snapshot; the fill is read from the log slice between the command's accepted line and the next accepted line (session_checks.command_slice), because the module logs the fill before its result=called line. civ4-test spike device-reset (harness/device_reset.py) changes the resolution or anti-aliasing through CyUserProfile with the originals read once into a manifest, waits for a screen with no modal popup and for a stability gate, captures before and after, checks the window's own size after the change and after the restore, restores in finally with a read-back, compares the minimap region (compare_captures.region_compare, with a view derived from the before capture when none is given) and counts the reset-trace module's enter/exit pairs between the captures (session_checks trace-reset) into reset-verdict.json, whose outcome is named by the deciding step. civ4-test spike api-survey (harness/api_survey.py) writes dir() of the exe-exported Cy* classes, read only, as JSON outside every repository; because it sends a read-only request, AgentRepl scans it against its refuse list (among the words CyMessageControl and sendModNetMessage) and refuses the whole request, so a class on that list cannot be surveyed (H3, 2026-12-16; the M0 re-run of 2026-12-16 stopped there), while a write request (#@ write with ENABLE_WRITE on) is not scanned and is how the M0 spike sent mod network messages; the tool never sends a write, and the harness's default classes never named the refused one. Only harness/hung_quit.py may signal a process: the exact game pid the run recorded in run-game.json, after a requested clean quit failed to finish, SIGTERM then SIGKILL, guarded and always a FAIL hung-quit (CEF-005 item 15, AUT-004); harness/guided/lifecycle.py's quit_and_relaunch (quit, wait for neither running nor lingering, relaunch with /FXSLOAD) calls it and signals nothing itself. None of the other tools here signals or kills a process, and a source scan in tests/harness/test_no_signal_in_new_tools.py fails on a signal call in any harness file but hung_quit.py. Tested over the fake manager, the fake process table and a fake console, with mutation proofs for a save without the size check, a missing ini restore and a device-reset with no restore. Run in game on Steam, 2026-12-14 (test profile runs): new-game by quickstart reached context game in 20 to 30 s with every requested setting honoured, the size through the size probe (AUT-003; the wrapper script was not part of those runs); provoke's fills ran for both routines and the trace checks passed (FIX-001 ledger row 15); after the anchor fix, provoke's own verdict was exit 0 for both routines in a live game (run wpf-20261214d). device-reset first ran by resolution with the desktop unlocked (run wpf-20261214d): four reset pairs were traced between the captures and a direct fill afterwards had its device texture, but the game's window followed one change behind the getter, so the compare did not run (exit 1; the run's reset-verdict.json mislabelled it restore-failed). The window check, the bounded setter retry, the honest labels, the popup wait and the derived view file are the code fixes made after that run; they ran in game (run wpf-20261214e): the resolution route ended window-not-restored, and the anti-aliasing route reached the compare with view_checked true and ended region-differs (1 of 37961 pixels, 1 level per channel). Each console mode change also raised C2C's options-screen refresh exception popup (with HidePythonExceptions=1 set by launch-hold, the exception reaches PythonErr.log only and no popup window appears); the module's quit still ended the game cleanly. Run 6 (run wpf-20261214f, anti-aliasing first, the test profile carrying rapid_rotator's target filter) and run 7 (run wpf-20261214g, with the stability gate): the start-window check passed on both routes; the resolution route ended window-lags as modelled (follows previous-change over 4 steps, 8 reset pairs); the anti-aliasing route started from a stable minimap and held every condition but the picture: 1526 of 32400 pixels in the minimap's land band differed by up to 36 levels, outside the tolerance, identically in both runs, with its cause a gap; trace-tex passed after both routes. FIX-001 ledger row 24 is met by the owner's ruling of 2026-12-14 that this band change is acceptable; the finding stays open, and its diagnosis (two anti-aliasing round trips in one launch, and a launch with --no-reveal) is a follow-up, not a blocker. Not yet observed: maprandseed repeatability, the human-count read-back, GOG, and the hung-quit ladder in a game.",
+      "title": "Unattended test tools: new-game by quickstart, the map census and seed check, the automation-log parser, fix001 provoke, spike device-reset and spike api-survey"
+    }
+  ],
+  "rank": 20,
+  "references": [
+    {
+      "from": "1af380e6-b3ce-5aa1-8963-99a5f527719c",
+      "id": "21042139-a149-5cc7-a64d-b202f32386e9",
+      "kind": "Relates",
+      "to": "a51b7632-8fee-5063-9deb-b041e69e177c"
+    },
+    {
+      "from": "247bbb28-6292-53dc-a86b-482bf9a00e11",
+      "id": "25ab2ad4-1e6c-5aec-9fde-54720638495e",
+      "kind": "Implements",
+      "to": "4c899f13-57ea-5320-83ad-c8777ef84b4b"
+    },
+    {
+      "from": "d2bf9899-a547-5d60-93f1-885936c89b09",
+      "id": "2fe2add7-86f6-54df-84d7-bac946adb382",
+      "kind": "Implements",
+      "to": "d9487034-a3cc-5037-bf23-f8b8b07ea966"
+    },
+    {
+      "from": "cd1d9577-1d30-5034-b0ea-02c4e1351800",
+      "id": "3ebd9fc6-a89e-5036-8c03-c7807b22b4b7",
+      "kind": "Implements",
+      "to": "d762940a-8c29-561e-98c7-bc4004b18763"
+    },
+    {
+      "from": "cd1d9577-1d30-5034-b0ea-02c4e1351800",
+      "id": "41f0970c-4cf0-549f-a097-47793c20cb18",
+      "kind": "Implements",
+      "to": "a318c1c3-cfb6-5442-89e7-dc4a5c2dec3b"
+    },
+    {
+      "from": "247bbb28-6292-53dc-a86b-482bf9a00e11",
+      "id": "4ffd49f3-5fcb-5f2c-818e-919a065081e6",
+      "kind": "Implements",
+      "to": "e1b72a79-a4b7-571e-a28c-d7c1eb5db50a"
+    },
+    {
+      "from": "ff542ee0-dccb-5f8a-a12f-a49549f996fc",
+      "id": "55573b19-eb8d-528f-a4c7-55a74c8b2a80",
+      "kind": "Implements",
+      "to": "352cc866-1664-530e-a361-4c0384f626f9"
+    },
+    {
+      "from": "1af380e6-b3ce-5aa1-8963-99a5f527719c",
+      "id": "59077f2d-a9a1-580f-b337-9b47904da1f6",
+      "kind": "Implements",
+      "to": "ccce7c2f-75e0-5095-bf6c-42b4df0aecbb"
+    },
+    {
+      "from": "119f391f-5f65-5985-807b-68297bb8e049",
+      "id": "6a242103-e47d-5f20-8845-838f5bebb213",
+      "kind": "Implements",
+      "to": "00191794-e646-50f0-b658-c5e1716c089a"
+    },
+    {
+      "from": "52113c06-2231-527b-acca-d08606a2906d",
+      "id": "7419021a-000b-52fd-a107-71e416dbcaea",
+      "kind": "Implements",
+      "to": "3c129b5b-1d2b-55a8-a8ef-c39f85281c1a"
+    },
+    {
+      "from": "b14661be-2995-51cf-a9d8-feadbb96d2e2",
+      "id": "75382049-29a7-5bb6-a7c6-541924d4068c",
+      "kind": "Relates",
+      "to": "4c899f13-57ea-5320-83ad-c8777ef84b4b"
+    },
+    {
+      "from": "52113c06-2231-527b-acca-d08606a2906d",
+      "id": "8150c4a2-efde-56ea-8bb7-d713d84db6b7",
+      "kind": "Implements",
+      "to": "9df32afc-523b-5db0-b970-ea625dd7bab1"
+    },
+    {
+      "from": "52113c06-2231-527b-acca-d08606a2906d",
+      "id": "905ba740-119e-5d79-9d29-2420e176c790",
+      "kind": "Implements",
+      "to": "4c899f13-57ea-5320-83ad-c8777ef84b4b"
+    },
+    {
+      "from": "b14661be-2995-51cf-a9d8-feadbb96d2e2",
+      "id": "98ebb9ab-5d30-5708-8607-60a05eca38c5",
+      "kind": "Implements",
+      "to": "2164fd4d-2712-5dc3-8773-ba8f9f87df89"
+    },
+    {
+      "from": "52113c06-2231-527b-acca-d08606a2906d",
+      "id": "9d2ac9d0-e01e-5b8b-8d4a-cc6168a74f06",
+      "kind": "Implements",
+      "to": "d762940a-8c29-561e-98c7-bc4004b18763"
+    },
+    {
+      "from": "119f391f-5f65-5985-807b-68297bb8e049",
+      "id": "a93a17cf-7144-56b7-a248-75150d8ad062",
+      "kind": "Implements",
+      "to": "ccce7c2f-75e0-5095-bf6c-42b4df0aecbb"
+    },
+    {
+      "from": "cd1d9577-1d30-5034-b0ea-02c4e1351800",
+      "id": "bc14cc8c-3bfd-57b7-9efb-2191c106c645",
+      "kind": "Relates",
+      "to": "a51b7632-8fee-5063-9deb-b041e69e177c"
+    },
+    {
+      "from": "2fbf5a0e-bcd2-5651-9129-ad5135411a2d",
+      "id": "ee4d5a15-fccd-5046-837c-bd2d9e79a4ab",
+      "kind": "Implements",
+      "to": "ce55d5c5-4ea7-5b0f-b1b1-ec52da94d229"
+    },
+    {
+      "from": "247bbb28-6292-53dc-a86b-482bf9a00e11",
+      "id": "f4321648-1761-5de1-8c2f-74f41468e1b9",
+      "kind": "Implements",
+      "to": "af52d3cc-a362-55f7-96d1-2c471fe0c50d"
+    },
+    {
+      "from": "cd1d9577-1d30-5034-b0ea-02c4e1351800",
+      "id": "f81b4c83-6cda-52d5-9da0-168128635e93",
+      "kind": "Implements",
+      "to": "c4e42892-3d81-5c6b-a55c-0604707bb1f2"
+    },
+    {
+      "from": "52113c06-2231-527b-acca-d08606a2906d",
+      "id": "fc7318c3-f80f-5b9a-b707-87f260188e9d",
+      "kind": "Implements",
+      "to": "be236f3a-d92a-5cc6-9e63-c0a33d2156b0"
+    }
+  ],
+  "schemaVersion": 1,
+  "title": "Implementation: build, gates, vendored loader set and signature table"
+}

@@ -1,0 +1,218 @@
+{
+  "alias": "req-fix-pak",
+  "edges": [],
+  "id": "6642b95d-2a76-52a8-aaa4-204e0728dd9e",
+  "kind": "Requirement",
+  "nodes": [
+    {
+      "alias": "fix-003.1",
+      "id": "14e509a6-40d7-59e6-bde2-0766c016f01a",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "Decision 1",
+          "unit": "docs/architecture/adrs/fix/FIX-003-pak-memory-mapping-lever-deferred.md"
+        }
+      ],
+      "summary": "FIX-003 Decision 1. The record holds the wording; this node is its commitment as a traceable element.",
+      "title": "FIX-003 1: Establish why the six packs stay mapped first"
+    },
+    {
+      "alias": "fix-004.9",
+      "id": "23d04994-5954-5663-b6c5-ab72e684d501",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "Decision 9",
+          "unit": "docs/architecture/adrs/fix/FIX-004-pak-mapping-key-honoured-at-the-catalog-call.md"
+        }
+      ],
+      "summary": "FIX-004 Decision 9. The record holds the wording; this node is its commitment as a traceable element.",
+      "title": "FIX-004 9: Off by default: the ini key is the switch"
+    },
+    {
+      "alias": "fix-003.2",
+      "id": "3d1d1a22-a0f3-56f5-9bcd-228706f6046e",
+      "kind": "Requirement",
+      "marks": {
+        "intentional": {
+          "date": "2026-12-28",
+          "reason": "A commitment on the order of work, which no code realises: the lever was chosen after the cause was known, and FIX-004, which supersedes FIX-003, records it."
+        }
+      },
+      "provenance": [
+        {
+          "ref": "Decision 2",
+          "unit": "docs/architecture/adrs/fix/FIX-003-pak-memory-mapping-lever-deferred.md"
+        }
+      ],
+      "summary": "FIX-003 Decision 2. The record holds the wording; this node is its commitment as a traceable element.",
+      "title": "FIX-003 2: Choose the lever only after the cause is known"
+    },
+    {
+      "alias": "fix-004.7",
+      "id": "4303690a-0f6d-585f-b2b6-12a7164ecc60",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "Decision 7",
+          "unit": "docs/architecture/adrs/fix/FIX-004-pak-mapping-key-honoured-at-the-catalog-call.md"
+        }
+      ],
+      "summary": "FIX-004 Decision 7. The record holds the wording; this node is its commitment as a traceable element.",
+      "title": "FIX-004 7: Game-data writes go through the loader's data_claim and data_write"
+    },
+    {
+      "alias": "fix-004.4",
+      "id": "4aa3cedf-4566-5dc6-8282-fee5a077264b",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "Decision 4",
+          "unit": "docs/architecture/adrs/fix/FIX-004-pak-mapping-key-honoured-at-the-catalog-call.md"
+        }
+      ],
+      "summary": "FIX-004 Decision 4. The record holds the wording; this node is its commitment as a traceable element.",
+      "title": "FIX-004 4: Write only the flag byte and the ini object's current group, which is put back"
+    },
+    {
+      "alias": "fix-003.4",
+      "id": "57edbfe6-1168-57d7-b680-286b24e0b6ff",
+      "kind": "Requirement",
+      "marks": {
+        "intentional": {
+          "date": "2026-12-28",
+          "reason": "A duty to classify a resulting module, carried out under FIX-004 item 8 (FIX-004 supersedes FIX-003)."
+        }
+      },
+      "provenance": [
+        {
+          "ref": "Decision 4",
+          "unit": "docs/architecture/adrs/fix/FIX-003-pak-memory-mapping-lever-deferred.md"
+        }
+      ],
+      "summary": "FIX-003 Decision 4. The record holds the wording; this node is its commitment as a traceable element.",
+      "title": "FIX-003 4: A resulting module is classified when written"
+    },
+    {
+      "alias": "fix-004.3",
+      "id": "735ae968-235e-5e8b-a8f4-c75b164de894",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "Decision 3",
+          "unit": "docs/architecture/adrs/fix/FIX-004-pak-mapping-key-honoured-at-the-catalog-call.md"
+        }
+      ],
+      "summary": "FIX-004 Decision 3. The record holds the wording; this node is its commitment as a traceable element.",
+      "title": "FIX-004 3: Set mapping off only when the key is present and nonzero, and never force the flag"
+    },
+    {
+      "alias": "fix-004.8",
+      "id": "7a399a9a-af69-57aa-b8ef-c08acc9b062c",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "Decision 8",
+          "unit": "docs/architecture/adrs/fix/FIX-004-pak-mapping-key-honoured-at-the-catalog-call.md"
+        }
+      ],
+      "summary": "FIX-004 Decision 8. The record holds the wording; this node is its commitment as a traceable element.",
+      "title": "FIX-004 8: Classified presentation, state none"
+    },
+    {
+      "alias": "fix-004.2",
+      "id": "a69316f9-a7c6-5d17-9efa-f51561868d4f",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "Decision 2",
+          "unit": "docs/architecture/adrs/fix/FIX-004-pak-mapping-key-honoured-at-the-catalog-call.md"
+        }
+      ],
+      "summary": "FIX-004 Decision 2. The record holds the wording; this node is its commitment as a traceable element.",
+      "title": "FIX-004 2: Read the key from the loaded ini object with the game's own section and key lookups"
+    },
+    {
+      "alias": "fix-004.1",
+      "id": "b88a1e97-fbaa-5d60-ab0f-bdf61fd3acb0",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "Decision 1",
+          "unit": "docs/architecture/adrs/fix/FIX-004-pak-mapping-key-honoured-at-the-catalog-call.md"
+        }
+      ],
+      "summary": "FIX-004 Decision 1. The record holds the wording; this node is its commitment as a traceable element.",
+      "title": "FIX-004 1: Act at the one call from the start-up function to the file catalog init"
+    },
+    {
+      "alias": "fix-004.5",
+      "id": "cb2c8916-eb40-5f39-b5de-8da94e1a7402",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "Decision 5",
+          "unit": "docs/architecture/adrs/fix/FIX-004-pak-mapping-key-honoured-at-the-catalog-call.md"
+        }
+      ],
+      "summary": "FIX-004 Decision 5. The record holds the wording; this node is its commitment as a traceable element.",
+      "title": "FIX-004 5: Verify every site by a hashed window and do nothing, with a log line, on any failure"
+    },
+    {
+      "alias": "fix-003.3",
+      "id": "cce4f384-dd8a-56dd-a229-79d7b31f639b",
+      "kind": "Requirement",
+      "marks": {
+        "intentional": {
+          "date": "2026-12-28",
+          "reason": "A condition on how an ordering cause would be handled: the cause was an ordering one, and how it is handled is decided and built under FIX-004, which supersedes FIX-003."
+        }
+      },
+      "provenance": [
+        {
+          "ref": "Decision 3",
+          "unit": "docs/architecture/adrs/fix/FIX-003-pak-memory-mapping-lever-deferred.md"
+        }
+      ],
+      "summary": "FIX-003 Decision 3. The record holds the wording; this node is its commitment as a traceable element.",
+      "title": "FIX-003 3: An ordering cause needs the loader earliest safe point"
+    },
+    {
+      "alias": "fix-003.5",
+      "id": "cf78fd69-71f6-5366-8f5e-663ea7912bdc",
+      "kind": "Requirement",
+      "marks": {
+        "intentional": {
+          "date": "2026-12-28",
+          "reason": "A revision duty of the record itself, met by its supersession through FIX-004 on 2026-12-28; no code realises it."
+        }
+      },
+      "provenance": [
+        {
+          "ref": "Decision 5",
+          "unit": "docs/architecture/adrs/fix/FIX-003-pak-memory-mapping-lever-deferred.md"
+        }
+      ],
+      "summary": "FIX-003 Decision 5. The record holds the wording; this node is its commitment as a traceable element.",
+      "title": "FIX-003 5: Record is revised when the cause is known, or superseded"
+    },
+    {
+      "alias": "fix-004.6",
+      "id": "ead3b217-4003-53d2-b9d7-79c7826b4cb2",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "Decision 6",
+          "unit": "docs/architecture/adrs/fix/FIX-004-pak-mapping-key-honoured-at-the-catalog-call.md"
+        }
+      ],
+      "summary": "FIX-004 Decision 6. The record holds the wording; this node is its commitment as a traceable element.",
+      "title": "FIX-004 6: One DLL, modules/pak-mapping, for Steam and GOG, in the release bundle, with no option"
+    }
+  ],
+  "rank": 0,
+  "references": [],
+  "schemaVersion": 1,
+  "title": "Requirements: the pak memory-mapping key is honoured at the file catalog call (FIX-004; FIX-003 superseded)"
+}

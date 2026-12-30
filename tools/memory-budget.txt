@@ -1,0 +1,21 @@
+# tools/memory-budget.txt
+#
+# Purpose: the most memory each built module DLL may hold: its writable static data (every section whose header says it is writable and neither
+#          executable nor discardable, read from the built DLL's section table; `.data` and `.bss` as these links produce them) plus the `arena_budget_bytes` its sidecar declares (CML-005 item 8b, CML-006 item 1; checked by the
+#          loader's vendored tools/check-memory.py through `make check-memory`). None of the three sidecars declares an arena, so each figure is
+#          the static memory alone. A DLL with no line here fails the gate, a line that names no built DLL fails it as stale, and a DLL
+#          over its line fails it.
+# Authors: Matt Modene (@mattmodene)
+#
+# Format: `module max_bytes` (the module is the DLL's file name without `.dll`).
+#
+# The rule (the loader's own): budget = measured static memory + 4096, rounded up to a multiple of 1024, measured on a clean build (the figure
+# is the sum `python3 -I vendor/loader/tools/check-memory.py` prints). A raise is a reviewed change that says why, here, and names the new
+# measured figure. Measured 2026-12-20 (release build): minimap 836, c2c-latitude 124, bts-latitude 124; pak-mapping 92 on 2026-12-28. The minimap budget does not yet
+# cover per-plot tables or an arena of its own: none exists (its lightmap and cache are fixed-size statics inside the 836); when a module
+# declares `arena_budget_bytes` the sum grows by that figure and this line is raised with it, with the reason written here.
+
+minimap 5120
+c2c-latitude 5120
+bts-latitude 5120
+pak-mapping 5120

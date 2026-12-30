@@ -1,0 +1,11 @@
+seq=0000000008 2026-12-02T05:41:54.015Z tid=340 INFO version config: found=1 enabled=1 errors=0 unknown_keys=0
+seq=0000000014 2026-12-02T05:41:54.020Z tid=340 INFO core mod: level=info module=minimap code-ready build=steam-53869b61 sites=2 verified optional=6/6
+seq=0000000017 2026-12-02T05:41:54.020Z tid=340 INFO version lifecycle: phase=code-ready probe=caller-in-text
+seq=0000000025 2026-12-02T05:43:19.064Z tid=340 INFO core mod: level=info module=minimap create takes over grid=232x204 scale=8 engine-scale=10 texture=2048x2048 route=direct n=1
+seq=0000000026 2026-12-02T05:43:19.199Z tid=340 INFO core mod: level=info module=minimap fill drawn path=rendered image=1856x1632 rect=0,0-1856,1632
+seq=0000000028 2026-12-02T05:44:18.688Z tid=340 INFO core mod: level=info module=minimap create takes over grid=256x204 scale=8 engine-scale=10 texture=2048x2048 route=direct n=2
+seq=0000000029 2026-12-02T05:44:18.828Z tid=340 INFO core mod: level=info module=minimap fill drawn path=rendered image=2048x1632 rect=0,0-2048,1632
+seq=0000000031 2026-12-02T05:45:50.763Z tid=340 INFO core mod: level=info module=minimap create takes over grid=256x204 scale=8 engine-scale=10 texture=2048x2048 route=direct n=3
+seq=0000000032 2026-12-02T05:45:50.781Z tid=340 INFO core mod: level=info module=minimap fill drawn path=copied image=2048x1632 rect=0,0-2048,1632
+seq=0000000037 2026-12-02T05:49:25.749Z tid=340 INFO core mod: level=info module=minimap create takes over grid=208x128 scale=9 engine-scale=10 texture=2048x2048 route=direct n=4
+seq=0000000038 2026-12-02T05:49:25.835Z tid=340 INFO core mod: level=info module=minimap fill drawn path=rendered image=1872x1152 rect=0,0-1872,1152

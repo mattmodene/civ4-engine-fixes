@@ -1,0 +1,155 @@
+{
+  "alias": "req-fix-latitude",
+  "edges": [],
+  "id": "2e4c9e46-19bb-5eb4-9273-4778802c36ab",
+  "kind": "Requirement",
+  "nodes": [
+    {
+      "alias": "fix-002.6",
+      "id": "17c7aef6-210e-524e-a045-928f8efe6fcc",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "Decision 6",
+          "unit": "docs/architecture/adrs/fix/FIX-002-latitude-delivery.md"
+        }
+      ],
+      "summary": "FIX-002 Decision 6. The record holds the wording; this node is its commitment as a traceable element.",
+      "title": "FIX-002 6: A map script answers the row functions from data the save holds, so load equals generation"
+    },
+    {
+      "alias": "fix-002.5",
+      "id": "313b6db2-cc8e-5a91-beb1-efc8daebe3c8",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "Decision 5",
+          "unit": "docs/architecture/adrs/fix/FIX-002-latitude-delivery.md"
+        }
+      ],
+      "summary": "FIX-002 Decision 5. The record holds the wording; this node is its commitment as a traceable element.",
+      "title": "FIX-002 5: A running latitude adapter announces latitude-rows/1 through the loader's civ4ml module"
+    },
+    {
+      "alias": "fix-002.7",
+      "id": "32c140a4-4eed-5fd0-8647-83b824f28aa1",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "Decision 7",
+          "unit": "docs/architecture/adrs/fix/FIX-002-latitude-delivery.md"
+        }
+      ],
+      "summary": "FIX-002 Decision 7. The record holds the wording; this node is its commitment as a traceable element.",
+      "title": "FIX-002 7: No persistence: nothing is written into a save, a World Builder file or a sidecar"
+    },
+    {
+      "alias": "fix-002.10",
+      "id": "713ef774-bded-5d97-919b-6fabdaff40dd",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "Decision 10",
+          "unit": "docs/architecture/adrs/fix/FIX-002-latitude-delivery.md"
+        }
+      ],
+      "summary": "FIX-002 Decision 10. Each latitude adapter's documentation names the authorisation and its date. The C2C adapter declares no mod scope to the loader and runs only on the mods its mods list names, where it attempts to load if configured, whatever the build. The record holds the wording; this node is its commitment as a traceable element.",
+      "title": "FIX-002 10: Each latitude adapter's documentation names the maintainer's authorisation for its DLL and its date"
+    },
+    {
+      "alias": "fix-002.3",
+      "id": "72343661-2b8f-5796-ba04-c64983de83dc",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "Decision 3",
+          "unit": "docs/architecture/adrs/fix/FIX-002-latitude-delivery.md"
+        }
+      ],
+      "summary": "FIX-002 Decision 3. Each identity-set entry of the stock adapter carries the byte offset of the plot's row field. The C2C adapter carries one committed entry window, verified at the PDB symbol, takes the row member from the PDB map through field_info, and runs on a build with no read of its own, logging coverage=unread (built 2026-12-22 and run in game that day on the installed C2C build). The record holds the wording; this node is its commitment as a traceable element.",
+      "title": "FIX-002 3: Coverage gate: a static read of each game DLL build lists every latitude site before that build enters the stock adapter's identity set, or a C2C window is made or changed; for the C2C adapter the gate binds the window, not the decision to run"
+    },
+    {
+      "alias": "fix-002.4",
+      "id": "748c6e2d-f726-52f4-95a0-c378b26e94c3",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "Decision 4",
+          "unit": "docs/architecture/adrs/fix/FIX-002-latitude-delivery.md"
+        }
+      ],
+      "summary": "FIX-002 Decision 4. The record holds the wording; this node is its commitment as a traceable element.",
+      "title": "FIX-002 4: An exe reset is a teardown; any setupGraphical that does not close a new map is a load; the session gate is asked before init (new map) or after setupGraphical (load); rows are read through the Python bridge after init (new map) and after setupGraphical (load)"
+    },
+    {
+      "alias": "fix-002.amend-c2c-pdb-route",
+      "id": "7c9c68cb-3e07-54c5-b8cc-8f5bcc9642bd",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "Decisions 1 to 3",
+          "unit": "docs/architecture/adrs/fix/FIX-002-latitude-delivery.md"
+        }
+      ],
+      "summary": "Accepted 2026-12-20. The C2C adapter locates its site by a PDB symbol and reads the plot's row member through field_info, gated by the verified plan; the scan is no longer used for a C2C target. The cost: a C2C user without the PDB loses the latitude fix. Built 2026-12-22 (impl.c2c-latitude-pdb-route), tested off-game, and run in game that day with and without the map (FIX-002, Verification Obligations).",
+      "title": "FIX-002 1 to 3: the C2C latitude adapter locates its site and row member by the PDB route, not a scan"
+    },
+    {
+      "alias": "fix-002.2",
+      "id": "817e61ea-923f-5c05-a617-3be47d160d47",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "Decision 2",
+          "unit": "docs/architecture/adrs/fix/FIX-002-latitude-delivery.md"
+        }
+      ],
+      "summary": "FIX-002 Decision 2. The record holds the wording; this node is its commitment as a traceable element.",
+      "title": "FIX-002 2: One detour per game DLL on its latitude function, passing through when inactive; folded getters and shared helpers never detoured"
+    },
+    {
+      "alias": "fix-002.9",
+      "id": "b0acce0b-1b11-5614-ab21-6cf9f552b1b7",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "Decision 9",
+          "unit": "docs/architecture/adrs/fix/FIX-002-latitude-delivery.md"
+        }
+      ],
+      "summary": "FIX-002 Decision 9. The record holds the wording; this node is its commitment as a traceable element.",
+      "title": "FIX-002 9: Disable on mismatch with stock latitudes; no call into Python before the game's own start-up"
+    },
+    {
+      "alias": "fix-002.8",
+      "id": "ba67a610-9f85-5313-9ab1-7caed57354fb",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "Decision 8",
+          "unit": "docs/architecture/adrs/fix/FIX-002-latitude-delivery.md"
+        }
+      ],
+      "summary": "FIX-002 Decision 8. The record holds the wording; this node is its commitment as a traceable element. Depends on the loader's session gate.",
+      "title": "FIX-002 8: Every latitude adapter is gamestate, derived, and honours the loader's per-game session gate: on in single player and hotseat, inert in a network or PBEM game without multiplayer=on"
+    },
+    {
+      "alias": "fix-002.1",
+      "id": "e0e0d9e9-3519-5770-bc76-50cc9d686259",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "Decision 1",
+          "unit": "docs/architecture/adrs/fix/FIX-002-latitude-delivery.md"
+        }
+      ],
+      "summary": "FIX-002 Decision 1. The record holds the wording; this node is its commitment as a traceable element.",
+      "title": "FIX-002 1: Latitude layout: a mod-agnostic core in lib/latitude and one thin adapter DLL per game DLL"
+    }
+  ],
+  "rank": 0,
+  "references": [],
+  "schemaVersion": 1,
+  "title": "Requirements: latitude delivery as a loader-injected fix, a mod-agnostic core and one adapter per game DLL (FIX-002)"
+}

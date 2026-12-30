@@ -1,0 +1,22 @@
+# tools/stage-manifest-test.txt
+#
+# Purpose: which built files, which default configuration and which metadata sidecars `make stage-test` puts in the test stage
+#          (stage/test, kind=test, CEF-006 item 3), and where they go inside it (tools/stage.sh --test reads this file). The grammar is
+#          tools/stage-manifest.txt's with two differences: a `file` line names a DLL of the test build, build/test/<name>.dll (`make build
+#          TEST_BUILD=1`, CEF-006 item 2), and a `sidecar` line names the module's test sidecar, modules/<id>/test/<name>.module.ini,
+#          which declares the test-only options. The default configuration is the module's own, shared with the for-play stage (a test-only
+#          module has its own). The minimap module has a test build, and the reset-trace module is test-only; the adapters and
+#          the automation module are not test artefacts (CEF-006).
+#          `check-automation-separate` fails if a line names an automation path.
+# Authors: Matt Modene (@mattmodene)
+
+# modules/minimap (FIX-001), test build
+file build/test/minimap.dll civ4ml/modules/minimap.dll
+sidecar modules/minimap/test/minimap.module.ini civ4ml/modules/minimap.module.ini
+config modules/minimap/minimap.ini civ4ml/civ4ml.ini
+
+# modules/reset-trace, a test-only module: the device-reset trace, with its own exe plan so that its detour can never revert
+# the minimap. Built only by the test build; no for-play or release counterpart exists.
+file build/test/reset-trace.dll civ4ml/modules/reset-trace.dll
+sidecar modules/reset-trace/test/reset-trace.module.ini civ4ml/modules/reset-trace.module.ini
+config modules/reset-trace/reset-trace.ini civ4ml/civ4ml.ini

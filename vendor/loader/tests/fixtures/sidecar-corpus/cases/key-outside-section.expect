@@ -1,0 +1,3 @@
+verdict=reject
+reason=key-outside-section
+line=1

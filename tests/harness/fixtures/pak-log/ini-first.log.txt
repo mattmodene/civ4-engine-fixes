@@ -1,0 +1,29 @@
+Effective WINEDEBUG: -all,+timestamp,+pid,+tid,+loaddll,+file,+virtual,+server
+100.000:0020:0024:trace:loaddll:build_module Loaded L"C:\\game\\Civ4BeyondSword.exe" at 00400000: native
+100.000:0020:0024:trace:file:NtCreateFile handle=0x1000 access=80100080 name=L"\\??\\C:\\users\\steamuser\\Documents\\My Games\\Beyond the Sword\\CivilizationIV.ini" objattr=00000040 root=(nil) sec=(nil) io=0x2000 alloc_size=(nil) attr=00000080 sharing=00000001 disp=1 options=00000060 ea=(nil).0x00000000
+0024: create_file() = 0 { handle=0014 }
+100.000:0020:0024:trace:file:NtReadFile (0x14,(nil),(nil),(nil),0x3000,0x4000,0x00000040,(nil),(nil))
+100.000:0020:0024:trace:file:NtCreateFile handle=0x1000 access=80100080 name=L"\\??\\C:\\game\\Assets\\Art0.FPK" objattr=00000040 root=(nil) sec=(nil) io=0x2000 alloc_size=(nil) attr=00000080 sharing=00000001 disp=1 options=00000060 ea=(nil).0x00000000
+0024: create_file() = 0 { handle=0018 }
+100.000:0020:0024:trace:file:CreateFileW returning 00000018
+0024: create_mapping( access=000f0005, flags=08000000, file_access=00000001, size=00000000, file_handle=0018, objattr={rootdir=0000,attributes=00000080,sd={},name=L""} )
+0024: create_mapping() = 0 { handle=001c }
+100.000:0020:0024:trace:virtual:NtMapViewOfSection handle=0x1c process=0xffffffff addr=(nil) off=0 size=0x0 alloc_type=0x0 access=0x2
+100.000:0020:0024:trace:virtual:virtual_map_section handle=0x1c size=100000 offset=0
+0024: map_view( mapping=001c, access=00000004, base=10000000, size=00100000, start=00000000 )
+0024: map_view() = 0
+100.000:0020:0024:trace:virtual:dump_view View: 0x10000000 - 0x100fffff c-r-- (file)
+100.000:0020:0024:trace:virtual:dump_view       0x10000000 - 0x100fffff c-r--
+100.000:0020:0024:trace:virtual:virtual_map_section status 0.
+100.000:0020:0024:trace:file:NtCreateFile handle=0x1000 access=80100080 name=L"\\??\\C:\\game\\Assets\\UNIT.FPK" objattr=00000040 root=(nil) sec=(nil) io=0x2000 alloc_size=(nil) attr=00000080 sharing=00000001 disp=1 options=00000060 ea=(nil).0x00000000
+0024: create_file() = 0 { handle=0020 }
+100.000:0020:0024:trace:file:CreateFileW returning 00000020
+0024: create_mapping( access=000f0005, flags=08000000, file_access=00000001, size=00000000, file_handle=0020, objattr={rootdir=0000,attributes=00000080,sd={},name=L""} )
+0024: create_mapping() = 0 { handle=0024 }
+100.000:0020:0024:trace:virtual:NtMapViewOfSection handle=0x24 process=0xffffffff addr=(nil) off=0 size=0x0 alloc_type=0x0 access=0x2
+100.000:0020:0024:trace:virtual:virtual_map_section handle=0x24 size=100000 offset=0
+0024: map_view( mapping=0024, access=00000004, base=11000000, size=00100000, start=00000000 )
+0024: map_view() = 0
+100.000:0020:0024:trace:virtual:dump_view View: 0x11000000 - 0x110fffff c-r-- (file)
+100.000:0020:0024:trace:virtual:dump_view       0x11000000 - 0x110fffff c-r--
+100.000:0020:0024:trace:virtual:virtual_map_section status 0.

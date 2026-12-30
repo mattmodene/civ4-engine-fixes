@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.dll binary
+*.exe binary
+*.pdb binary
+*.bin binary
+*.dmp binary -diff
+*.mdmp binary -diff
+
+# The loader's sidecar corpus holds CR and a byte-order mark on purpose: no line-ending or text conversion may touch it (its README).
+vendor/loader/tests/fixtures/sidecar-corpus/** -text

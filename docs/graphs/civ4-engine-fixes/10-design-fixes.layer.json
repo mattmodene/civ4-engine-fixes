@@ -1,0 +1,326 @@
+{
+  "alias": "design-fixes",
+  "edges": [],
+  "id": "66fa6786-3649-5806-ae52-82f58adc7467",
+  "kind": "Design",
+  "nodes": [
+    {
+      "alias": "fix.latitude-delivery",
+      "elementType": "Component",
+      "id": "129a319b-3c4c-5894-9c76-64f836aa2c37",
+      "kind": "Component",
+      "provenance": [
+        {
+          "unit": "docs/architecture/adrs/fix/FIX-002-latitude-delivery.md"
+        },
+        {
+          "unit": "docs/latitude-coverage-c2c.md"
+        },
+        {
+          "unit": "docs/latitude-stock-bts.md"
+        },
+        {
+          "unit": "docs/latitude-spikes-l1-l2.md"
+        }
+      ],
+      "summary": "A mod-agnostic core (row validation, band mapping per formula kind, per-map cache, the handler of the loader's map watch, the read through the loader's Python bridge, the latitude-rows/1 capability) and one thin adapter DLL per game DLL that detours its one latitude function: C2C through a PDB symbol site with the row member read through field_info, gated by the verified plan (signed minutes; built 2026-12-22 and run in game that day with and without the map), the stock DLL by hashed signature (percent degrees). A site that cannot be placed is logged with notice=fix-not-applied and the game keeps stock latitudes; a C2C user without the PDB loses the latitude fix. No save field, no pull request, no source patch.",
+      "title": "Latitude delivery as a loader-injected fix: a mod-agnostic core and one adapter per game DLL (C2C and stock)"
+    },
+    {
+      "alias": "fix.minimap-generator",
+      "elementType": "Component",
+      "id": "4be4de13-cbf0-5d39-aaf4-3b1db8796d12",
+      "kind": "Component",
+      "marks": {
+        "notYetImplemented": {
+          "date": "2026-12-17",
+          "reason": "Two parts of the design are not built (FIX-001 item 5: the device's maximum texture size is not read, so the direct route uses a fixed 4096-side limit and the scale route plans at 2048; block-sampled plans are not drawn on the direct route, which refuses a plan with block above 1 as beyond-stock-create in modules/minimap/core/takeover.cpp). The rest is built and located. The earlier reason's overlay-alignment test is no longer outstanding: FIX-001 ledger row 12 is met on Steam (no GOG run of that row is recorded)."
+        }
+      },
+      "provenance": [
+        {
+          "unit": "docs/architecture/adrs/fix/FIX-001-minimap-replacement-whole-grid-view.md"
+        }
+      ],
+      "summary": "Draws the whole grid at true aspect ratio as the engine's own sun lightmap of the terrain heightfield, by our own maths over the engine's inputs; the image needs no plot reads. The texture scale stays within the per-axis budget and the 64 MiB texture ceiling. Built: the lightmap core and cache (linked into the module DLL), the reading and checking of the engine's inputs, the texture size policy, the create and fill takeover with the pixel-buffer check on both the GOG and the Steam build, the direct texture create (with the scale route as the fallback, up to a fixed 4096 limit), and the test-only oracle bound to the engine's own sampler. The device's maximum texture size is not read and block-sampled plans are not drawn on the direct route.",
+      "title": "Minimap generator: whole-grid view, data source, colours, texture scale, cost, presentation-only"
+    },
+    {
+      "alias": "fix.pak-mapping",
+      "elementType": "Component",
+      "id": "5c1be354-c5fd-596b-ba4c-8f015bc897ac",
+      "kind": "Component",
+      "provenance": [
+        {
+          "unit": "docs/architecture/adrs/fix/FIX-004-pak-mapping-key-honoured-at-the-catalog-call.md"
+        },
+        {
+          "ref": "8",
+          "unit": "docs/pak-mapping-fix-design.md"
+        }
+      ],
+      "title": "Pak memory-mapping release module: honour the ini key at the file catalog call"
+    },
+    {
+      "alias": "fix.minimap-suppression",
+      "elementType": "Component",
+      "id": "a51b7632-8fee-5063-9deb-b041e69e177c",
+      "kind": "Component",
+      "provenance": [
+        {
+          "unit": "docs/architecture/adrs/fix/FIX-001-minimap-replacement-whole-grid-view.md"
+        }
+      ],
+      "summary": "Function-entry detour that suppresses the whole-map texture build; all-or-nothing.",
+      "title": "Minimap engine-build suppression, failure policy and the cap non-fix"
+    },
+    {
+      "alias": "fix.pak-mapping-investigation",
+      "elementType": "Component",
+      "id": "e3a4daa7-2ee1-50e1-bc63-695d65a3770e",
+      "kind": "Component",
+      "provenance": [
+        {
+          "unit": "docs/architecture/adrs/fix/FIX-003-pak-memory-mapping-lever-deferred.md"
+        }
+      ],
+      "summary": "Establish the cause first; choose a lever only afterwards. The cause is found and FIX-004, which supersedes FIX-003, decides the lever.",
+      "title": "Pak memory-mapping root-cause investigation (FIX-003, superseded by FIX-004)"
+    },
+    {
+      "alias": "fix.minimap-overlay-alignment-test",
+      "elementType": "Component",
+      "id": "ff6f11f4-ea85-57a7-8a64-c573cc354752",
+      "kind": "Component",
+      "provenance": [
+        {
+          "ref": "The Deterministic Overlay-Alignment Test",
+          "unit": "docs/architecture/adrs/fix/FIX-001-minimap-replacement-whole-grid-view.md"
+        }
+      ],
+      "summary": "Checks that the engine's own overlays line up with our whole-grid image. Marker kind: units of the human player's team, one per marker plot, all of one cheap non-combat unit type. Five map sizes (stock control 132x88, 256x204, 400x128, 232x224, 128x400), five marker plots each, three plots from every edge and asymmetric under flip and transpose; the marker list the driver writes carries the plots actually used and the geometry (scale, block), and the analysis tool refuses a list without it. A marker is found as a connected blob in the difference of a baseline picture and a marker picture of the game window (no knowledge of the unit's colour needed). The found centre is compared with the expected fraction of the image extent: u = (x+0.5)/W from the west, v = (H-1-y+0.5)/H from the north. Tolerance is fixed in the tool, per axis the larger of (half a block + 1/scale) plots over the grid size and 2 pixels over the extent. Pass rule: every marker of a map found and within tolerance on both axes; the run passes when all five maps pass; a failure is exit 1. Inconclusive on clutter: more than the markers plus 2 changed blobs, or a marker with two blobs inside its tolerance, or a flat or unusable capture, is exit 2 and never a pass. The tool is deterministic (files in, report out; no clock, random number or environment input) and commits no game picture or byte.",
+      "title": "Deterministic overlay-alignment test for the minimap replacement"
+    }
+  ],
+  "rank": 10,
+  "references": [
+    {
+      "from": "e3a4daa7-2ee1-50e1-bc63-695d65a3770e",
+      "id": "0040ed40-efa2-52e3-b84a-3f3a2529aca8",
+      "kind": "Decomposes",
+      "to": "3d1d1a22-a0f3-56f5-9bcd-228706f6046e"
+    },
+    {
+      "from": "4be4de13-cbf0-5d39-aaf4-3b1db8796d12",
+      "id": "0e2ab95b-1c49-58a1-bac4-efa013045836",
+      "kind": "Decomposes",
+      "to": "bfc5ca36-9439-50bc-b861-da724e59d067"
+    },
+    {
+      "from": "5c1be354-c5fd-596b-ba4c-8f015bc897ac",
+      "id": "441e9afc-d494-5b0d-84ac-25492fff6afa",
+      "kind": "Decomposes",
+      "to": "b88a1e97-fbaa-5d60-ab0f-bdf61fd3acb0"
+    },
+    {
+      "from": "5c1be354-c5fd-596b-ba4c-8f015bc897ac",
+      "id": "4cd2f58c-d63f-5f7f-ba50-788c8b4b97c6",
+      "kind": "Decomposes",
+      "to": "a69316f9-a7c6-5d17-9efa-f51561868d4f"
+    },
+    {
+      "from": "129a319b-3c4c-5894-9c76-64f836aa2c37",
+      "id": "4fcd3cb5-e98f-54f8-9d9f-ff535e971ec4",
+      "kind": "Decomposes",
+      "to": "ba67a610-9f85-5313-9ab1-7caed57354fb"
+    },
+    {
+      "from": "e3a4daa7-2ee1-50e1-bc63-695d65a3770e",
+      "id": "5078fce7-9ff4-5c48-b771-ac1d7dc7ae2f",
+      "kind": "Decomposes",
+      "to": "57edbfe6-1168-57d7-b680-286b24e0b6ff"
+    },
+    {
+      "from": "a51b7632-8fee-5063-9deb-b041e69e177c",
+      "id": "51292591-97a3-57e8-b942-14aac9158034",
+      "kind": "Decomposes",
+      "to": "3b56b9ed-492b-5688-8be6-bcf14b6f33ce"
+    },
+    {
+      "from": "129a319b-3c4c-5894-9c76-64f836aa2c37",
+      "id": "53169358-6107-544d-9da6-df8a651fa3e6",
+      "kind": "Decomposes",
+      "to": "72343661-2b8f-5796-ba04-c64983de83dc"
+    },
+    {
+      "from": "4be4de13-cbf0-5d39-aaf4-3b1db8796d12",
+      "id": "56c2dc6b-21d2-5041-8da1-5319a52c5e74",
+      "kind": "Decomposes",
+      "to": "1135d276-d7aa-5758-8e47-ca1b8d937392"
+    },
+    {
+      "from": "5c1be354-c5fd-596b-ba4c-8f015bc897ac",
+      "id": "5dbe9d6a-304b-5852-8d66-ae58c25a80a5",
+      "kind": "Decomposes",
+      "to": "23d04994-5954-5663-b6c5-ab72e684d501"
+    },
+    {
+      "from": "5c1be354-c5fd-596b-ba4c-8f015bc897ac",
+      "id": "66b97b56-5ee1-5b3d-8566-3bac36898718",
+      "kind": "Decomposes",
+      "to": "4303690a-0f6d-585f-b2b6-12a7164ecc60"
+    },
+    {
+      "from": "a51b7632-8fee-5063-9deb-b041e69e177c",
+      "id": "7abc94a0-f2eb-5fa3-90d3-b72425144361",
+      "kind": "Decomposes",
+      "to": "f715a988-f978-5729-bd89-c280f662a34d"
+    },
+    {
+      "from": "129a319b-3c4c-5894-9c76-64f836aa2c37",
+      "id": "7e6a4fb9-41f9-5301-9d5a-29e48bdf6576",
+      "kind": "Decomposes",
+      "to": "748c6e2d-f726-52f4-95a0-c378b26e94c3"
+    },
+    {
+      "from": "ff6f11f4-ea85-57a7-8a64-c573cc354752",
+      "id": "80c18bb3-ad95-50ba-aa3e-11ff6e5a5215",
+      "kind": "Decomposes",
+      "to": "f0101072-ab86-5036-aec1-f5e35ed34166"
+    },
+    {
+      "from": "5c1be354-c5fd-596b-ba4c-8f015bc897ac",
+      "id": "825a9e35-755b-587e-9523-33b65840c223",
+      "kind": "Decomposes",
+      "to": "4aa3cedf-4566-5dc6-8282-fee5a077264b"
+    },
+    {
+      "from": "ff6f11f4-ea85-57a7-8a64-c573cc354752",
+      "id": "92274b7c-1a80-5385-bd34-349ddb996653",
+      "kind": "Decomposes",
+      "to": "bfc5ca36-9439-50bc-b861-da724e59d067"
+    },
+    {
+      "from": "129a319b-3c4c-5894-9c76-64f836aa2c37",
+      "id": "992b996d-a431-50c3-b270-64b6c790074f",
+      "kind": "Decomposes",
+      "to": "b0acce0b-1b11-5614-ab21-6cf9f552b1b7"
+    },
+    {
+      "from": "5c1be354-c5fd-596b-ba4c-8f015bc897ac",
+      "id": "9f16b250-ca74-589b-98b7-6129477b433b",
+      "kind": "Decomposes",
+      "to": "7a399a9a-af69-57aa-b8ef-c08acc9b062c"
+    },
+    {
+      "from": "129a319b-3c4c-5894-9c76-64f836aa2c37",
+      "id": "9f8bc9f8-2edf-5312-a649-3d622533e9e5",
+      "kind": "Decomposes",
+      "to": "32c140a4-4eed-5fd0-8647-83b824f28aa1"
+    },
+    {
+      "from": "129a319b-3c4c-5894-9c76-64f836aa2c37",
+      "id": "aa89e421-5aba-5daf-974f-c49a5e4d7fd8",
+      "kind": "Decomposes",
+      "to": "e0e0d9e9-3519-5770-bc76-50cc9d686259"
+    },
+    {
+      "from": "e3a4daa7-2ee1-50e1-bc63-695d65a3770e",
+      "id": "aaf7baff-1eda-5aea-85db-32773ae8dbae",
+      "kind": "Decomposes",
+      "to": "cce4f384-dd8a-56dd-a229-79d7b31f639b"
+    },
+    {
+      "from": "5c1be354-c5fd-596b-ba4c-8f015bc897ac",
+      "id": "afe20639-4cce-5d69-859a-f879880a151a",
+      "kind": "Decomposes",
+      "to": "ead3b217-4003-53d2-b9d7-79c7826b4cb2"
+    },
+    {
+      "from": "5c1be354-c5fd-596b-ba4c-8f015bc897ac",
+      "id": "b14849cc-7830-52e5-907f-1435286f2ca4",
+      "kind": "Decomposes",
+      "to": "735ae968-235e-5e8b-a8f4-c75b164de894"
+    },
+    {
+      "from": "4be4de13-cbf0-5d39-aaf4-3b1db8796d12",
+      "id": "b2f05841-2053-559d-be41-d1da594e75c0",
+      "kind": "Decomposes",
+      "to": "341fe73d-a058-559a-926d-b4b46db6e549"
+    },
+    {
+      "from": "a51b7632-8fee-5063-9deb-b041e69e177c",
+      "id": "ba253831-c886-5cd4-a6b0-df896a5389aa",
+      "kind": "Decomposes",
+      "to": "8bc47685-0b7b-5122-94c3-40252b16ea74"
+    },
+    {
+      "from": "e3a4daa7-2ee1-50e1-bc63-695d65a3770e",
+      "id": "bcc74488-185d-57f1-b6bd-5866d27ee809",
+      "kind": "Decomposes",
+      "to": "14e509a6-40d7-59e6-bde2-0766c016f01a"
+    },
+    {
+      "from": "4be4de13-cbf0-5d39-aaf4-3b1db8796d12",
+      "id": "ca854bd9-c6a9-59aa-88d5-80c9c5bfeb39",
+      "kind": "Decomposes",
+      "to": "1f053403-23dd-51b3-8899-e917601eb2da"
+    },
+    {
+      "from": "129a319b-3c4c-5894-9c76-64f836aa2c37",
+      "id": "d4c2b052-982b-53a9-b6c3-bce96c5a3a06",
+      "kind": "Decomposes",
+      "to": "817e61ea-923f-5c05-a617-3be47d160d47"
+    },
+    {
+      "from": "129a319b-3c4c-5894-9c76-64f836aa2c37",
+      "id": "d74cba57-9397-543f-88c8-c885b2c1e473",
+      "kind": "Decomposes",
+      "to": "17c7aef6-210e-524e-a045-928f8efe6fcc"
+    },
+    {
+      "from": "129a319b-3c4c-5894-9c76-64f836aa2c37",
+      "id": "d79596ee-2fc4-52da-bc5a-42c8b5c45e31",
+      "kind": "Decomposes",
+      "to": "313b6db2-cc8e-5a91-beb1-efc8daebe3c8"
+    },
+    {
+      "from": "4be4de13-cbf0-5d39-aaf4-3b1db8796d12",
+      "id": "da382a48-60e5-5ae3-9a9d-1f2a36af9dd1",
+      "kind": "Decomposes",
+      "to": "bdd450f6-24f8-55b7-924e-ce53b020b7da"
+    },
+    {
+      "from": "129a319b-3c4c-5894-9c76-64f836aa2c37",
+      "id": "e94d5792-9777-57cf-8234-f0635c3293c2",
+      "kind": "Decomposes",
+      "to": "7c9c68cb-3e07-54c5-b8cc-8f5bcc9642bd"
+    },
+    {
+      "from": "5c1be354-c5fd-596b-ba4c-8f015bc897ac",
+      "id": "ea7d0690-2bbc-513c-9c5d-991d9b9a0403",
+      "kind": "Decomposes",
+      "to": "cb2c8916-eb40-5f39-b5de-8da94e1a7402"
+    },
+    {
+      "from": "4be4de13-cbf0-5d39-aaf4-3b1db8796d12",
+      "id": "f119de0d-d01d-5a39-9bf2-fb08fc9fb9c8",
+      "kind": "Decomposes",
+      "to": "f0101072-ab86-5036-aec1-f5e35ed34166"
+    },
+    {
+      "from": "129a319b-3c4c-5894-9c76-64f836aa2c37",
+      "id": "f90c4c8d-04fd-5b76-ad58-1dac8ae19e72",
+      "kind": "Decomposes",
+      "to": "713ef774-bded-5d97-919b-6fabdaff40dd"
+    },
+    {
+      "from": "e3a4daa7-2ee1-50e1-bc63-695d65a3770e",
+      "id": "ff90f28d-6d61-5507-a56e-b4e4ef473e25",
+      "kind": "Decomposes",
+      "to": "cf78fd69-71f6-5366-8f5e-663ea7912bdc"
+    }
+  ],
+  "schemaVersion": 1,
+  "title": "Design: the individual fix designs"
+}

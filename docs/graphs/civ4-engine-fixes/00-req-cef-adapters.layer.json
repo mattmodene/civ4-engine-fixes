@@ -1,0 +1,129 @@
+{
+  "alias": "req-cef-adapters",
+  "edges": [],
+  "id": "c357aa29-9531-553b-aa67-c2ae8558c500",
+  "kind": "Requirement",
+  "nodes": [
+    {
+      "alias": "cef-003.3",
+      "id": "02d87e29-61bc-5565-bfde-a9a8e7dc22a1",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "Decision 3",
+          "unit": "docs/architecture/adrs/cef/CEF-003-adapter-layout-and-identity.md"
+        }
+      ],
+      "summary": "CEF-003 Decision 3. The record holds the wording; this node is its commitment as a traceable element.",
+      "title": "CEF-003 3: Adapter symbol request list"
+    },
+    {
+      "alias": "cef-003.1",
+      "id": "201c662a-d8fd-519b-8cfe-aa3f5ec8512a",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "Decision 1",
+          "unit": "docs/architecture/adrs/cef/CEF-003-adapter-layout-and-identity.md"
+        }
+      ],
+      "summary": "CEF-003 Decision 1. The record holds the wording; this node is its commitment as a traceable element.",
+      "title": "CEF-003 1: Adapter layout"
+    },
+    {
+      "alias": "cef-003.7",
+      "id": "383bb24d-1ef3-5b64-ae4b-d739910ea143",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "Decision 7",
+          "unit": "docs/architecture/adrs/cef/CEF-003-adapter-layout-and-identity.md"
+        }
+      ],
+      "summary": "CEF-003 Decision 7. An adapter needs its mod's authorisation. The C2C adapter declares no mod scope to the loader and runs only on the mods its mods list names, standing down with mod-not-supported on any other; a mod joins the list only with its own authorisation, and an objecting mod's adapter is unlisted by the owner's configuration. The record holds the wording; this node is its commitment as a traceable element.",
+      "title": "CEF-003 7: Adapter needs per-mod authorisation"
+    },
+    {
+      "alias": "cef-003.4",
+      "id": "71d634a8-9647-5c0a-8a5a-467e818b60c4",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "Decision 4",
+          "unit": "docs/architecture/adrs/cef/CEF-003-adapter-layout-and-identity.md"
+        }
+      ],
+      "summary": "CEF-003 Decision 4: each target has one locator chosen at design time and no run-time fallback between locators; a scan only for a mod DLL that ships no PDB. The record holds the wording; this node is its commitment as a traceable element.",
+      "title": "CEF-003 4: One locator per target, fixed at design time (adapter location by rank)"
+    },
+    {
+      "alias": "cef-003.amend-pdb-located-adapter",
+      "id": "868e6db0-07a6-5424-b3a5-c72e1b829c47",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "Decisions 2, 4 and 5",
+          "unit": "docs/architecture/adrs/cef/CEF-003-adapter-layout-and-identity.md"
+        }
+      ],
+      "summary": "An adapter may be PDB-located: it needs the pdb-map bit and a request list, locates its targets by PDB sites and fields, and is gated by a verified plan (every site of a feature verifies and every field type matches) rather than an identity set. One locator per target, no run-time fallback; a scan is only for a mod DLL that ships no PDB (HOOK-003 item 7 in civ4-mod-loader).",
+      "title": "CEF-003 2 and 4: a third adapter form, a PDB-located adapter with a verified plan; one locator per target, a scan only for a mod DLL with no PDB"
+    },
+    {
+      "alias": "cef-003.2",
+      "id": "8fa166c6-b229-5097-87f8-d5bbec582ec4",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "Decision 2",
+          "unit": "docs/architecture/adrs/cef/CEF-003-adapter-layout-and-identity.md"
+        }
+      ],
+      "summary": "CEF-003 Decision 2. The record holds the wording; this node is its commitment as a traceable element.",
+      "title": "CEF-003 2: Adapter identity set"
+    },
+    {
+      "alias": "cef-003.6",
+      "id": "a0ff0c08-360c-59f8-821c-7e695bd336a8",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "Decision 6",
+          "unit": "docs/architecture/adrs/cef/CEF-003-adapter-layout-and-identity.md"
+        }
+      ],
+      "summary": "CEF-003 Decision 6. The record holds the wording; this node is its commitment as a traceable element.",
+      "title": "CEF-003 6: Adapter is gamestate by default"
+    },
+    {
+      "alias": "cef-003.8",
+      "id": "c65f5c27-1b9e-5d8e-9ca6-1022f7de9c93",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "Decision 8",
+          "unit": "docs/architecture/adrs/cef/CEF-003-adapter-layout-and-identity.md"
+        }
+      ],
+      "summary": "CEF-003 Decision 8. The record holds the wording; this node is its commitment as a traceable element.",
+      "title": "CEF-003 8: Mod-agnostic fixes never name a mod"
+    },
+    {
+      "alias": "cef-003.5",
+      "id": "ea8a533c-597e-5667-b110-8cbc9a80a06d",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "Decision 5",
+          "unit": "docs/architecture/adrs/cef/CEF-003-adapter-layout-and-identity.md"
+        }
+      ],
+      "summary": "For an adapter with an identity set the identity match decides, and for a scan-located adapter the verified window; for a PDB-located adapter the gate is the verified plan and a feature stands down alone, logged and notified, with a reason such as no-pdb-map (see cef-003.amend-pdb-located-adapter; built 2026-12-22 for c2c-latitude, its plan and its no-pdb-map stand-down run in game that day). c2c-latitude (mods=Caveman2Cosmos) and bts-latitude (mods=base) also read the active mod's folder name from the host (HostApi mod_folder, ABI 1.1, which both require), apply nothing on another mod, on the unmodded game when it is not theirs and on an unknown, and ask to be disabled with the reason mod-not-supported, which makes the manager's overridable pre-launch warning safe to override. Built and tested: vendor/loader/lib/fixkit/mod_gate.h, the first call of each adapter's module_init, native tests and loader-hosted tests that check the loader's own disable line.",
+      "title": "CEF-003 5: Adapter disables on mismatch, and a module whose sidecar mods is not any stands down on an unsupported mod (reason mod-not-supported)"
+    }
+  ],
+  "rank": 0,
+  "references": [],
+  "schemaVersion": 1,
+  "title": "Requirements: adapter layout, identity and disable on mismatch (CEF-003)"
+}

@@ -1,0 +1,9 @@
+{
+  "deviations": {
+    "ENG-005 §1.2": {
+      "reason": "Pre-1.0 SemVer while the module ABI, the configuration format and the file layout may still change.",
+      "owner": "Maintainer",
+      "end": "2027-05-28"
+    }
+  }
+}

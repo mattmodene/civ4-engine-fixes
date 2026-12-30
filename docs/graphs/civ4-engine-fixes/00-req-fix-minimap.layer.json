@@ -1,0 +1,129 @@
+{
+  "alias": "req-fix-minimap",
+  "edges": [],
+  "id": "c2371f6a-9f3e-5052-9f67-5a5f2fc828a6",
+  "kind": "Requirement",
+  "nodes": [
+    {
+      "alias": "fix-001.7",
+      "id": "1135d276-d7aa-5758-8e47-ca1b8d937392",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "Decision 7",
+          "unit": "docs/architecture/adrs/fix/FIX-001-minimap-replacement-whole-grid-view.md"
+        }
+      ],
+      "summary": "FIX-001 Decision 7. The record holds the wording; this node is its commitment as a traceable element.",
+      "title": "FIX-001 7: Minimap module is presentation only"
+    },
+    {
+      "alias": "fix-001.3",
+      "id": "1f053403-23dd-51b3-8899-e917601eb2da",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "Decision 3",
+          "unit": "docs/architecture/adrs/fix/FIX-001-minimap-replacement-whole-grid-view.md"
+        }
+      ],
+      "summary": "FIX-001 Decision 3. The record holds the wording; this node is its commitment as a traceable element.",
+      "title": "FIX-001 3: Minimap colours reproduce the engine lit sampling"
+    },
+    {
+      "alias": "fix-001.2",
+      "id": "341fe73d-a058-559a-926d-b4b46db6e549",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "Decision 2",
+          "unit": "docs/architecture/adrs/fix/FIX-001-minimap-replacement-whole-grid-view.md"
+        }
+      ],
+      "summary": "FIX-001 Decision 2. The record holds the wording; this node is its commitment as a traceable element.",
+      "title": "FIX-001 2: Minimap data source: no plot reads; the grid size comes through four exported accessors of the mod DLL (rank 1)"
+    },
+    {
+      "alias": "fix-001.4",
+      "id": "3b56b9ed-492b-5688-8be6-bcf14b6f33ce",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "Decision 4",
+          "unit": "docs/architecture/adrs/fix/FIX-001-minimap-replacement-whole-grid-view.md"
+        }
+      ],
+      "summary": "FIX-001 Decision 4. The record holds the wording; this node is its commitment as a traceable element.",
+      "title": "FIX-001 4: Engine whole-map texture build is suppressed by a function-entry detour"
+    },
+    {
+      "alias": "fix-001.9",
+      "id": "8bc47685-0b7b-5122-94c3-40252b16ea74",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "Decision 9",
+          "unit": "docs/architecture/adrs/fix/FIX-001-minimap-replacement-whole-grid-view.md"
+        }
+      ],
+      "summary": "FIX-001 Decision 9. The record holds the wording; this node is its commitment as a traceable element.",
+      "title": "FIX-001 9: Raising the 2048 cap to 4096 is not the fix"
+    },
+    {
+      "alias": "fix-001.6",
+      "id": "bdd450f6-24f8-55b7-924e-ce53b020b7da",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "Decision 6",
+          "unit": "docs/architecture/adrs/fix/FIX-001-minimap-replacement-whole-grid-view.md"
+        }
+      ],
+      "summary": "FIX-001 Decision 6. The record holds the wording; this node is its commitment as a traceable element.",
+      "title": "FIX-001 6: Minimap cost: one pass over the texels"
+    },
+    {
+      "alias": "fix-001.1",
+      "id": "bfc5ca36-9439-50bc-b861-da724e59d067",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "Decision 1",
+          "unit": "docs/architecture/adrs/fix/FIX-001-minimap-replacement-whole-grid-view.md"
+        }
+      ],
+      "summary": "FIX-001 Decision 1. The record holds the wording; this node is its commitment as a traceable element.",
+      "title": "FIX-001 1: Minimap view: the whole grid at true aspect ratio"
+    },
+    {
+      "alias": "fix-001.5",
+      "id": "f0101072-ab86-5036-aec1-f5e35ed34166",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "Decision 5",
+          "unit": "docs/architecture/adrs/fix/FIX-001-minimap-replacement-whole-grid-view.md"
+        }
+      ],
+      "summary": "FIX-001 Decision 5. The record holds the wording; this node is its commitment as a traceable element.",
+      "title": "FIX-001 5: Minimap texture scale: largest whole texels per plot within the budget and the 64 MiB texture ceiling"
+    },
+    {
+      "alias": "fix-001.8",
+      "id": "f715a988-f978-5729-bd89-c280f662a34d",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "Decision 8",
+          "unit": "docs/architecture/adrs/fix/FIX-001-minimap-replacement-whole-grid-view.md"
+        }
+      ],
+      "summary": "FIX-001 Decision 8. The record holds the wording; this node is its commitment as a traceable element.",
+      "title": "FIX-001 8: Minimap failure is all-or-nothing"
+    }
+  ],
+  "rank": 0,
+  "references": [],
+  "schemaVersion": 1,
+  "title": "Requirements: the minimap replacement draws the whole grid (FIX-001)"
+}

@@ -1,0 +1,68 @@
+{
+  "alias": "req-cef-harness",
+  "edges": [],
+  "id": "66440ec9-c765-5d12-9247-b5f29567a249",
+  "kind": "Requirement",
+  "nodes": [
+    {
+      "alias": "cef-007.d",
+      "id": "1336bc5c-bbff-58ad-9c7e-85131ffa1d8c",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "Decision D",
+          "unit": "docs/architecture/adrs/cef/CEF-007-harness-applies-manager-profiles-and-installs-nothing.md"
+        }
+      ],
+      "strength": "MUST",
+      "summary": "CEF-007 Decision D and E (items 11 to 14). The mod-DLL swap, probe map scripts, quick-slot backups and run saves are not installed loader state. The harness has no code that installs, uninstalls, reconfigures or refreshes a loader, module, module configuration, pack or stage file and no ledger of such an install (the one ledger per install is the manager's); what it places (the run-scoped artefacts) goes through its own per-file placement ledger (placement.py), written before the first copy and undone by civ4-test spike uninstall --ledger FILE, which removes only what that ledger lists and knows nothing of the manager's ledger or an earlier harness's. A leftover run ledger is recovered with profile restore --run-dir. A guided run (pack-phase5) builds the pack's two stages into its run folder with the map-script repository's own stage tool and names them by absolute path; when stopped or interrupted it keeps its profile run, lock and saves for --resume, and its operator waits are time-limited and end in a resumable STOP (owner, 2026-12-16). Every reader takes the game's documents folder in the letter case found on disk, the manager's reported folder included; two folders that differ only in case are refused with both named, and a listing or backup of a folder that is not there is an error, not an empty result (item 13). The record holds the wording; this node is its commitment as a traceable element.",
+      "title": "CEF-007 D: Run-scoped artefacts stay under the harness's run ledgers, AgentRepl keeps its own installer behind civ4-test repl install, and ENABLE_WRITE stays the owner's"
+    },
+    {
+      "alias": "cef-007.a",
+      "id": "7c806ce1-45b5-5d18-b554-e494cdbafd60",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "Decision A",
+          "unit": "docs/architecture/adrs/cef/CEF-007-harness-applies-manager-profiles-and-installs-nothing.md"
+        }
+      ],
+      "strength": "MUST",
+      "summary": "CEF-007 Decision A (items 1 to 4) and item 9. --replace only over a purpose=test profile named test-*; the harness deletes its own profile at the end of a run; a test profile that lists a developer module is consented to by the plan digest given with --yes, with the warning printed in the dry run and saved in the run folder. Versioned JSON contract, a fake manager in the harness tests and one opt-in real-manager test. The record holds the wording; this node is its commitment as a traceable element.",
+      "title": "CEF-007 A: The harness installs nothing; it is a client of civ4ml-manager's profile command line, writes only purpose=test profiles named test-<runid> and applies them by dry run then confirmed apply"
+    },
+    {
+      "alias": "cef-007.b",
+      "id": "a318c1c3-cfb6-5442-89e7-dc4a5c2dec3b",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "Decision B",
+          "unit": "docs/architecture/adrs/cef/CEF-007-harness-applies-manager-profiles-and-installs-nothing.md"
+        }
+      ],
+      "strength": "MUST",
+      "summary": "CEF-007 Decision B (items 5 to 8). Runs exclude each other through a run lock in the harness's own run root; the lock is held while it exists in this boot, even when the command that took it (profile apply) has exited, because a run is many commands, and it is STALE only when it was left by an earlier boot or another PID namespace; both states refuse a new run, and profile restore --run-dir ends the run (item 5). restore.json holds the name, digest and JSON copy of the profile applied before the run; a run refuses to start when that profile has purpose=test. Each apply reply's outcome is checked (the dry run must answer dry-run or nothing, the --yes call performed or nothing; any other answer is a contract error, exit 6, not taken as applied), and after a phase's apply the harness writes applied.json in the run folder with the digest profile apply left in place (nulled right after the phase's profile new); check_run_applied compares it with the run's own record and any problem stops the run before launch. Restore refuses a deleted or changed profile, refuses (changing nothing) when restored.json says the run was already restored, when the run lock is another run's or unreadable, and when status shows an applied profile that is neither the run's own test profile nor the saved one; it applies the empty profile for nothing applied only when the ledger has an applied line. --restage belongs to profile apply; a phase names a profile; the FIX-001 rows 15 and 24 run first under a test profile. Every launch is inside the saves guard (the whole Saves folder copied and verified first; after the game has ended missing and changed files are put back when every game seen was proven the run's, otherwise only missing ones and the backup stays open) and then the ini guard; launch-hold releases them only when every recorded launch of the run has ended and no game runs or lingers, with one timed quiet (45 s) for a Load-a-Mod restart. A run never drives, sends input to, quits or signals a game that is not proven to be its own: it stops with exit 4 and leaves that game running (item 5; the proven case ran with the real game on Steam on 2026-12-22, the refusals are tested off-game only). The record holds the wording; this node is its commitment as a traceable element.",
+      "title": "CEF-007 B: A run takes the run lock, applies a named profile, launches through the guarded path, collects logs and re-applies the profile that was applied before the run, which is the guaranteed removal"
+    },
+    {
+      "alias": "cef-007.c",
+      "id": "abc2e2f8-34fa-5338-9d81-10b2b097d48c",
+      "kind": "Requirement",
+      "provenance": [
+        {
+          "ref": "Decision C",
+          "unit": "docs/architecture/adrs/cef/CEF-007-harness-applies-manager-profiles-and-installs-nothing.md"
+        }
+      ],
+      "strength": "MUST",
+      "summary": "CEF-007 Decision C (items 9 and 10). The harness has no --approval option, no go-ahead ledger and no --run-ledger, and the manager's command line cannot tell an agent from its owner; whether and when an agent may apply to the real folder is outside this repository. A developer-launched game is its own go-ahead for that game (CEF-005 item 19). `--launch-anyway` is passed only when the harness was given its own on the run's first apply and is recorded in run.json by that apply. The record holds the wording; this node is its commitment as a traceable element.",
+      "title": "CEF-007 C: The harness and the manager ask for no approval before a profile is applied to the real game folder, and every condition of the standing approval has a named home in the manager or the harness"
+    }
+  ],
+  "rank": 0,
+  "references": [],
+  "schemaVersion": 1,
+  "title": "Requirements: the test harness installs nothing and applies manager profiles (CEF-007)"
+}

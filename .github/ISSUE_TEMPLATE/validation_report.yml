@@ -1,0 +1,59 @@
+name: Validation report
+description: "Tell us how a component behaves on a system the maintainer cannot test."
+labels: ["needs-validation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Validation reports are the most useful way to help. Failures are as welcome as successes.
+        The maintainer repeats the check independently before relying on it. Do not attach files or code.
+  - type: input
+    id: os
+    attributes:
+      label: Operating system and version
+      placeholder: "Windows 11 / Arch Linux with Proton"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: "Runtime and game versions"
+      description: "Operating system, Wine or Proton and DXVK versions if relevant, Civ4 BtS build and store (Steam, GOG, retail), mod and its version, loader version"
+    validations:
+      required: true
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component tested
+      options:
+        - "Minimap fix"
+        - "Another fix module"
+        - "A per-mod adapter"
+        - "Build / vendored SDK check"
+        - "Documentation"
+        - "Other"
+    validations:
+      required: true
+  - type: textarea
+    id: ran
+    attributes:
+      label: What you ran
+      description: The steps, in order.
+      render: shell
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: Result
+      options:
+        - Worked
+        - Partly worked
+        - Failed
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Details and output
+      description: Output for anything that failed or looked wrong, and anything surprising.

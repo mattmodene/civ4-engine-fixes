@@ -1,0 +1,136 @@
+{
+  "alias": "impl-fix-pak",
+  "edges": [],
+  "id": "349df007-bea0-5023-89e6-54413347aa10",
+  "kind": "Implementation",
+  "nodes": [
+    {
+      "id": "c5529ec8-a5ec-4450-8462-ad49a713efa9",
+      "kind": "Implementation",
+      "locations": [
+        {
+          "path": "harness/pak_trace.py"
+        },
+        {
+          "path": "tests/harness/test_pak_trace.py"
+        },
+        {
+          "path": "docs/pak-mapping-trace-findings.md"
+        }
+      ],
+      "title": "Pak memory-mapping root-cause trace: the observation tools and the findings (FIX-003)"
+    },
+    {
+      "id": "fb9448dc-71d9-40ad-996b-3e0a882029fc",
+      "kind": "Implementation",
+      "locations": [
+        {
+          "path": "modules/pak-mapping/module.cpp"
+        },
+        {
+          "path": "modules/pak-mapping/stub.h"
+        },
+        {
+          "path": "modules/pak-mapping/stub.cpp"
+        },
+        {
+          "path": "modules/pak-mapping/core/pak_mapping.h"
+        },
+        {
+          "path": "modules/pak-mapping/core/pak_mapping.cpp"
+        },
+        {
+          "path": "modules/pak-mapping/module.mk"
+        },
+        {
+          "path": "modules/pak-mapping/pak-mapping.ini"
+        },
+        {
+          "path": "modules/pak-mapping/pak-mapping.module.ini"
+        },
+        {
+          "path": "mk/pak-mapping-sigtable.mk"
+        },
+        {
+          "path": "signatures/exe-gog-4a0c27e6/pak-mapping-catalog-call.sighash"
+        },
+        {
+          "path": "signatures/exe-gog-4a0c27e6/pak-mapping-flag-load.sighash"
+        },
+        {
+          "path": "signatures/exe-gog-4a0c27e6/pak-mapping-flag-store.sighash"
+        },
+        {
+          "path": "signatures/exe-gog-4a0c27e6/pak-mapping-key-lookup.sighash"
+        },
+        {
+          "path": "signatures/exe-gog-4a0c27e6/pak-mapping-key-read.sighash"
+        },
+        {
+          "path": "signatures/exe-gog-4a0c27e6/pak-mapping-map-gate.sighash"
+        },
+        {
+          "path": "signatures/exe-gog-4a0c27e6/pak-mapping-section-lookup.sighash"
+        },
+        {
+          "path": "signatures/exe-steam-53869b61/pak-mapping-catalog-call.sighash"
+        },
+        {
+          "path": "signatures/exe-steam-53869b61/pak-mapping-flag-load.sighash"
+        },
+        {
+          "path": "signatures/exe-steam-53869b61/pak-mapping-flag-store.sighash"
+        },
+        {
+          "path": "signatures/exe-steam-53869b61/pak-mapping-key-lookup.sighash"
+        },
+        {
+          "path": "signatures/exe-steam-53869b61/pak-mapping-key-read.sighash"
+        },
+        {
+          "path": "signatures/exe-steam-53869b61/pak-mapping-map-gate.sighash"
+        },
+        {
+          "path": "signatures/exe-steam-53869b61/pak-mapping-section-lookup.sighash"
+        },
+        {
+          "path": "tests/pak-mapping/test_pak_mapping.cpp"
+        },
+        {
+          "path": "tests/pak-mapping/test_module.cpp"
+        },
+        {
+          "path": "tests/pak-mapping/test_stub_win.cpp"
+        },
+        {
+          "path": "tests/pak-mapping/run-stub-test.sh"
+        },
+        {
+          "path": "tests/pak-mapping/run-restore-control.sh"
+        },
+        {
+          "path": "tests/loader-hosted/test_pak_mapping.cpp"
+        }
+      ],
+      "summary": "Run in game on Steam on 2026-12-28 and on GOG on 2026-12-29, each with the key at 1 and at 0; on GOG a loaded save was played for two turns with the key at 1 on 2026-12-30. A long session is untested (FIX-004 obligations).",
+      "title": "Pak-mapping release module (modules/pak-mapping), its signature windows and tests"
+    }
+  ],
+  "rank": 20,
+  "references": [
+    {
+      "from": "c5529ec8-a5ec-4450-8462-ad49a713efa9",
+      "id": "26931395-e745-40ed-9a11-052e5f1a9a63",
+      "kind": "Implements",
+      "to": "e3a4daa7-2ee1-50e1-bc63-695d65a3770e"
+    },
+    {
+      "from": "fb9448dc-71d9-40ad-996b-3e0a882029fc",
+      "id": "b2d7096e-dec2-4be9-b2a6-17d012f90c0e",
+      "kind": "Implements",
+      "to": "5c1be354-c5fd-596b-ba4c-8f015bc897ac"
+    }
+  ],
+  "schemaVersion": 1,
+  "title": "Implementation: the pak memory-mapping trace and fix module"
+}

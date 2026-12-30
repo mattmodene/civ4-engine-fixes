@@ -1,0 +1,17 @@
+# signatures/no-loader-windows.txt
+#
+# Purpose: the reviewed list of this repository's images for which the loader publishes no hashed windows, so
+#          `make check-signatures` has nothing to compare them with (FIX-002 Decision item 2; owner decision of
+#          2026-12-02). The loader's windows are for the exe; these images are game DLLs (the C2C DLL and the stock
+#          Beyond the Sword DLL, one directory per build). The loader's own `signatures/c2c-dll/` is the fork build
+#          and is not vendored for this.
+# Authors: Matt Modene (@mattmodene)
+#
+# Format: `image <directory under signatures/> loader-pin <loader commit: its sha1 git commit id, 40 hex digits>`. The pin is the loader
+# commit recorded in vendor/loader/pins.txt (`base-commit`) at which a reviewer confirmed the loader had no windows
+# for the image. vendor/loader/tools/check-signatures.py fails a STALE line: the image has no window here, the loader now has
+# vendored windows for it (remove the line), or the pin is not the vendored loader commit (re-review, then update the
+# pin). `make selftest-signatures` holds each of these.
+image dll-c2c-r11687-6af40fb9 loader-pin 9bb18b9e76f3b592b596a1ff5f6f86ecef1fa2b7
+image dll-bts-gog-4a0c246c loader-pin 9bb18b9e76f3b592b596a1ff5f6f86ecef1fa2b7
+image dll-bts-steam-53674f83 loader-pin 9bb18b9e76f3b592b596a1ff5f6f86ecef1fa2b7

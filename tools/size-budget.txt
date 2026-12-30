@@ -1,0 +1,133 @@
+# tools/size-budget.txt
+#
+# Purpose: the largest size, in bytes, each built module DLL may have (the loader's CML-003 item 6,
+#          applied here through the vendored tools/check-size.sh; `make check-size`). A DLL with no line
+#          here fails the gate, so a new module cannot ship without someone writing down how big it may be.
+# Authors: Matt Modene (@mattmodene)
+#
+# Format: `filename max_bytes`. A raise is a reviewed change that says why, here, and names the new
+# measured figure. Suggested rule, as the loader's: budget = measured + max(512, 2 percent of measured
+# rounded up to a multiple of 512), measured on a clean build of the stripped DLL.
+#
+# Raise policy (owner decision, 2026-12-01): a raise goes to the measured size plus one PE alignment step
+# (512 bytes, the file alignment of these links), never higher, with a written reason in the same change;
+# and before any raise the code is checked for trims (dead code, duplicated helpers, an avoidable table).
+# Where this differs from the suggested rule above, this policy decides.
+#
+# The gate's own negative controls (`make selftest-gates`) use fixture DLLs and budgets they write
+# themselves into build/, never this file. `make selftest-gates` also fails a line here for a DLL the build
+# does not make, and a module DLL with no line.
+
+# modules/minimap. Measured 32256 bytes on 2026-12-01 after the wiring review (the module-side fix for the
+# pre-flight bug, the data-driven window table and its optional groups, the typed engine-call seam, the maker
+# strategy, the scale-write stages and the shut flag); the budget is that plus one 512-byte step, 32768. The
+# previous figure was 30208 (budget 30720); the review's additions cost 2048 bytes before trims. Function-level
+# evidence (a link map, per symbol): per object .text, shell.o 5845, lightmap.o 5621, takeover.o 3572,
+# lightmap_cache.o 2311, engine_inputs.o 1620, pixel_buffer.o 979, size_policy.o 851, the rest under 600 each.
+# Trims taken: one log-text capacity for every module line (Text<64/96/112/120/160/176> were six instantiations of
+# put_u32, about 150 bytes each; now one, vendor/loader/lib/fixkit/text.h LogText), and the "no window" refusal built once
+# (Shell::no_window) instead of at two sites. Trims examined and not taken: -O2 for the lightmap library (larger,
+# 37888 at the time); the lightmap's vertex_normal is test-only and already absent from the link (checked in the
+# map). The 64-bit division is NOT removed: the runtime library's ___udivdi3 is linked (docs/coding-standard.md
+# row 67), so the earlier note that no runtime division is linked was wrong. This is the one raise for the
+# wiring work; the later direct-create and oracle-sampler bindings must fit or trim first.
+# Raise of 2026-12-01 (the bindings work): measured 39424 bytes on a clean release build (check-size); the budget is
+# that plus one 512-byte step, 39936. The step before was 32256 (budget 32768), so the direct create costs 7168 bytes.
+# Reason: the owner's decision of 2026-12-01 to ship the module-driven direct texture create (FIX-001 items 11 to 13), which
+# adds code that did not exist and cannot be shared with what is there. From the link map (per symbol, release):
+# direct_make 1184, follow_direct 1001, Takeover::direct_usable 581 and the chain in Takeover::attempt/on_create (about
+# 1250 over the earlier takeover.o), Shell::init and preflight's group handling (about 350), the glue's six typed engine
+# calls and executable checks (about 760), and the six GOG windows' masks and hashes in the signature table (about
+# 1500 of read-only data; the table holds every published window of every build, and the oracle's three are not in a
+# release table). No oracle, probe or register-shim code is in this DLL (check-no-oracle holds that; regcall.o is not
+# linked). Trims examined and not taken, each smaller than the step it would save: sharing engine_inputs.cpp's operand
+# helpers with direct_create.cpp (the two differ in their bounds checks; about 150 bytes), shortening the refusal words
+# (they are the log vocabulary the tests and the findings use), a single switch table for both word functions (about 100
+# bytes). The linker's identical-code folding is not available: the link flags are vendored (vendor/loader/mk/common.mk).
+# Review round of 2026-12-01 (the final fixes after the bindings review): measured 39936 bytes on a clean release build
+# (check-size), which is the budget already written above, so there is NO further raise. The cause of the step from 39424: the
+# review's fixes add code that is needed (the destroy of a buffer whose count cannot be written, the offset-table check before the
+# clear, one direct-refusal log word of memory, a three-slot group flag), and .text crossed a 512-byte file-alignment line. Trims
+# MEASURED in this round (VirtualSize of .text from the release link, before and after): one shared engine-word reader
+# (read_engine_word in core/engine_inputs.cpp) replacing four copies (engine_inputs.cpp, pixel_buffer.cpp, takeover.cpp,
+# direct_create.cpp): .text 0x6F4A to 0x6ED6, minus 116 bytes. Headroom now: .text is 28374 of its 28672 raw bytes, so 298 bytes
+# remain before the next step; the file would be back at 39424 only if .text lost 214 more bytes, and no further trim of that
+# size was found (the earlier "about 150" and "about 100" byte figures for the shared operand helpers and a single word switch
+# were estimates, not measurements, and are withdrawn). The three callee windows (pixel-buffer-ctor, texture-from-pixels,
+# object-kind-of, about 1 KB of the table) are KEPT on purpose: they pin the callees' conventions (`ret 0x14`, `ret 0xc`,
+# `ret 4`) that the module's typed calls assume, and removing them would leave those calls unverified. The oracle, the probe,
+# the register shim, the progress logging and the benchmark are test-build or test-only and are not in this DLL.
+# Raise of 2026-12-01 (Steam enabled): measured 40448 bytes on a clean release build (check-size); the budget is that plus one
+# 512-byte step, 40960. The step before was 39936 (headroom of 298 bytes in .text, 0 in the file). Reason: Steam now has the six
+# direct-create windows (the owner's decision to enable the direct create on Steam after the probe run), which adds six rows to the
+# compiled-in signature table, and the fill log's cap line and the create line's n= add text. TRIMS TAKEN BEFORE THE RAISE: the
+# signature-table generator (tools/gen-sigtable.py) now emits ONE mask array for identical masks, which the Steam and GOG windows of
+# one site are by construction; without it the six Steam windows would have added their 1429 mask bytes again (and the two older Steam windows already repeated 258) and the DLL would have
+# measured 42496 (a raise of 2560 over the old budget). With it the Steam windows cost the six rows (56 bytes each in .rdata, relocations in .reloc) and
+# nothing for the masks. Section sizes (VirtualSize, clean release link): .text 0x6F4A (28490 of 28672 raw), .rdata 0x1FD3 (8147 of
+# 8192 raw; it grew past 7680, which is the step), .data 0x344, .reloc 0x418. TRIMS EXAMINED AND NOT TAKEN: pooling a short mask as a
+# substring of a longer one (the 51-byte all-ones mask of object-kind-of, at best; under 100 bytes, nowhere near the 467 bytes by
+# which .rdata passed the step), dropping the three callee windows (they pin the callees' conventions; see above), sharing the two
+# log words. Headroom after the raise: .rdata has 45 bytes and .text 182 before their next 512-byte steps; the next window or
+# the next log text will need its own trim or raise.
+# Raise of 2026-12-28 (the scale global through the loader, ABI 1.7): measured 42496 bytes on a clean release build (check-size);
+# the budget is that plus one 512-byte step, 43008. The DLL measured 40960 before the change (with build kit 6). Reason: the claim
+# of the scale global at code-ready, its refusal lines (they say which global could not be located, or what data_claim answered),
+# the data_write statuses and the shutdown warning. Sections: .text 0x737A (29562 of 29696 raw), .rdata 0x2263 (8803 of 9216
+# raw), .data 0x344, .reloc 0x478. TRIMS EXAMINED AND NOT TAKEN: the in-module compare-and-swap, its alignment test and the
+# writable-page test for the scale are already gone with the change; what is left to remove is log lines or checks.
+minimap.dll 43008
+
+# Fix of 2026-12-02 (per-module signature tables): each module now links only the windows of its own images
+# (mk/sigtable.mk: sigtable-exe, sigtable-c2c, sigtable-bts; tools/gen-sigtable.py --images). Before, every DLL carried the
+# windows of every image: minimap.dll the three dll-* images (+376 bytes of .rdata over the Steam-enabled build, which put it
+# at exactly its budget) and each adapter the sixteen exe windows and the other adapter's DLL windows (about 2.5 KB of
+# .rdata). minimap.dll is back to 40448 bytes; the budget stays 40960 (measured plus one step). The two budgets below are
+# LOWERED, not raised, to measured plus one 512-byte step as the policy above says: the adapters' headroom is restored.
+
+# adapters/c2c/latitude (FIX-002): measured 9216 bytes on a clean release build (the stripped DLL) on 2026-12-03 with its own
+# table (one window); the budget was 10240 (it was set when 9728 was measured, before the put_pair trim). History: 11776 measured when
+# the first budget (12288) was set, 12288 after the session gate and the shared table.
+# Raise of 2026-12-13 (the mod gate): measured 10240 bytes on a clean release build (check-size), which is the old budget
+# exactly, so the next byte would have failed the gate with no headroom. The budget is that plus one 512-byte step, 10752. The step before
+# was 9216, so the gate costs 1024 bytes. Reason: SDK-001 11.8 and CEF-003 item 5 require the adapter to read the host's active mod
+# (HostApi mod_folder) and stand down on any mod it does not support, with the reason and the matching code in vendor/loader/lib/fixkit/mod_gate.h
+# (the folded-case name compare, the report's failure readings and the one WARN line with what was read) and the guard that keeps the
+# gamedll-ready announce from running after a stand-down. The code's own share was not measured separately (two 512-byte steps in the
+# file; the section sizes below are the clean link's). TRIMS TAKEN BEFORE THE RAISE: the gate's detail text uses the
+# module-wide LogText (vendor/loader/lib/fixkit/text.h) and no Text capacity of its own (a capacity of its own costs about 150 bytes of put and
+# put_u32), and the call takes the list's length from the array, with no second table. TRIMS EXAMINED AND NOT TAKEN: dropping the
+# "nothing read" detail words (they are the log's reader's only account of why the adapter stood down), folding the name compare into
+# the library's (none exists in the subset). Section sizes (VirtualSize, clean link): .text 0x1972 (6514 of 6656 raw), .rdata 0x6FD
+# (1789 of 2048), .reloc 0x158 (344 of 512).
+# Raise of 2026-12-15 (the watch check and the missed repair of FIX-002 item 4, owner decision 2026-12-15): measured 11264 bytes on a
+# clean release build (check-size); the budget is that plus one 512-byte step, 11776. The move to the loader's map watch earlier the
+# same day fitted 10752, so these follow-ups cost one file step. Reason: the lookup that would apply a band now asks the loader's
+# map_state and logs one WARN line when the watch was withdrawn after the announcement, and the core clears on a risen `missed`
+# count with its own WARN line (Core::note_missed, the handler's check, the lookup's watch_holds); the code is new and cannot be
+# shared with what is there. TRIMS TAKEN BEFORE THE RAISE (VirtualSize, clean link): one out-of-line builder for both
+# map-watch WARN lines (log_watch_off in lib/latitude/host.cpp, replacing the announcement's own copy: .text minus 172,
+# .rdata minus 48), and the `latitude-rows ` prefix stored once for the core's five origin lines (put_head in
+# lib/latitude/core.cpp: .rdata minus about 70, .text plus 64); together they kept the stock adapter at one step instead of two.
+# TRIMS EXAMINED AND NOT TAKEN: splitting the missed-start line to share ` treated=whole-grid` (it cost 112 bytes of .text for
+# 20 of .rdata, and left .rdata one byte over its step), rate-limiting the check (not a size trim, and unsafe: FIX-002 item 4).
+# Section sizes: .text 0x1D12 (7442 of 7680 raw), .rdata 0x751 (1873 of 2048), .reloc 0x17C.
+# The PDB route of 2026-12-22 (FIX-002 item 2): measured 11776 bytes on a clean release build, the budget exactly, so there is no
+# raise and no headroom in the file. The first build of the change measured 13824. TRIMS TAKEN to fit: the field type is judged with the
+# SDK's civml_type_accepts and reported in the one stand-down line, not bound through civml_field_bind_int, whose warning-line writer is
+# inlined into the DLL; one out-of-line stand_down (lib/pdbgate); one Text capacity (LogText); the row read as the one accepted width.
+# Section sizes (VirtualSize): .text 0x1EEE (7918 of 8192 raw), .rdata 0x7F5 (2037 of 2048; 11 bytes of headroom), .reloc 0x194.
+c2c-latitude.dll 11776
+
+# adapters/bts/latitude (FIX-002): measured 9216 bytes on a clean release build (the stripped DLL) on 2026-12-03 with its own
+# table (the two stock windows); the budget was 10240. Raise of 2026-12-13: measured 10240 bytes (the old budget exactly); the
+# budget is that plus one 512-byte step, 10752, for the same reason and with the same trims taken and examined as for the C2C adapter
+# (vendor/loader/lib/fixkit/mod_gate.h is shared). Section sizes: .text 0x189E (6302 of 6656 raw), .rdata 0x779 (1913 of 2048), .reloc 0x150.
+# Raise of 2026-12-15: measured 11264 bytes (before the trims it measured 11776, two steps over); the budget is that plus one
+# 512-byte step, 11776, for the same reason and with the same trims taken and examined as for the C2C adapter (lib/latitude is
+# shared). Section sizes: .text 0x1CAA (7338 of 7680 raw), .rdata 0x7DD (2013 of 2048; 35 bytes of headroom), .reloc 0x180.
+bts-latitude.dll 11776
+
+# modules/pak-mapping (FIX-004). Measured 9216 bytes on a clean release build (check-size) on 2026-12-28; the budget is that plus one
+# 512-byte step, 9728. Its table holds the seven windows of each of the Steam and GOG builds.
+pak-mapping.dll 9728
